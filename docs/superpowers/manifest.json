@@ -1,0 +1,1744 @@
+{
+ "project": "sounds-like-home",
+ "spec": "docs/superpowers/specs/2026-12-23-sounds-like-home-design.md",
+ "subsystems": [
+  "engine",
+  "evaluation",
+  "server",
+  "frontend-data",
+  "deploy-and-docs"
+ ],
+ "tasks": [
+  {
+   "id": "engine:1",
+   "subsystem": "engine",
+   "title": "Project setup and names in ten scripts",
+   "plan": "docs/superpowers/plans/2026-12-23-engine.md",
+   "depends_on": [],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "pyproject.toml",
+     ".gitignore",
+     "slh/__init__.py",
+     "tests/__init__.py",
+     "tools/__init__.py",
+     "slh/text.py",
+     "uv.lock"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_text.py"
+    ]
+   },
+   "provides": [
+    "slh.text.normalise(name: str) -> str",
+    "slh.text.WIDTH = 24",
+    "slh.text.encode(names: list[str]) -> tuple[np.ndarray, np.ndarray]",
+    "pyproject.toml"
+   ],
+   "requires": [],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_text.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(engine): project setup and place names in ten scripts",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "engine:2",
+   "subsystem": "engine",
+   "title": "Packed texts and distances",
+   "plan": "docs/superpowers/plans/2026-12-23-engine.md",
+   "depends_on": [
+    "engine:1"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "slh/blob.py",
+     "slh/geo.py"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_geo.py"
+    ]
+   },
+   "provides": [
+    "slh.blob.pack(texts: list[str]) -> np.ndarray",
+    "slh.geo.unit_vectors(lat, lon) -> np.ndarray",
+    "slh.blob.pack_json(value: object) -> np.ndarray",
+    "slh.blob.unpack_json(blob: np.ndarray) -> object",
+    "slh.geo.distance_km(lat1, lon1, lat2, lon2) -> np.ndarray",
+    "class slh.blob.Strings(blob: np.ndarray) with .all() -> list[str]"
+   ],
+   "requires": [
+    "pyproject.toml"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_geo.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(engine): packed texts and distances",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "engine:3",
+   "subsystem": "engine",
+   "title": "Download the place data",
+   "plan": "docs/superpowers/plans/2026-12-23-engine.md",
+   "depends_on": [
+    "engine:1"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "tools/fetch_sources.py",
+     "data/sources/sources.json"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_sources.py"
+    ]
+   },
+   "provides": [
+    "the six downloads in data/raw/",
+    "tools.fetch_sources.main() -> int"
+   ],
+   "requires": [
+    "pyproject.toml"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_sources.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(engine): download the open place data and record each source",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "engine:4",
+   "subsystem": "engine",
+   "title": "Build towns, natural features, stations and trains",
+   "plan": "docs/superpowers/plans/2026-12-23-engine.md",
+   "depends_on": [
+    "engine:1",
+    "engine:2",
+    "engine:3"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "tools/names.py",
+     "tools/build_geonames.py",
+     "tools/build_rail.py",
+     "data/processed/geonames.npz",
+     "data/processed/natural.npz",
+     "data/processed/stations.npz",
+     "data/processed/routes.npz"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_build_tools.py"
+    ]
+   },
+   "provides": [
+    "tools.names.OUT = Path('data/processed')",
+    "class tools.names.LabelTable() with .add(sub: str, district: str, state: str) -> int; .rows() -> list[list[str]]",
+    "class tools.names.NameTable() with .add(name: str) -> int; .packed() -> np.ndarray",
+    "tools.names.RAW = Path('data/raw')",
+    "tools.names.save(stem: str) -> None",
+    "tools.names.tidy(name: str) -> str",
+    "tools.names.nearest_station(lat: np.ndarray, lon: np.ndarray) -> np.ndarray",
+    "data/processed/geonames.npz, natural.npz, stations.npz and routes.npz",
+    "tools.build_geonames.NOT_NAMES = {'link', 'wkdt', 'post', 'iata', 'icao', 'unlc', 'abbr', 'tcid', 'faac'}"
+   ],
+   "requires": [
+    "slh.blob.pack(texts: list[str]) -> np.ndarray",
+    "slh.geo.unit_vectors(lat, lon) -> np.ndarray",
+    "slh.text.normalise(name: str) -> str",
+    "slh.blob.pack_json(value: object) -> np.ndarray",
+    "slh.blob.unpack_json(blob: np.ndarray) -> object",
+    "slh.geo.distance_km(lat1, lon1, lat2, lon2) -> np.ndarray",
+    "the six downloads in data/raw/"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_build_tools.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(engine): build towns, natural features, stations and trains",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "engine:5",
+   "subsystem": "engine",
+   "title": "Build official villages and OpenStreetMap places",
+   "plan": "docs/superpowers/plans/2026-12-23-engine.md",
+   "depends_on": [
+    "engine:1",
+    "engine:2",
+    "engine:3",
+    "engine:4"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "tools/build_lgd.py",
+     "tools/build_osm.py",
+     "tools/build_data.py",
+     "data/processed/lgd.npz",
+     "data/processed/osm.npz"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_build_osm.py"
+    ]
+   },
+   "provides": [
+    "data/processed/lgd.npz and osm.npz",
+    "tools/build_osm.py",
+    "tools/build_data.py"
+   ],
+   "requires": [
+    "tools.names.OUT = Path('data/processed')",
+    "slh.blob.pack(texts: list[str]) -> np.ndarray",
+    "slh.blob.pack_json(value: object) -> np.ndarray",
+    "class tools.names.LabelTable() with .add(sub: str, district: str, state: str) -> int; .rows() -> list[list[str]]",
+    "class tools.names.NameTable() with .add(name: str) -> int; .packed() -> np.ndarray",
+    "tools.names.RAW = Path('data/raw')",
+    "tools.names.save(stem: str) -> None",
+    "tools.names.tidy(name: str) -> str",
+    "slh.blob.unpack_json(blob: np.ndarray) -> object",
+    "slh.geo.unit_vectors(lat, lon) -> np.ndarray",
+    "slh.text.normalise(name: str) -> str",
+    "tools.names.nearest_station(lat: np.ndarray, lon: np.ndarray) -> np.ndarray",
+    "tools.fetch_sources.main() -> int",
+    "the six downloads in data/raw/",
+    "data/processed/geonames.npz, natural.npz, stations.npz and routes.npz"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_build_osm.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(engine): build official villages and OpenStreetMap places",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "engine:6",
+   "subsystem": "engine",
+   "title": "Load every place into memory",
+   "plan": "docs/superpowers/plans/2026-12-23-engine.md",
+   "depends_on": [
+    "engine:1",
+    "engine:2",
+    "engine:4",
+    "engine:5"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "slh/places.py"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_processed.py"
+    ]
+   },
+   "provides": [
+    "class slh.places.Natural(display: Strings, name: np.ndarray, lat: np.ndarray, lon: np.ndarray, kind: np.ndarray, kinds: list[str])",
+    "class slh.places.Places(letters: np.ndarray, lengths: np.ndarray, name: np.ndarray, lat: np.ndarray, lon: np.ndarray, known: np.ndarray, source: np.ndarray, label: np.ndarray, labels: list[list[str]], people: np.ndarray, station: np.ndarray, alias_place: np.ndarray, alias_name: np.ndarray, codes: Strings, displays: tuple[Strings, ...], starts: np.ndarray, regions: list[Region], natural: Natural, routes: Routes, primary_names: np.ndarray) with .station_count: int; .display(place: int) -> str; .spelling(name: int) -> str",
+    "class slh.places.Region(name: str, kind: str, names: tuple[str, ...], labels: frozenset[int])",
+    "class slh.places.Routes(station: np.ndarray, hours: np.ndarray, offset: np.ndarray, trains: Strings, median_kmh: float) with .train: np.ndarray",
+    "slh.places.load(folder: Path = DATA) -> Places",
+    "slh.places.SUB_DISTRICT = 1",
+    "slh.places.EXACT = 0",
+    "slh.places.STATION = 0",
+    "slh.places.OFFICIAL = 3",
+    "slh.places.SOURCES",
+    "slh.places.GEONAMES = 1"
+   ],
+   "requires": [
+    "slh.blob.unpack_json(blob: np.ndarray) -> object",
+    "class slh.blob.Strings(blob: np.ndarray) with .all() -> list[str]",
+    "slh.text.WIDTH = 24",
+    "slh.text.normalise(name: str) -> str",
+    "data/processed/geonames.npz, natural.npz, stations.npz and routes.npz",
+    "data/processed/lgd.npz and osm.npz"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_processed.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(engine): load every place into memory",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "engine:7",
+   "subsystem": "engine",
+   "title": "Sound-alike model, learned from spelling pairs",
+   "plan": "docs/superpowers/plans/2026-12-23-engine.md",
+   "depends_on": [
+    "engine:1",
+    "engine:3",
+    "engine:4",
+    "engine:5"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "slh/settings.py",
+     "slh/sound.py",
+     "tools/spelling_pairs.py",
+     "tools/fit_sound.py",
+     "eval/__init__.py",
+     "eval/spellings/fit.json",
+     "eval/spellings/settings.json",
+     "eval/spellings/held_out.json",
+     "settings/sound.json"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_sound.py"
+    ]
+   },
+   "provides": [
+    "class slh.settings.Settings(candidates: int = 5000, name_decay: float = 0.7, wrong_name: float = 0.1, wrong_near: float = 0.2, wrong_travel: float = 0.2, wrong_region: float = 0.3, wrong_guess: float = 0.5, near_km: float = 15.0, travel_spread: float = 0.7, region_fall_km: float = 40.0, known_name: float = 8.0, fold_km: float = 10.0, fold_sound: float = 6.0, enough_share: float = 0.1) with .wrong(kind: str) -> float; .save(path: Path = RANKING) -> None; .load(path: Path = RANKING) -> 'Settings'",
+    "slh.sound.SYMBOLS = 28",
+    "class slh.sound.SoundModel(swap: np.ndarray, gap: np.ndarray, doubles: bool = True) with .distance(heard: str, letters: np.ndarray, lengths: np.ndarray) -> np.ndarray; .between(one: str, other: str) -> float; .save(path: Path, about: dict) -> None; .load(path: Path) -> 'SoundModel'",
+    "slh.settings.SOUND = FOLDER / 'sound.json'",
+    "tools.spelling_pairs.load(part: str) -> list[tuple[str, str]]",
+    "settings/sound.json",
+    "eval/spellings/fit.json, settings.json and held_out.json",
+    "slh.sound.plain_model() -> SoundModel",
+    "slh.settings.FOLDER = Path(__file__).resolve().parent.parent / 'settings'"
+   ],
+   "requires": [
+    "slh.text.encode(names: list[str]) -> tuple[np.ndarray, np.ndarray]",
+    "slh.text.normalise(name: str) -> str",
+    "tools.build_geonames.NOT_NAMES = {'link', 'wkdt', 'post', 'iata', 'icao', 'unlc', 'abbr', 'tcid', 'faac'}",
+    "tools.names.RAW = Path('data/raw')",
+    "slh.text.WIDTH = 24",
+    "the six downloads in data/raw/",
+    "tools/build_osm.py"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_sound.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(engine): sound-alike model learned from spelling pairs",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "engine:8",
+   "subsystem": "engine",
+   "title": "Fast search by letter pairs",
+   "plan": "docs/superpowers/plans/2026-12-23-engine.md",
+   "depends_on": [
+    "engine:1",
+    "engine:2",
+    "engine:6",
+    "engine:7"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "tests/small.py",
+     "slh/search.py",
+     "eval/size_search.py",
+     "eval/results/search_size.json"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_search.py"
+    ]
+   },
+   "provides": [
+    "tests.small.SETTINGS = Settings(candidates=1000)",
+    "tests.small.model() -> SoundModel",
+    "tests.small.places() -> Places",
+    "class slh.search.NameIndex(letters: np.ndarray, lengths: np.ndarray, model: SoundModel) with .candidates(heard: str, size: int) -> np.ndarray; .search(heard: str, size: int) -> tuple[np.ndarray, np.ndarray]",
+    "tests.small.engine()",
+    "eval/results/search_size.json"
+   ],
+   "requires": [
+    "class slh.blob.Strings(blob: np.ndarray) with .all() -> list[str]",
+    "slh.blob.pack(texts: list[str]) -> np.ndarray",
+    "class slh.places.Natural(display: Strings, name: np.ndarray, lat: np.ndarray, lon: np.ndarray, kind: np.ndarray, kinds: list[str])",
+    "class slh.places.Places(letters: np.ndarray, lengths: np.ndarray, name: np.ndarray, lat: np.ndarray, lon: np.ndarray, known: np.ndarray, source: np.ndarray, label: np.ndarray, labels: list[list[str]], people: np.ndarray, station: np.ndarray, alias_place: np.ndarray, alias_name: np.ndarray, codes: Strings, displays: tuple[Strings, ...], starts: np.ndarray, regions: list[Region], natural: Natural, routes: Routes, primary_names: np.ndarray) with .station_count: int; .display(place: int) -> str; .spelling(name: int) -> str",
+    "class slh.places.Region(name: str, kind: str, names: tuple[str, ...], labels: frozenset[int])",
+    "class slh.places.Routes(station: np.ndarray, hours: np.ndarray, offset: np.ndarray, trains: Strings, median_kmh: float) with .train: np.ndarray",
+    "class slh.settings.Settings(candidates: int = 5000, name_decay: float = 0.7, wrong_name: float = 0.1, wrong_near: float = 0.2, wrong_travel: float = 0.2, wrong_region: float = 0.3, wrong_guess: float = 0.5, near_km: float = 15.0, travel_spread: float = 0.7, region_fall_km: float = 40.0, known_name: float = 8.0, fold_km: float = 10.0, fold_sound: float = 6.0, enough_share: float = 0.1) with .wrong(kind: str) -> float; .save(path: Path = RANKING) -> None; .load(path: Path = RANKING) -> 'Settings'",
+    "slh.sound.SYMBOLS = 28",
+    "class slh.sound.SoundModel(swap: np.ndarray, gap: np.ndarray, doubles: bool = True) with .distance(heard: str, letters: np.ndarray, lengths: np.ndarray) -> np.ndarray; .between(one: str, other: str) -> float; .save(path: Path, about: dict) -> None; .load(path: Path) -> 'SoundModel'",
+    "slh.text.encode(names: list[str]) -> tuple[np.ndarray, np.ndarray]",
+    "slh.text.normalise(name: str) -> str",
+    "slh.text.WIDTH = 24",
+    "slh.places.load(folder: Path = DATA) -> Places",
+    "slh.settings.SOUND = FOLDER / 'sound.json'",
+    "tools.spelling_pairs.load(part: str) -> list[tuple[str, str]]",
+    "settings/sound.json",
+    "eval/spellings/fit.json, settings.json and held_out.json"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_search.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(engine): fast search by letter pairs",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "engine:9",
+   "subsystem": "engine",
+   "title": "Score every place on one clue",
+   "plan": "docs/superpowers/plans/2026-12-23-engine.md",
+   "depends_on": [
+    "engine:1",
+    "engine:2",
+    "engine:6",
+    "engine:7",
+    "engine:8"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "slh/clues.py",
+     "slh/grid.py",
+     "slh/guesses.py",
+     "slh/score.py"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_score.py"
+    ]
+   },
+   "provides": [
+    "class slh.clues.Clue(id: str, kind: str, names: tuple[str, ...] = (), hours: float | None = None, quote: str = '')",
+    "class slh.score.Fit(clue: Clue, value: np.ndarray, unknown: np.ndarray | None = None, detail: dict = field(default_factory=dict))",
+    "class slh.score.Scorer(places: Places, model: SoundModel, settings: Settings) with .fit(clue: Clue, count: int) -> Fit; .city(heard: list[str]) -> int; .regions(heard: list[str]) -> list[Region]",
+    "class slh.score.Unscored is a Exception",
+    "slh.score.contribution(fit: Fit, wrong: float) -> np.ndarray",
+    "class slh.guesses.Locator(places: Places, model: SoundModel, known_name: float) with .regions(name: str, kind: str) -> list[Region]; .same_region(one: str, other: str, kind: str) -> bool; .find(place: str, district: str, state: str) -> Spot | None",
+    "slh.score.FINE = Grid(0.02)"
+   ],
+   "requires": [
+    "tests.small.SETTINGS = Settings(candidates=1000)",
+    "tests.small.model() -> SoundModel",
+    "tests.small.places() -> Places",
+    "class slh.places.Places(letters: np.ndarray, lengths: np.ndarray, name: np.ndarray, lat: np.ndarray, lon: np.ndarray, known: np.ndarray, source: np.ndarray, label: np.ndarray, labels: list[list[str]], people: np.ndarray, station: np.ndarray, alias_place: np.ndarray, alias_name: np.ndarray, codes: Strings, displays: tuple[Strings, ...], starts: np.ndarray, regions: list[Region], natural: Natural, routes: Routes, primary_names: np.ndarray) with .station_count: int; .display(place: int) -> str; .spelling(name: int) -> str",
+    "class slh.places.Region(name: str, kind: str, names: tuple[str, ...], labels: frozenset[int])",
+    "slh.places.SUB_DISTRICT = 1",
+    "class slh.sound.SoundModel(swap: np.ndarray, gap: np.ndarray, doubles: bool = True) with .distance(heard: str, letters: np.ndarray, lengths: np.ndarray) -> np.ndarray; .between(one: str, other: str) -> float; .save(path: Path, about: dict) -> None; .load(path: Path) -> 'SoundModel'",
+    "slh.text.normalise(name: str) -> str",
+    "slh.geo.distance_km(lat1, lon1, lat2, lon2) -> np.ndarray",
+    "slh.places.EXACT = 0",
+    "slh.places.STATION = 0",
+    "class slh.search.NameIndex(letters: np.ndarray, lengths: np.ndarray, model: SoundModel) with .candidates(heard: str, size: int) -> np.ndarray; .search(heard: str, size: int) -> tuple[np.ndarray, np.ndarray]",
+    "class slh.settings.Settings(candidates: int = 5000, name_decay: float = 0.7, wrong_name: float = 0.1, wrong_near: float = 0.2, wrong_travel: float = 0.2, wrong_region: float = 0.3, wrong_guess: float = 0.5, near_km: float = 15.0, travel_spread: float = 0.7, region_fall_km: float = 40.0, known_name: float = 8.0, fold_km: float = 10.0, fold_sound: float = 6.0, enough_share: float = 0.1) with .wrong(kind: str) -> float; .save(path: Path = RANKING) -> None; .load(path: Path = RANKING) -> 'Settings'"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_score.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(engine): score every place on each kind of clue",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "engine:10",
+   "subsystem": "engine",
+   "title": "Choose the next question",
+   "plan": "docs/superpowers/plans/2026-12-23-engine.md",
+   "depends_on": [
+    "engine:1",
+    "engine:2",
+    "engine:6",
+    "engine:8"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "slh/questions.py"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_questions.py"
+    ]
+   },
+   "provides": [
+    "class slh.questions.Asker(places: Places) with .next(leads: list[int], weights: list[float], skip: set[str]) -> dict | None"
+   ],
+   "requires": [
+    "tests.small.places() -> Places",
+    "slh.geo.distance_km(lat1, lon1, lat2, lon2) -> np.ndarray",
+    "class slh.places.Places(letters: np.ndarray, lengths: np.ndarray, name: np.ndarray, lat: np.ndarray, lon: np.ndarray, known: np.ndarray, source: np.ndarray, label: np.ndarray, labels: list[list[str]], people: np.ndarray, station: np.ndarray, alias_place: np.ndarray, alias_name: np.ndarray, codes: Strings, displays: tuple[Strings, ...], starts: np.ndarray, regions: list[Region], natural: Natural, routes: Routes, primary_names: np.ndarray) with .station_count: int; .display(place: int) -> str; .spelling(name: int) -> str",
+    "slh.text.normalise(name: str) -> str"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_questions.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(engine): choose the next question to ask",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "engine:11",
+   "subsystem": "engine",
+   "title": "Shortlist, evidence and the whole engine",
+   "plan": "docs/superpowers/plans/2026-12-23-engine.md",
+   "depends_on": [
+    "engine:1",
+    "engine:2",
+    "engine:6",
+    "engine:7",
+    "engine:8",
+    "engine:9",
+    "engine:10"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "slh/shortlist.py",
+     "slh/evidence.py",
+     "slh/engine.py"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_shortlist.py"
+    ]
+   },
+   "provides": [
+    "class slh.shortlist.Ranking(count: int, score: np.ndarray, fits: list[Fit], unused: list[tuple[Clue, str]], order: np.ndarray, total: float, top: float) with .share(place: int) -> float; .position(places: np.ndarray) -> int | None",
+    "class slh.shortlist.Shortlister(scorer: Scorer) with .rank(clues: list[Clue], count: int) -> Ranking; .best(score: np.ndarray) -> np.ndarray; .lines(ranking: Ranking, size: int) -> list[Line]",
+    "class slh.engine.Engine(places: Places, model: SoundModel, settings: Settings) with .load() -> 'Engine'; .count(scope: str) -> int; .rank(clues: list[Clue], scope: str) -> Ranking; .shortlist(clues: list[Clue], scope: str = 'places', asked: set[str] = frozenset()) -> dict; .describe(place: int) -> dict",
+    "slh.shortlist.LEADERS = 2000"
+   ],
+   "requires": [
+    "class slh.blob.Strings(blob: np.ndarray) with .all() -> list[str]",
+    "slh.blob.pack(texts: list[str]) -> np.ndarray",
+    "class slh.clues.Clue(id: str, kind: str, names: tuple[str, ...] = (), hours: float | None = None, quote: str = '')",
+    "tests.small.SETTINGS = Settings(candidates=1000)",
+    "tests.small.engine()",
+    "tests.small.model() -> SoundModel",
+    "slh.geo.distance_km(lat1, lon1, lat2, lon2) -> np.ndarray",
+    "slh.places.OFFICIAL = 3",
+    "slh.places.SUB_DISTRICT = 1",
+    "class slh.score.Fit(clue: Clue, value: np.ndarray, unknown: np.ndarray | None = None, detail: dict = field(default_factory=dict))",
+    "class slh.score.Scorer(places: Places, model: SoundModel, settings: Settings) with .fit(clue: Clue, count: int) -> Fit; .city(heard: list[str]) -> int; .regions(heard: list[str]) -> list[Region]",
+    "class slh.score.Unscored is a Exception",
+    "slh.score.contribution(fit: Fit, wrong: float) -> np.ndarray",
+    "slh.places.EXACT = 0",
+    "class slh.places.Places(letters: np.ndarray, lengths: np.ndarray, name: np.ndarray, lat: np.ndarray, lon: np.ndarray, known: np.ndarray, source: np.ndarray, label: np.ndarray, labels: list[list[str]], people: np.ndarray, station: np.ndarray, alias_place: np.ndarray, alias_name: np.ndarray, codes: Strings, displays: tuple[Strings, ...], starts: np.ndarray, regions: list[Region], natural: Natural, routes: Routes, primary_names: np.ndarray) with .station_count: int; .display(place: int) -> str; .spelling(name: int) -> str",
+    "slh.text.normalise(name: str) -> str",
+    "slh.places.SOURCES",
+    "slh.places.load(folder: Path = DATA) -> Places",
+    "class slh.questions.Asker(places: Places) with .next(leads: list[int], weights: list[float], skip: set[str]) -> dict | None",
+    "slh.settings.SOUND = FOLDER / 'sound.json'",
+    "class slh.settings.Settings(candidates: int = 5000, name_decay: float = 0.7, wrong_name: float = 0.1, wrong_near: float = 0.2, wrong_travel: float = 0.2, wrong_region: float = 0.3, wrong_guess: float = 0.5, near_km: float = 15.0, travel_spread: float = 0.7, region_fall_km: float = 40.0, known_name: float = 8.0, fold_km: float = 10.0, fold_sound: float = 6.0, enough_share: float = 0.1) with .wrong(kind: str) -> float; .save(path: Path = RANKING) -> None; .load(path: Path = RANKING) -> 'Settings'",
+    "class slh.sound.SoundModel(swap: np.ndarray, gap: np.ndarray, doubles: bool = True) with .distance(heard: str, letters: np.ndarray, lengths: np.ndarray) -> np.ndarray; .between(one: str, other: str) -> float; .save(path: Path, about: dict) -> None; .load(path: Path) -> 'SoundModel'"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_shortlist.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(engine): shortlist with evidence behind one call",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:12",
+   "subsystem": "evaluation",
+   "title": "Client for the AI service",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "engine:1"
+   ],
+   "effort": "medium",
+   "model_tier": "top",
+   "files": {
+    "create": [
+     "slh/adaption.py"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_adaption.py"
+    ]
+   },
+   "provides": [
+    "class slh.adaption.AIUnavailable(reason: str) is a Exception",
+    "class slh.adaption.Adaption(key: str | None = None, transport: httpx.BaseTransport | None = None, tries: int = 3) with .ready: bool; .ask(model: str, system: str, user: str, schema: dict, *, effort: str | None = None, max_tokens: int = 4000, timeout: float = 60.0) -> dict"
+   ],
+   "requires": [
+    "pyproject.toml"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_adaption.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(evaluation): client for the hosted AI models",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:13",
+   "subsystem": "evaluation",
+   "title": "Read notes into clues, and ask an AI for guesses",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "engine:9",
+    "evaluation:12"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "slh/reader.py",
+     "slh/guesser.py",
+     "slh/content/examples.json"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_reader.py",
+     "tests/test_guesser.py"
+    ]
+   },
+   "provides": [
+    "slh.guesser.ask_for_guesses(client: Adaption, model: str, clues: list[Clue], effort: str | None = None, timeout: float = 240.0) -> list[dict]",
+    "slh.reader.MODELS = ['gemma-4-31b-it', 'qwen4-35b-a3b', 'glm-5.3-flash']",
+    "slh.reader.read_notes(client: Adaption, model: str, notes: str, timeout: float = 45.0) -> Reading",
+    "slh.reader.MAX_NOTES = 4000",
+    "slh.reader.MAX_CLUES = 12",
+    "slh/guesser.py"
+   ],
+   "requires": [
+    "class slh.adaption.AIUnavailable(reason: str) is a Exception",
+    "class slh.clues.Clue(id: str, kind: str, names: tuple[str, ...] = (), hours: float | None = None, quote: str = '')",
+    "class slh.adaption.Adaption(key: str | None = None, transport: httpx.BaseTransport | None = None, tries: int = 3) with .ready: bool; .ask(model: str, system: str, user: str, schema: dict, *, effort: str | None = None, max_tokens: int = 4000, timeout: float = 60.0) -> dict"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_reader.py tests/test_guesser.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(evaluation): read notes into clues and ask an AI for guesses",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:14",
+   "subsystem": "evaluation",
+   "title": "Cases and the rule for a hit",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "engine:1",
+    "engine:2",
+    "engine:6",
+    "engine:8",
+    "engine:9"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "eval/cases.py",
+     "eval/hits.py"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_cases.py"
+    ]
+   },
+   "provides": [
+    "tests.test_cases.home() -> Home",
+    "class eval.cases.Case(id: str, title: str, clues: tuple[Clue, ...], home: Home, raw: dict)",
+    "eval.hits.hit_places(places: Places, home: Home) -> np.ndarray",
+    "eval.cases.load(name: str) -> list[Case]",
+    "class eval.cases.Home(name: str, also: tuple[str, ...], sub_district: str | None, district: str, state: str, lat: float, lon: float, position: str)",
+    "eval.cases.SETS = ('tuning', 'new', 'lion')",
+    "eval.hits.guess_hits(locator: Locator, guess: dict, home: Home) -> bool",
+    "eval.hits.AI_RULE",
+    "eval.hits.RULE"
+   ],
+   "requires": [
+    "class slh.guesses.Locator(places: Places, model: SoundModel, known_name: float) with .regions(name: str, kind: str) -> list[Region]; .same_region(one: str, other: str, kind: str) -> bool; .find(place: str, district: str, state: str) -> Spot | None",
+    "tests.small.model() -> SoundModel",
+    "tests.small.places() -> Places",
+    "class slh.clues.Clue(id: str, kind: str, names: tuple[str, ...] = (), hours: float | None = None, quote: str = '')",
+    "slh.geo.distance_km(lat1, lon1, lat2, lon2) -> np.ndarray",
+    "class slh.places.Places(letters: np.ndarray, lengths: np.ndarray, name: np.ndarray, lat: np.ndarray, lon: np.ndarray, known: np.ndarray, source: np.ndarray, label: np.ndarray, labels: list[list[str]], people: np.ndarray, station: np.ndarray, alias_place: np.ndarray, alias_name: np.ndarray, codes: Strings, displays: tuple[Strings, ...], starts: np.ndarray, regions: list[Region], natural: Natural, routes: Routes, primary_names: np.ndarray) with .station_count: int; .display(place: int) -> str; .spelling(name: int) -> str",
+    "slh.places.SUB_DISTRICT = 1",
+    "slh.text.normalise(name: str) -> str"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_cases.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(evaluation): load cases and judge hits",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:15",
+   "subsystem": "evaluation",
+   "title": "Ordinary fuzzy search, measuring and tuning",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "engine:1",
+    "engine:6",
+    "engine:7",
+    "engine:8",
+    "engine:9",
+    "engine:11",
+    "evaluation:14"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "eval/fuzzy.py",
+     "eval/measure.py",
+     "eval/spellings.py",
+     "eval/tune.py",
+     "settings/ranking.json",
+     "eval/results/tuning_search.json"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_fuzzy.py"
+    ]
+   },
+   "provides": [
+    "eval.measure.run_case(engine: Engine, case: Case) -> dict",
+    "eval.spellings.held_out(size: int = SAMPLE) -> list[tuple[str, str]]",
+    "eval.spellings.measure(pairs: list[tuple[str, str]]) -> dict",
+    "settings/ranking.json",
+    "eval.spellings.summary(found: list[float | None]) -> dict"
+   ],
+   "requires": [
+    "class slh.clues.Clue(id: str, kind: str, names: tuple[str, ...] = (), hours: float | None = None, quote: str = '')",
+    "slh.sound.plain_model() -> SoundModel",
+    "slh.text.encode(names: list[str]) -> tuple[np.ndarray, np.ndarray]",
+    "tests.small.engine()",
+    "tests.test_cases.home() -> Home",
+    "slh.places.EXACT = 0",
+    "class slh.places.Places(letters: np.ndarray, lengths: np.ndarray, name: np.ndarray, lat: np.ndarray, lon: np.ndarray, known: np.ndarray, source: np.ndarray, label: np.ndarray, labels: list[list[str]], people: np.ndarray, station: np.ndarray, alias_place: np.ndarray, alias_name: np.ndarray, codes: Strings, displays: tuple[Strings, ...], starts: np.ndarray, regions: list[Region], natural: Natural, routes: Routes, primary_names: np.ndarray) with .station_count: int; .display(place: int) -> str; .spelling(name: int) -> str",
+    "slh.score.FINE = Grid(0.02)",
+    "class slh.shortlist.Ranking(count: int, score: np.ndarray, fits: list[Fit], unused: list[tuple[Clue, str]], order: np.ndarray, total: float, top: float) with .share(place: int) -> float; .position(places: np.ndarray) -> int | None",
+    "class slh.shortlist.Shortlister(scorer: Scorer) with .rank(clues: list[Clue], count: int) -> Ranking; .best(score: np.ndarray) -> np.ndarray; .lines(ranking: Ranking, size: int) -> list[Line]",
+    "slh.text.normalise(name: str) -> str",
+    "class eval.cases.Case(id: str, title: str, clues: tuple[Clue, ...], home: Home, raw: dict)",
+    "eval.hits.hit_places(places: Places, home: Home) -> np.ndarray",
+    "class slh.engine.Engine(places: Places, model: SoundModel, settings: Settings) with .load() -> 'Engine'; .count(scope: str) -> int; .rank(clues: list[Clue], scope: str) -> Ranking; .shortlist(clues: list[Clue], scope: str = 'places', asked: set[str] = frozenset()) -> dict; .describe(place: int) -> dict",
+    "slh.shortlist.LEADERS = 2000",
+    "slh.places.load(folder: Path = DATA) -> Places",
+    "class slh.search.NameIndex(letters: np.ndarray, lengths: np.ndarray, model: SoundModel) with .candidates(heard: str, size: int) -> np.ndarray; .search(heard: str, size: int) -> tuple[np.ndarray, np.ndarray]",
+    "slh.settings.SOUND = FOLDER / 'sound.json'",
+    "class slh.settings.Settings(candidates: int = 5000, name_decay: float = 0.7, wrong_name: float = 0.1, wrong_near: float = 0.2, wrong_travel: float = 0.2, wrong_region: float = 0.3, wrong_guess: float = 0.5, near_km: float = 15.0, travel_spread: float = 0.7, region_fall_km: float = 40.0, known_name: float = 8.0, fold_km: float = 10.0, fold_sound: float = 6.0, enough_share: float = 0.1) with .wrong(kind: str) -> float; .save(path: Path = RANKING) -> None; .load(path: Path = RANKING) -> 'Settings'",
+    "class slh.sound.SoundModel(swap: np.ndarray, gap: np.ndarray, doubles: bool = True) with .distance(heard: str, letters: np.ndarray, lengths: np.ndarray) -> np.ndarray; .between(one: str, other: str) -> float; .save(path: Path, about: dict) -> None; .load(path: Path) -> 'SoundModel'",
+    "eval.cases.load(name: str) -> list[Case]",
+    "settings/sound.json",
+    "eval/results/search_size.json",
+    "eval/spellings/fit.json, settings.json and held_out.json"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_fuzzy.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(evaluation): fuzzy search baseline and tuned settings",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:16",
+   "subsystem": "evaluation",
+   "title": "Lock and run order",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "engine:7",
+    "engine:11",
+    "evaluation:13",
+    "evaluation:14",
+    "evaluation:15"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "eval/guards.py",
+     "eval/run.py",
+     "eval/check.py",
+     "eval/results/tuning.json"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_guards.py"
+    ]
+   },
+   "provides": [
+    "eval.check.ANSWERED = {None, 'bad-answer', 'too-long'}",
+    "eval.check.is_fault(problem: str | None) -> bool",
+    "class eval.guards.NotAllowed is a SystemExit",
+    "eval.guards.require_lock(root: Path = ROOT) -> dict",
+    "eval.guards.require_results(names: list[str], root: Path = ROOT) -> None",
+    "eval/results/tuning.json",
+    "eval/check.py",
+    "eval/run.py"
+   ],
+   "requires": [
+    "eval.cases.load(name: str) -> list[Case]",
+    "eval.measure.run_case(engine: Engine, case: Case) -> dict",
+    "eval.spellings.held_out(size: int = SAMPLE) -> list[tuple[str, str]]",
+    "eval.spellings.measure(pairs: list[tuple[str, str]]) -> dict",
+    "class slh.engine.Engine(places: Places, model: SoundModel, settings: Settings) with .load() -> 'Engine'; .count(scope: str) -> int; .rank(clues: list[Clue], scope: str) -> Ranking; .shortlist(clues: list[Clue], scope: str = 'places', asked: set[str] = frozenset()) -> dict; .describe(place: int) -> dict",
+    "settings/ranking.json",
+    "settings/sound.json",
+    "slh/guesser.py"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_guards.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(evaluation): settings lock and enforced run order",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:17",
+   "subsystem": "evaluation",
+   "title": "Steps that call the AI models",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "engine:1",
+    "engine:6",
+    "engine:7",
+    "engine:8",
+    "engine:9",
+    "evaluation:12",
+    "evaluation:13",
+    "evaluation:14",
+    "evaluation:16"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "eval/ask_ai.py"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_ask_ai.py"
+    ]
+   },
+   "provides": [
+    "eval/ask_ai.py"
+   ],
+   "requires": [
+    "class eval.cases.Case(id: str, title: str, clues: tuple[Clue, ...], home: Home, raw: dict)",
+    "class eval.cases.Home(name: str, also: tuple[str, ...], sub_district: str | None, district: str, state: str, lat: float, lon: float, position: str)",
+    "eval.cases.SETS = ('tuning', 'new', 'lion')",
+    "eval.cases.load(name: str) -> list[Case]",
+    "class slh.adaption.AIUnavailable(reason: str) is a Exception",
+    "class slh.clues.Clue(id: str, kind: str, names: tuple[str, ...] = (), hours: float | None = None, quote: str = '')",
+    "tests.small.model() -> SoundModel",
+    "tests.small.places() -> Places",
+    "eval.check.ANSWERED = {None, 'bad-answer', 'too-long'}",
+    "eval.check.is_fault(problem: str | None) -> bool",
+    "class eval.guards.NotAllowed is a SystemExit",
+    "eval.guards.require_lock(root: Path = ROOT) -> dict",
+    "eval.hits.guess_hits(locator: Locator, guess: dict, home: Home) -> bool",
+    "class slh.adaption.Adaption(key: str | None = None, transport: httpx.BaseTransport | None = None, tries: int = 3) with .ready: bool; .ask(model: str, system: str, user: str, schema: dict, *, effort: str | None = None, max_tokens: int = 4000, timeout: float = 60.0) -> dict",
+    "slh.guesser.ask_for_guesses(client: Adaption, model: str, clues: list[Clue], effort: str | None = None, timeout: float = 240.0) -> list[dict]",
+    "class slh.guesses.Locator(places: Places, model: SoundModel, known_name: float) with .regions(name: str, kind: str) -> list[Region]; .same_region(one: str, other: str, kind: str) -> bool; .find(place: str, district: str, state: str) -> Spot | None",
+    "slh.places.GEONAMES = 1",
+    "class slh.places.Places(letters: np.ndarray, lengths: np.ndarray, name: np.ndarray, lat: np.ndarray, lon: np.ndarray, known: np.ndarray, source: np.ndarray, label: np.ndarray, labels: list[list[str]], people: np.ndarray, station: np.ndarray, alias_place: np.ndarray, alias_name: np.ndarray, codes: Strings, displays: tuple[Strings, ...], starts: np.ndarray, regions: list[Region], natural: Natural, routes: Routes, primary_names: np.ndarray) with .station_count: int; .display(place: int) -> str; .spelling(name: int) -> str",
+    "slh.places.load(folder: Path = DATA) -> Places",
+    "slh.reader.MODELS = ['gemma-4-31b-it', 'qwen4-35b-a3b', 'glm-5.3-flash']",
+    "slh.reader.read_notes(client: Adaption, model: str, notes: str, timeout: float = 45.0) -> Reading",
+    "slh.settings.FOLDER = Path(__file__).resolve().parent.parent / 'settings'",
+    "slh.settings.SOUND = FOLDER / 'sound.json'",
+    "class slh.settings.Settings(candidates: int = 5000, name_decay: float = 0.7, wrong_name: float = 0.1, wrong_near: float = 0.2, wrong_travel: float = 0.2, wrong_region: float = 0.3, wrong_guess: float = 0.5, near_km: float = 15.0, travel_spread: float = 0.7, region_fall_km: float = 40.0, known_name: float = 8.0, fold_km: float = 10.0, fold_sound: float = 6.0, enough_share: float = 0.1) with .wrong(kind: str) -> float; .save(path: Path = RANKING) -> None; .load(path: Path = RANKING) -> 'Settings'",
+    "class slh.sound.SoundModel(swap: np.ndarray, gap: np.ndarray, doubles: bool = True) with .distance(heard: str, letters: np.ndarray, lengths: np.ndarray) -> np.ndarray; .between(one: str, other: str) -> float; .save(path: Path, about: dict) -> None; .load(path: Path) -> 'SoundModel'",
+    "slh.text.normalise(name: str) -> str"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_ask_ai.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(evaluation): AI-alone comparison and AI-written mishearings",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:18",
+   "subsystem": "evaluation",
+   "title": "The claim rule and the results file",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "evaluation:14",
+    "evaluation:15",
+    "evaluation:16"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "eval/publish.py"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_publish.py"
+    ]
+   },
+   "provides": [
+    "eval.publish.build() -> dict",
+    "tests.test_publish.results(tmp_path, monkeypatch)",
+    "eval/publish.py"
+   ],
+   "requires": [
+    "eval.cases.load(name: str) -> list[Case]",
+    "class eval.cases.Case(id: str, title: str, clues: tuple[Clue, ...], home: Home, raw: dict)",
+    "eval.guards.require_lock(root: Path = ROOT) -> dict",
+    "eval.guards.require_results(names: list[str], root: Path = ROOT) -> None",
+    "eval.hits.AI_RULE",
+    "eval.hits.RULE",
+    "eval.spellings.summary(found: list[float | None]) -> dict"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_publish.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(evaluation): fixed claim rule and results file",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:19",
+   "subsystem": "evaluation",
+   "title": "Choose the AI models (uses the key)",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "engine:7",
+    "evaluation:15",
+    "evaluation:16",
+    "evaluation:17"
+   ],
+   "effort": "medium",
+   "model_tier": "top",
+   "files": {
+    "create": [
+     "settings/ai.json",
+     "eval/results/model_check.json"
+    ],
+    "modify": [],
+    "test": []
+   },
+   "provides": [
+    "settings/ai.json"
+   ],
+   "requires": [
+    "settings/ranking.json",
+    "settings/sound.json",
+    "eval/check.py",
+    "eval/ask_ai.py"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m eval.check choose",
+    "expect": "PASS"
+   },
+   "commit": "eval: choose the AI models on tuning cases only",
+   "human_gate": true,
+   "gate_profile": "secret",
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:20",
+   "subsystem": "evaluation",
+   "title": "Lock the settings",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "engine:7",
+    "evaluation:15",
+    "evaluation:16",
+    "evaluation:18",
+    "evaluation:19"
+   ],
+   "effort": "low",
+   "files": {
+    "create": [
+     "settings/lock.json"
+    ],
+    "modify": [],
+    "test": []
+   },
+   "provides": [
+    "settings/lock.json, committed"
+   ],
+   "requires": [
+    "settings/ai.json",
+    "settings/ranking.json",
+    "settings/sound.json",
+    "eval/publish.py",
+    "eval/run.py"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m eval.check lock",
+    "expect": "PASS"
+   },
+   "commit": "eval: lock all settings before any new case is run",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:21",
+   "subsystem": "evaluation",
+   "title": "Run the new cases",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "evaluation:16",
+    "evaluation:20"
+   ],
+   "effort": "low",
+   "files": {
+    "create": [
+     "eval/results/new.json"
+    ],
+    "modify": [],
+    "test": []
+   },
+   "provides": [
+    "eval/results/new.json, committed"
+   ],
+   "requires": [
+    "settings/lock.json, committed",
+    "eval/run.py"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m eval.check new",
+    "expect": "PASS"
+   },
+   "commit": "eval: run the ranking and fuzzy search on the new cases",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:22",
+   "subsystem": "evaluation",
+   "title": "Run the AI alone on the new cases (uses the key)",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "evaluation:16",
+    "evaluation:17",
+    "evaluation:19",
+    "evaluation:20"
+   ],
+   "effort": "medium",
+   "model_tier": "top",
+   "files": {
+    "create": [
+     "eval/results/ai_new.json",
+     "eval/spellings/misheard.json"
+    ],
+    "modify": [],
+    "test": []
+   },
+   "provides": [
+    "eval/results/ai_new.json and eval/spellings/misheard.json, committed"
+   ],
+   "requires": [
+    "settings/lock.json, committed",
+    "settings/ai.json",
+    "eval/ask_ai.py",
+    "eval/check.py"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m eval.check ai_new",
+    "expect": "PASS"
+   },
+   "commit": "eval: run the AI alone on the new cases and write the mishearings",
+   "human_gate": true,
+   "gate_profile": "secret",
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:23",
+   "subsystem": "evaluation",
+   "title": "Score held-out spellings and mishearings",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "evaluation:16",
+    "evaluation:20",
+    "evaluation:21",
+    "evaluation:22"
+   ],
+   "effort": "low",
+   "files": {
+    "create": [
+     "eval/results/spellings.json",
+     "eval/results/mishearings.json"
+    ],
+    "modify": [],
+    "test": []
+   },
+   "provides": [
+    "eval/results/spellings.json and mishearings.json, committed"
+   ],
+   "requires": [
+    "settings/lock.json, committed",
+    "eval/results/new.json, committed",
+    "eval/results/ai_new.json and eval/spellings/misheard.json, committed",
+    "eval/run.py"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m eval.check spellings",
+    "expect": "PASS"
+   },
+   "commit": "eval: score held-out spellings and AI-written mishearings",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:24",
+   "subsystem": "evaluation",
+   "title": "Run the Lion case last",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "evaluation:16",
+    "evaluation:20",
+    "evaluation:21",
+    "evaluation:22",
+    "evaluation:23"
+   ],
+   "effort": "low",
+   "files": {
+    "create": [
+     "eval/results/lion.json"
+    ],
+    "modify": [],
+    "test": []
+   },
+   "provides": [
+    "eval/results/lion.json, committed"
+   ],
+   "requires": [
+    "settings/lock.json, committed",
+    "eval/results/new.json, committed",
+    "eval/results/ai_new.json and eval/spellings/misheard.json, committed",
+    "eval/results/spellings.json and mishearings.json, committed",
+    "eval/run.py"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m eval.check lion",
+    "expect": "PASS"
+   },
+   "commit": "eval: run the Lion case last",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "evaluation:25",
+   "subsystem": "evaluation",
+   "title": "Publish the results file",
+   "plan": "docs/superpowers/plans/2026-12-23-evaluation.md",
+   "depends_on": [
+    "evaluation:16",
+    "evaluation:18",
+    "evaluation:21",
+    "evaluation:22",
+    "evaluation:23",
+    "evaluation:24"
+   ],
+   "effort": "low",
+   "files": {
+    "create": [
+     "eval/results/results.json"
+    ],
+    "modify": [],
+    "test": []
+   },
+   "provides": [
+    "eval/results/results.json"
+   ],
+   "requires": [
+    "eval/results/tuning.json",
+    "eval/results/new.json, committed",
+    "eval/results/ai_new.json and eval/spellings/misheard.json, committed",
+    "eval/results/spellings.json and mishearings.json, committed",
+    "eval/results/lion.json, committed",
+    "eval/publish.py",
+    "eval/check.py"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m eval.check results",
+    "expect": "PASS"
+   },
+   "commit": "eval: publish all results, including the misses",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "server:26",
+   "subsystem": "server",
+   "title": "Daily limit on AI calls",
+   "plan": "docs/superpowers/plans/2026-12-23-server.md",
+   "depends_on": [
+    "engine:1"
+   ],
+   "effort": "medium",
+   "model_tier": "top",
+   "files": {
+    "create": [
+     "slh/quota.py"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_quota.py"
+    ]
+   },
+   "provides": [
+    "class slh.quota.CounterDown is a Exception",
+    "class slh.quota.MemoryCounter() with .add(day: str) -> int",
+    "class slh.quota.Quota(counter: MemoryCounter | UpstashCounter, limit: int = DAILY_LIMIT, day: Callable[[], str] = today) with .take() -> int",
+    "class slh.quota.LimitReached is a Exception",
+    "slh.quota.from_environment() -> Quota"
+   ],
+   "requires": [
+    "pyproject.toml"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_quota.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(server): daily limit on AI calls",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "server:27",
+   "subsystem": "server",
+   "title": "Web server",
+   "plan": "docs/superpowers/plans/2026-12-23-server.md",
+   "depends_on": [
+    "engine:7",
+    "engine:8",
+    "engine:9",
+    "engine:11",
+    "evaluation:12",
+    "evaluation:13",
+    "server:26"
+   ],
+   "effort": "high",
+   "model_tier": "top",
+   "files": {
+    "create": [
+     "slh/server.py",
+     "slh/content/story.json"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_server.py"
+    ]
+   },
+   "provides": [
+    "slh.server.PAGES = ROOT / 'web' / 'dist'",
+    "slh.server.ROOT = Path(__file__).resolve().parent.parent",
+    "slh.server.make_app() -> FastAPI",
+    "class slh.server.Holder(load = Engine.load, wait: float = 25.0) with .start() -> threading.Thread; .get() -> Engine",
+    "slh.server.create_app(holder: Holder, client: Adaption, quota: Quota, pages: Path = PAGES, results: Path = RESULTS, ai_settings: Path = FOLDER / 'ai.json') -> FastAPI",
+    "tests.test_server.FOUND",
+    "class tests.test_server.FakeAI(*answers) with .ask(*arguments)",
+    "tests.test_server.NAME = {'id': 'c1', 'kind': 'name', 'names': ['Tamsole'], 'hours': None}",
+    "tests.test_server.NOTES = 'Zebedee says the village is Tamsole, near Birpat.'"
+   ],
+   "requires": [
+    "class slh.adaption.AIUnavailable(reason: str) is a Exception",
+    "class slh.quota.CounterDown is a Exception",
+    "class slh.quota.MemoryCounter() with .add(day: str) -> int",
+    "class slh.quota.Quota(counter: MemoryCounter | UpstashCounter, limit: int = DAILY_LIMIT, day: Callable[[], str] = today) with .take() -> int",
+    "slh.reader.MAX_NOTES = 4000",
+    "tests.small.engine()",
+    "class slh.adaption.Adaption(key: str | None = None, transport: httpx.BaseTransport | None = None, tries: int = 3) with .ready: bool; .ask(model: str, system: str, user: str, schema: dict, *, effort: str | None = None, max_tokens: int = 4000, timeout: float = 60.0) -> dict",
+    "class slh.clues.Clue(id: str, kind: str, names: tuple[str, ...] = (), hours: float | None = None, quote: str = '')",
+    "class slh.engine.Engine(places: Places, model: SoundModel, settings: Settings) with .load() -> 'Engine'; .count(scope: str) -> int; .rank(clues: list[Clue], scope: str) -> Ranking; .shortlist(clues: list[Clue], scope: str = 'places', asked: set[str] = frozenset()) -> dict; .describe(place: int) -> dict",
+    "slh.guesser.ask_for_guesses(client: Adaption, model: str, clues: list[Clue], effort: str | None = None, timeout: float = 240.0) -> list[dict]",
+    "class slh.quota.LimitReached is a Exception",
+    "slh.quota.from_environment() -> Quota",
+    "slh.reader.MAX_CLUES = 12",
+    "slh.reader.MODELS = ['gemma-4-31b-it', 'qwen4-35b-a3b', 'glm-5.3-flash']",
+    "slh.reader.read_notes(client: Adaption, model: str, notes: str, timeout: float = 45.0) -> Reading",
+    "slh.settings.FOLDER = Path(__file__).resolve().parent.parent / 'settings'"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_server.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(server): API with private notes and served pages",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "server:28",
+   "subsystem": "server",
+   "title": "One command to run everything",
+   "plan": "docs/superpowers/plans/2026-12-23-server.md",
+   "depends_on": [
+    "server:27"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "slh/__main__.py",
+     "app.py"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_run.py"
+    ]
+   },
+   "provides": [
+    "app.py"
+   ],
+   "requires": [
+    "slh.server.PAGES = ROOT / 'web' / 'dist'",
+    "slh.server.ROOT = Path(__file__).resolve().parent.parent",
+    "slh.server.make_app() -> FastAPI"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_run.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(server): one command to run the app",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-data:29",
+   "subsystem": "frontend-data",
+   "title": "Web project, types and API client",
+   "plan": "docs/superpowers/plans/2026-12-23-frontend-data.md",
+   "depends_on": [
+    "engine:1"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "web/package.json",
+     "web/tsconfig.json",
+     "web/vite.config.ts",
+     "web/src/data/testing.ts",
+     "web/src/data/types.ts",
+     "web/src/data/api.ts",
+     "web/package-lock.json"
+    ],
+    "modify": [],
+    "test": [
+     "web/src/data/api.test.ts"
+    ]
+   },
+   "provides": [
+    "types from web/src/data/types.ts: ClueKind, Scope, QuestionId, Clue, Place, Evidence, FoldedPlace, Line, NextQuestion, Shortlist, Stations, Health, NotesReading, Example, Story, Method, MethodRanks, CaseResult, GroupTotal, CaseGroup, SpellingTest, Results",
+    "types from web/src/data/api.ts: ErrorCode, ApiError",
+    "wasStopped(error: unknown): boolean from web/src/data/api.ts",
+    "messageOf(error: unknown): string from web/src/data/api.ts",
+    "rank(clues: Omit<Clue, \"quote\">[], scope: Scope, asked: QuestionId[] = [], signal?: AbortSignal): Promise<Shortlist> from web/src/data/api.ts",
+    "getHealth(signal?: AbortSignal): Promise<Health> from web/src/data/api.ts",
+    "getStations(signal?: AbortSignal): Promise<Stations> from web/src/data/api.ts",
+    "getExamples(signal?: AbortSignal): Promise<Example[]> from web/src/data/api.ts",
+    "getStory(signal?: AbortSignal): Promise<Story> from web/src/data/api.ts",
+    "getResults(signal?: AbortSignal): Promise<Results> from web/src/data/api.ts",
+    "readNotes(notes: string, signal?: AbortSignal): Promise<NotesReading> from web/src/data/api.ts",
+    "fakeServer(answers: Record<string, unknown>): Sent[] and the invented CLUE, PLACE, SHORTLIST, STATIONS and STORY from web/src/data/testing.ts"
+   ],
+   "requires": [
+    "pyproject.toml"
+   ],
+   "gate": {
+    "run": "npm --prefix web test -- src/data/api.test.ts",
+    "expect": "PASS"
+   },
+   "commit": "feat(frontend-data): types and API client",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-data:30",
+   "subsystem": "frontend-data",
+   "title": "Rules for clues and short texts",
+   "plan": "docs/superpowers/plans/2026-12-23-frontend-data.md",
+   "depends_on": [
+    "frontend-data:29"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "web/src/data/clues.ts",
+     "web/src/data/words.ts"
+    ],
+    "modify": [],
+    "test": [
+     "web/src/data/clues.test.ts",
+     "web/src/data/words.test.ts"
+    ]
+   },
+   "provides": [
+    "cleanNames(names: string[]): string[] from web/src/data/clues.ts",
+    "whatIsMissing(clue: Clue): string | null from web/src/data/clues.ts",
+    "readyClues(clues: Clue[]): Clue[] from web/src/data/clues.ts",
+    "MAX_CLUES = 12 from web/src/data/clues.ts",
+    "MAX_VERSIONS = 5 from web/src/data/clues.ts",
+    "TYPED_KINDS: readonly ClueKind[] = [\"name\", \"near\", \"travel\", \"region\", \"other\"] from web/src/data/clues.ts",
+    "shareText(share: number): string from web/src/data/words.ts",
+    "placeText(place: Place): string from web/src/data/words.ts",
+    "positionText(place: Place): string | null from web/src/data/words.ts",
+    "rankOf(weights: number[] | undefined, index: number): number | null from web/src/data/words.ts"
+   ],
+   "requires": [
+    "types from web/src/data/types.ts: ClueKind, Scope, QuestionId, Clue, Place, Evidence, FoldedPlace, Line, NextQuestion, Shortlist, Stations, Health, NotesReading, Example, Story, Method, MethodRanks, CaseResult, GroupTotal, CaseGroup, SpellingTest, Results",
+    "fakeServer(answers: Record<string, unknown>): Sent[] and the invented CLUE, PLACE, SHORTLIST, STATIONS and STORY from web/src/data/testing.ts"
+   ],
+   "gate": {
+    "run": "npm --prefix web test -- src/data/clues.test.ts src/data/words.test.ts",
+    "expect": "PASS"
+   },
+   "commit": "feat(frontend-data): clue rules and short texts",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-data:31",
+   "subsystem": "frontend-data",
+   "title": "State of the Find page",
+   "plan": "docs/superpowers/plans/2026-12-23-frontend-data.md",
+   "depends_on": [
+    "frontend-data:29",
+    "frontend-data:30"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "web/src/data/useResource.ts",
+     "web/src/data/useFind.ts"
+    ],
+    "modify": [],
+    "test": [
+     "web/src/data/useFind.test.tsx"
+    ]
+   },
+   "provides": [
+    "types from web/src/data/useResource.ts: Resource",
+    "useResource<T>(load: (signal: AbortSignal) => Promise<T>): Resource<T> from web/src/data/useResource.ts",
+    "types from web/src/data/useFind.ts: Find",
+    "useFind(): Find from web/src/data/useFind.ts",
+    "WAIT_MS = 300 from web/src/data/useFind.ts"
+   ],
+   "requires": [
+    "types from web/src/data/types.ts: ClueKind, Scope, QuestionId, Clue, Place, Evidence, FoldedPlace, Line, NextQuestion, Shortlist, Stations, Health, NotesReading, Example, Story, Method, MethodRanks, CaseResult, GroupTotal, CaseGroup, SpellingTest, Results",
+    "types from web/src/data/api.ts: ErrorCode, ApiError",
+    "wasStopped(error: unknown): boolean from web/src/data/api.ts",
+    "messageOf(error: unknown): string from web/src/data/api.ts",
+    "rank(clues: Omit<Clue, \"quote\">[], scope: Scope, asked: QuestionId[] = [], signal?: AbortSignal): Promise<Shortlist> from web/src/data/api.ts",
+    "getHealth(signal?: AbortSignal): Promise<Health> from web/src/data/api.ts",
+    "getStations(signal?: AbortSignal): Promise<Stations> from web/src/data/api.ts",
+    "getExamples(signal?: AbortSignal): Promise<Example[]> from web/src/data/api.ts",
+    "getStory(signal?: AbortSignal): Promise<Story> from web/src/data/api.ts",
+    "getResults(signal?: AbortSignal): Promise<Results> from web/src/data/api.ts",
+    "readNotes(notes: string, signal?: AbortSignal): Promise<NotesReading> from web/src/data/api.ts",
+    "cleanNames(names: string[]): string[] from web/src/data/clues.ts",
+    "whatIsMissing(clue: Clue): string | null from web/src/data/clues.ts",
+    "readyClues(clues: Clue[]): Clue[] from web/src/data/clues.ts",
+    "MAX_CLUES = 12 from web/src/data/clues.ts",
+    "MAX_VERSIONS = 5 from web/src/data/clues.ts",
+    "TYPED_KINDS: readonly ClueKind[] = [\"name\", \"near\", \"travel\", \"region\", \"other\"] from web/src/data/clues.ts",
+    "fakeServer(answers: Record<string, unknown>): Sent[] and the invented CLUE, PLACE, SHORTLIST, STATIONS and STORY from web/src/data/testing.ts"
+   ],
+   "gate": {
+    "run": "npm --prefix web test -- src/data/useFind.test.tsx",
+    "expect": "PASS"
+   },
+   "commit": "feat(frontend-data): state of the Find page",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-data:32",
+   "subsystem": "frontend-data",
+   "title": "State of the Story page",
+   "plan": "docs/superpowers/plans/2026-12-23-frontend-data.md",
+   "depends_on": [
+    "frontend-data:29",
+    "frontend-data:30",
+    "frontend-data:31"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "web/src/data/useStory.ts"
+    ],
+    "modify": [],
+    "test": [
+     "web/src/data/useStory.test.tsx"
+    ]
+   },
+   "provides": [
+    "types from web/src/data/useStory.ts: StoryState",
+    "useStory(): StoryState from web/src/data/useStory.ts"
+   ],
+   "requires": [
+    "types from web/src/data/types.ts: ClueKind, Scope, QuestionId, Clue, Place, Evidence, FoldedPlace, Line, NextQuestion, Shortlist, Stations, Health, NotesReading, Example, Story, Method, MethodRanks, CaseResult, GroupTotal, CaseGroup, SpellingTest, Results",
+    "types from web/src/data/api.ts: ErrorCode, ApiError",
+    "wasStopped(error: unknown): boolean from web/src/data/api.ts",
+    "messageOf(error: unknown): string from web/src/data/api.ts",
+    "rank(clues: Omit<Clue, \"quote\">[], scope: Scope, asked: QuestionId[] = [], signal?: AbortSignal): Promise<Shortlist> from web/src/data/api.ts",
+    "getHealth(signal?: AbortSignal): Promise<Health> from web/src/data/api.ts",
+    "getStations(signal?: AbortSignal): Promise<Stations> from web/src/data/api.ts",
+    "getExamples(signal?: AbortSignal): Promise<Example[]> from web/src/data/api.ts",
+    "getStory(signal?: AbortSignal): Promise<Story> from web/src/data/api.ts",
+    "getResults(signal?: AbortSignal): Promise<Results> from web/src/data/api.ts",
+    "readNotes(notes: string, signal?: AbortSignal): Promise<NotesReading> from web/src/data/api.ts",
+    "types from web/src/data/useResource.ts: Resource",
+    "useResource<T>(load: (signal: AbortSignal) => Promise<T>): Resource<T> from web/src/data/useResource.ts",
+    "shareText(share: number): string from web/src/data/words.ts",
+    "placeText(place: Place): string from web/src/data/words.ts",
+    "positionText(place: Place): string | null from web/src/data/words.ts",
+    "rankOf(weights: number[] | undefined, index: number): number | null from web/src/data/words.ts",
+    "fakeServer(answers: Record<string, unknown>): Sent[] and the invented CLUE, PLACE, SHORTLIST, STATIONS and STORY from web/src/data/testing.ts"
+   ],
+   "gate": {
+    "run": "npm --prefix web test -- src/data/useStory.test.tsx",
+    "expect": "PASS"
+   },
+   "commit": "feat(frontend-data): state of the Story page",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-data:33",
+   "subsystem": "frontend-data",
+   "title": "Check that page types match the server",
+   "plan": "docs/superpowers/plans/2026-12-23-frontend-data.md",
+   "depends_on": [
+    "engine:8",
+    "evaluation:18",
+    "server:26",
+    "server:27",
+    "frontend-data:29"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [],
+    "modify": [],
+    "test": [
+     "tests/test_contract.py"
+    ]
+   },
+   "provides": [],
+   "requires": [
+    "eval.publish.build() -> dict",
+    "class slh.quota.MemoryCounter() with .add(day: str) -> int",
+    "class slh.quota.Quota(counter: MemoryCounter | UpstashCounter, limit: int = DAILY_LIMIT, day: Callable[[], str] = today) with .take() -> int",
+    "class slh.server.Holder(load = Engine.load, wait: float = 25.0) with .start() -> threading.Thread; .get() -> Engine",
+    "slh.server.create_app(holder: Holder, client: Adaption, quota: Quota, pages: Path = PAGES, results: Path = RESULTS, ai_settings: Path = FOLDER / 'ai.json') -> FastAPI",
+    "tests.small.engine()",
+    "tests.test_publish.results(tmp_path, monkeypatch)",
+    "tests.test_server.FOUND",
+    "class tests.test_server.FakeAI(*answers) with .ask(*arguments)",
+    "tests.test_server.NAME = {'id': 'c1', 'kind': 'name', 'names': ['Tamsole'], 'hours': None}",
+    "tests.test_server.NOTES = 'Zebedee says the village is Tamsole, near Birpat.'",
+    "types from web/src/data/types.ts: ClueKind, Scope, QuestionId, Clue, Place, Evidence, FoldedPlace, Line, NextQuestion, Shortlist, Stations, Health, NotesReading, Example, Story, Method, MethodRanks, CaseResult, GroupTotal, CaseGroup, SpellingTest, Results",
+    "eval/publish.py"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest",
+    "expect": "PASS"
+   },
+   "commit": "test: page types match what the server sends",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "deploy-and-docs:34",
+   "subsystem": "deploy-and-docs",
+   "title": "Hosting files and a site check",
+   "plan": "docs/superpowers/plans/2026-12-23-deploy-and-docs.md",
+   "depends_on": [
+    "engine:1"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "tools/check_site.py",
+     ".vercelignore",
+     "vercel.json"
+    ],
+    "modify": [],
+    "test": [
+     "tests/test_check_site.py"
+    ]
+   },
+   "provides": [
+    "tools/check_site.py"
+   ],
+   "requires": [
+    "pyproject.toml"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m pytest tests/test_check_site.py",
+    "expect": "PASS"
+   },
+   "commit": "feat(deploy): hosting files and a site check",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "deploy-and-docs:35",
+   "subsystem": "deploy-and-docs",
+   "title": "Test deploy of the server and data (needs the builder)",
+   "plan": "docs/superpowers/plans/2026-12-23-deploy-and-docs.md",
+   "depends_on": [
+    "engine:7",
+    "evaluation:15",
+    "server:28",
+    "deploy-and-docs:34"
+   ],
+   "effort": "medium",
+   "model_tier": "top",
+   "files": {
+    "create": [
+     "docs/gates/test-deploy.json"
+    ],
+    "modify": [
+     ".gitignore"
+    ],
+    "test": []
+   },
+   "provides": [
+    "docs/gates/test-deploy.json"
+   ],
+   "requires": [
+    "settings/ranking.json",
+    "settings/sound.json",
+    "app.py",
+    "tools/check_site.py"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m tools.check_site docs/gates/test-deploy.json",
+    "expect": "PASS"
+   },
+   "commit": "docs(deploy): record the test deploy",
+   "human_gate": true,
+   "gate_profile": "deploy",
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "deploy-and-docs:36",
+   "subsystem": "deploy-and-docs",
+   "title": "README and licence",
+   "plan": "docs/superpowers/plans/2026-12-23-deploy-and-docs.md",
+   "depends_on": [
+    "engine:5",
+    "evaluation:25",
+    "server:28"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "LICENSE"
+    ],
+    "modify": [
+     "README.md"
+    ],
+    "test": []
+   },
+   "provides": [
+    "README.md with the line '- Live app: TBD-post-build:live link'"
+   ],
+   "requires": [
+    "eval/results/results.json",
+    "app.py",
+    "tools/build_data.py"
+   ],
+   "gate": {
+    "run": "$want = @('# Sounds Like Home','## Demo','## What it does','## Quickstart','## Built at ForgeHacks December 2026','## How it works','## Tech stack','## Run locally','## License'); $stamp = '<!-- readme-schema: R1-web-app v1 -->'; $lines = Get-Content README.md -Encoding UTF8; $inFence = $false; $got = foreach ($l in $lines) { if ($l -match '^```') { $inFence = -not $inFence } elseif (-not $inFence -and $l -cmatch '^#{1,2} ') { $l } }; $ok = ($got.Count -eq $want.Count); if ($ok) { for ($i = 0; $i -lt $want.Count; $i++) { if ($got[$i] -cne $want[$i]) { $ok = $false } } }; if ($ok -and ($lines[0] -ceq $stamp)) { 'PASS' } else { 'FAIL' }",
+    "expect": "PASS"
+   },
+   "commit": "docs: README and licence",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "deploy-and-docs:37",
+   "subsystem": "deploy-and-docs",
+   "title": "Full deploy (needs the builder)",
+   "plan": "docs/superpowers/plans/2026-12-23-deploy-and-docs.md",
+   "depends_on": [
+    "evaluation:25",
+    "deploy-and-docs:34",
+    "deploy-and-docs:35",
+    "deploy-and-docs:36"
+   ],
+   "effort": "medium",
+   "model_tier": "top",
+   "files": {
+    "create": [
+     "docs/gates/deployment.json"
+    ],
+    "modify": [
+     "README.md",
+     ".gitignore"
+    ],
+    "test": []
+   },
+   "provides": [],
+   "requires": [
+    "docs/gates/test-deploy.json",
+    "eval/results/results.json",
+    "README.md with the line '- Live app: TBD-post-build:live link'",
+    "tools/check_site.py"
+   ],
+   "gate": {
+    "run": "uv run python -X utf8 -m tools.check_site docs/gates/deployment.json --pages --ai",
+    "expect": "PASS"
+   },
+   "commit": "docs(deploy): record the live link",
+   "human_gate": true,
+   "gate_profile": "deploy",
+   "allow_empty": false,
+   "status": "pending"
+  }
+ ]
+}

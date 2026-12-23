@@ -1,7 +1,7 @@
 # Sounds Like Home: design spec
 
 - **Date:** 2026-12-23
-- **Status:** approved by the builder on 2026-12-23, with the changes now included below
+- **Status:** approved by the builder on 2026-12-23. Section 13 lists what changed afterwards, while the plans were written and tested.
 - **Brief:** `docs/idea-forge/2026-12-23-sounds-like-home-brief.md`
 - **Event facts:** `docs/resources/2026-12-23-forgehacks-december-2026/event.md`
 
@@ -56,7 +56,7 @@ These come from the brief and apply to every task.
 One Python 3.12 server (FastAPI) serves both the built React pages and the API. The ranking is ordinary code over in-memory arrays, with no database.
 
 ```
-sources (public files) --build once--> data/processed/*.npz (committed, 24 MB)
+sources (public files) --build once--> data/processed/*.npz (committed, 23 MB)
                                               |
 notes --> AI reads clues --> code checks quotes --> clues --> ranking --> shortlist + evidence
           (Adaption)                                 ^                          |
@@ -74,7 +74,7 @@ typed clues -----------------------------------------+                next quest
 
 The first four and the last each get a plan. Step 1.5 writes the UI plan.
 
-**Measured on the builder's laptop with a throwaway test (2026-12-23):** about 150 MB peak memory, 30–70 ms to search one name, about 0.2 s for four scoring passes over every place, about 2 s to load the data and build the search index. The estimate for a full ranking is about half a second.
+**Measured on the builder's laptop with the tested plan code (2026-12-23):** about 210 MB of memory in use and 280 MB at the peak, about 4 to 6 s to load the data and build the search index, and 0.15 to 1.2 s for a full ranking.
 
 **Targets:** a ranking finishes within 1.5 s on the laptop, and the server uses at most 400 MB of memory.
 
@@ -97,7 +97,7 @@ The first four and the last each get a plan. Step 1.5 writes the UI plan.
 ### Rules
 
 - **OpenStreetMap data stays separate.** It goes in its own processed file under ODbL, together with anything worked out from it, including the sub-district centres. Other processed files hold no OpenStreetMap data. The server combines them only in memory. Every source is credited on the About page and in the README.
-- **Official villages have no coordinates.** They are placed at the centre of their sub-district, found by matching state, district and sub-district names to the labelled OpenStreetMap points. A test located 95.8% of villages this way. In the median sub-district, 90% of points lie within 11 km of the centre. Another 2.0% can be placed only by district, and 2.3% not at all.
+- **Official villages have no coordinates.** They are placed at the centre of their sub-district, found by matching state, district and sub-district names to the labelled OpenStreetMap points. The finished data places 96.1% of villages this way. In the median sub-district, 90% of points lie within 11 km of the centre. Another 1.7% can be placed only by district, and 2.2% not at all.
 - **Location quality is kept.** Each place records whether its position is exact, sub-district, district or unknown. A place with unknown position gets a neutral score from location clues, not a penalty. The evidence says the position is approximate.
 - **Trains:** hours between two stations on a train are estimated from the share of the route's length between them, times the train's total hours. Every route point in the file matches a known station.
 - **No station is dropped.** All 8,697 are searchable, including those with very long names.
@@ -105,7 +105,7 @@ The first four and the last each get a plan. Step 1.5 writes the UI plan.
 
 ### Size and delivery
 
-The processed data is **about 24 MB** in total. The largest file is about 9 MB. **It is committed to the repo.**
+The processed data is **about 23 MB** in total. The largest file is about 9 MB. **It is committed to the repo.**
 
 | Destination | How it gets there |
 |---|---|
@@ -115,7 +115,7 @@ The processed data is **about 24 MB** in total. The largest file is about 9 MB. 
 
 - Raw downloads (about 147 MB) go in `data/raw/`, which git ignores.
 - One command, documented in the README, rebuilds the processed data from the sources. Nobody needs it to run the app.
-- Processed files are committed once they are final, because every new version adds about 24 MB to the repo's history.
+- Processed files are committed once they are final, because every new version adds about 23 MB to the repo's history.
 - No file may exceed 50 MB, where GitHub starts to warn.
 
 ## 5. Ranking
@@ -127,27 +127,28 @@ The processed data is **about 24 MB** in total. The largest file is about 9 MB. 
 | `name` | "the place sounded like Akampur"; may hold several remembered versions | yes |
 | `near` | "near a place, river or hill called X", with an optional travel time | yes |
 | `travel` | "about N hours by train to Y" | yes |
-| `region` | "Unnao district", "Uttar Pradesh" | yes |
+| `region` | "Unnao district", "Uttar Pradesh" | yes; a name we do not recognise as a district or state is treated as a nearby place |
+| `guess` | the AI's own guesses, only if section 6 allows it | yes, as a weak clue |
 | `other` | language, food, a temple, a family trade | no; shown as "not used" |
 
 ### Score
 
 For place *h* and clue *c*, let *f* be how well the place fits the clue, from 0 to 1. The clue adds:
 
-> log( (1 − ε) · f + ε )
+> log( (1 − ε) · f + ε · f̄ )
 
-ε is the chance that this kind of clue is simply wrong. The most a clue can cost a place is therefore log ε, which is the cap that makes rule 1 true. A place's score is the sum over its clues. All places start equal.
+ε is the chance that this kind of clue is simply wrong, and f̄ is the average fit over all the places being searched. Even a place that does not fit at all keeps ε · f̄, which is the cap that makes rule 1 true. A place with unknown position gets f̄, so it is neither helped nor harmed. A place's score is the sum over its clues. All places start equal.
 
 - **Name:** *f* falls as the learned sound distance grows. With several remembered versions, the closest one counts.
-- **Near:** the best-sounding match among places, stations and natural features around *h*, reduced smoothly with distance. If a travel time is given, the expected reach is that time multiplied by the median train speed in the timetable data. Otherwise the reach is a fixed short distance.
+- **Near:** the best-sounding match among places, stations and natural features around *h*, reduced smoothly with distance. If a travel time is given, the expected reach is that time multiplied by the median train speed in the timetable data, up to 150 km. Otherwise the reach is a fixed short distance.
 - **Travel:** compares the remembered hours with the estimated hours on direct trains between a station near *h* and any station near the named city, on a ratio scale. Stations without a direct train use an estimate from distance and are marked as such.
-- **Region:** 1 inside the named district or state, falling smoothly with distance outside it.
+- **Region:** 1 inside the named district or state, whichever source a place comes from, falling smoothly with distance outside it.
 
 ### Sound-alike model
 
 Letter-swap, insertion and deletion costs are learned from GeoNames spelling pairs. There are 15,466 pairs of differing Latin spellings, but many are really two different names: the brief's hand check found 57 of 100 genuine. The fit therefore treats each pair as either a respelling or an unrelated name, and learns only from the first kind.
 
-- **The pairs are split before fitting:** 70% to fit, 10% to choose settings, 20% held out. The split is by place, so no place appears on both sides. Pairs that share a spelling with a held-out pair are removed from fitting.
+- **The pairs are split before fitting:** 70% to fit, 10% to choose settings, 20% held out. The split is by place, so no place appears on both sides. No spelling appears both in the held-out part and in the other two: held-out pairs that share one are dropped.
 - **Fast search:** a letter-pair index picks candidate names, then the learned model scores them. Its size is set using the fitting pairs only, and it must keep at least 98% of the full search's top 10.
 - **Disclosure:** during design, three of six names in a speed test came from the Lion case, and the fast search handled one of them ("Ginestlay") poorly. No ranking was seen. That is why the size may be set only from spelling data.
 
@@ -184,7 +185,7 @@ The runner enforces this. It refuses to run new cases without a committed, uncha
 | Tuning cases | the six non-Lion cases already in the brief | no; reported separately and labelled as tuning cases |
 | **New cases** | published cases found during planning, at least six wanted | **yes, only these** |
 | Lion case | Saroo Brierley | no; reported on its own |
-| Held-out spellings | 20% of the GeoNames pairs | no; reported on its own |
+| Held-out spellings | a fixed sample of 1,000 from the held-out 20% of the GeoNames pairs | no; reported on its own |
 | AI-written mishearings | place names sampled with a fixed seed, misheard by a language model with a fixed prompt | no; reported on its own |
 
 **Rules for new cases**
@@ -198,12 +199,12 @@ The runner enforces this. It refuses to run new cases without a committed, uncha
 
 ### What counts as a hit
 
-A place is a hit when it is within 30 km of the reported town, or inside the reported sub-district. A folded line is judged by its lead place only. We report top 1, top 10 and top 50, plus the exact rank, **both with and without folding**. For spelling tests, a hit is the right name.
+A place is a hit when it is within 30 km of the reported town, or inside the reported sub-district. A folded line is judged by its lead place only. We report top 1, top 10 and top 50, plus the exact rank, **both with and without folding** (lines are folded from the best 2,000 places, so a worse place has only a rank without folding). For spelling tests, a hit is the right name, and names at the same distance share the middle rank.
 
 ### Baselines
 
 - **Ordinary fuzzy search:** plain edit distance over the same place list, with the same clues where it can use them.
-- **The AI alone:** the same clues, the same hit rule and 10 guesses. It uses `glm-5.2`, the most expensive model Adaption lists, so that we do not compare against a weak opponent. If that model cannot return valid JSON on the tuning cases, `qwen3.5-397b` replaces it. The choice is final once the settings are locked.
+- **The AI alone:** the same clues, the same hit rule and 10 guesses, at high reasoning effort. It also gets the `other` clues, which our ranking cannot use. It uses `glm-5.2`, the most expensive model Adaption lists, so that we do not compare against a weak opponent. If that model cannot return valid JSON on the tuning cases, `qwen3.5-397b` replaces it. A technical fault, such as a lost connection, never counts as a reason. The choice is final once the settings are locked.
   - Each guess is a place name with its district and state. Code looks it up on our place list **inside the district the AI named**. If the village is not found there, the centre of that district is used.
   - **A guess also counts as a hit when its name (allowing spelling differences) and its district match the confirmed place, even if our list lookup fails.** The AI is never marked wrong because of a gap in our data.
 - The Results page says the AI may already have read these published cases.
@@ -227,6 +228,7 @@ In the last two outcomes the AI's guesses become one more weak clue in Find, lab
 - The Lion case is shown two ways: among 8,697 stations, as in the Story, and among all places.
 - OpenStreetMap gained Ganesh Talai in February 2017, after the film.
 - Case numbers are small. Hindi and Bengali example notes are machine-written and unchecked.
+- The held-out spelling test was run once by mistake during planning (section 13).
 
 ## 7. Server
 
@@ -240,6 +242,7 @@ All text travels in request bodies, never in the web address, because hosts log 
 | `POST /api/rank` | clues in; lines, evidence, unused clues, "too little" flag and next question out. Scope is `places` or `stations` | invalid clues |
 | `GET /api/stations` | station names and positions for the dots | none |
 | `GET /api/story` | the Lion case's three clues and fixed captions | none |
+| `GET /api/examples` | the three example notes with their labels | none |
 | `GET /api/results` | the committed results file | results not produced yet |
 | `GET /api/health` | ready, or still loading | none |
 
@@ -374,8 +377,31 @@ Creating accounts, adding secrets and deploying are all `human_gate`. The app ru
 | Is spoken language scored? | no | builder |
 | Which cases count towards the claim? | only new cases run after the lock | builder |
 | Is there a Hindi or Bengali checker? | no; the notes are labelled machine-written and unchecked | builder |
-| Is the processed data committed? | yes, about 24 MB | measured; this spec |
+| Is the processed data committed? | yes, about 23 MB | measured; this spec |
 | Which model is the AI alone? | `glm-5.2`, the most expensive one listed | this spec |
 | How is a folded line judged? | by its lead place only | this spec |
 | When may work on the pages start? | after the AI comparison; server and frontend data tasks may run alongside it | builder |
 | How does the sound model work? | learned letter costs, rather than a neural network or hand-written rules | approved in part 1 |
+
+## 13. Changes made while planning (2026-12-23)
+
+All the code in the plans was written and tested in a scratch folder first. That led to these changes. The text above already includes them.
+
+| Change | Why |
+|---|---|
+| The floor of a clue's score is ε times the **average** fit, not ε alone | With a plain ε, 1.5 million unrelated places together outweighed a perfect match, and every share came out near 0%. No clue can remove a place under either formula. |
+| A sixth clue kind, `guess` | It holds the AI's own guesses if the comparison ends "level" or "AI ahead". |
+| An unrecognised `region` is treated as a nearby place | People may give a town when asked for a district. |
+| The held-out spelling test uses a fixed sample of 1,000 pairs, with shared middle ranks | All pairs would take about five minutes. Middle ranks stop either method from gaining by ties. |
+| The AI alone also gets the `other` clues and high reasoning effort | It should be as strong an opponent as we can make it. |
+| Overlapping spelling pairs are dropped from the held-out part, not from the fitting part | The approved text removed them from fitting. Doing it the other way keeps the two parts just as separate and leaves the sound model as it was, which matters because of the mistake below. The held-out part has 2,458 pairs. |
+| A "near" clue reaches at most 150 km | A place a day away is not near, and one such clue could use up the server's memory. |
+| A deploy never starts from a push to GitHub | The Vercel program connects the repository by itself, and a push would replace the finished site with one without pages. |
+| `uv` runs all Python commands | The same command works in every shell and folder. |
+| Measured sizes, speed and memory replace the estimates | The finished data and code were measured. |
+
+**18 new cases** were found and committed before anything was run (`eval/cases/`).
+
+**A mistake to disclose.** A practice run of the evaluation used invented cases, but it scored the real held-out spelling sample once. The sound model had already been chosen and has not been changed since. About a quarter of the held-out pairs were dropped afterwards, because they shared a spelling with the fitting pairs; no score was looked at for that. The Results page says so.
+
+**What was run while planning:** the six tuning cases, as the rules allow. The new cases and the Lion case have not been run through our ranking, fuzzy search or any AI model.
