@@ -14,6 +14,8 @@ Built 2026-12-23 by resource-extractor (Step 0a). Next reader: idea-forge.
 **Wording:** names, numbers, dates, weights, model IDs, commands and URLs are exact. Descriptive text from websites is condensed rather than copied word for word; use the links for original wording. Lines marked "our note", "our suggestion", "our reading" or "derived" are not from a source.
 
 ## Needs a decision or answer
+**Update 2026-12-23 (supersedes the stacking items below):** a special prize **can** be won alongside an overall or track prize. Source: relayed by the builder to the guide session; no written organizer statement is in this pack.
+
 1. **Eligibility.** Current students only. No published route for non-students; the public question about it is unanswered.
 2. **Adaption prizes.** No criteria published for either.
 3. **Vixentio.** Required evidence and the plan behind the free access are not published.

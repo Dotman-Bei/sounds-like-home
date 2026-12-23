@@ -69,6 +69,8 @@ Judges are a panel of mentors plus industry and academic judges; the panel break
 Devpost labels these totals as cash; its own notes say they are mostly non-cash. Track and special prizes are in `tracks.md`. Winners must answer prize emails within 14 days [R].
 
 ### Can prizes be combined?
+**Update 2026-12-23 (supersedes the lines below on stacking):** a special prize **can** be won alongside an overall or track prize. Source: relayed by the builder to the guide session; no written organizer statement is in this pack.
+
 - **Track vs overall:** a top-3 overall project cannot take its track prize; it passes to the next-highest project in the track [D][S].
 - **Special prizes + overall/track: not stated for December.** In October the organizers applied one prize per project (https://forgehacks-2026.devpost.com/updates/46942-meet-the-winners). **Do not assume the Adaption, Vixentio or Prelint prizes stack.**
 

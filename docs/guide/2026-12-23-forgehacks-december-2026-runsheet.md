@@ -11,7 +11,7 @@ Guide session started 2026-12-23. Guide seat: `claude-sonnet-5-5` at open, `clau
 - **Required to be judged:** demo video ≤3 min, public on YouTube/Vimeo or similar · GitHub repo (public, or private and shared with team@forgehacks.dev) · written description (problem + users, technical approach + AI use, impact) · one track. Screenshots, architecture diagram and deployment link recommended.
 - **Tracks (pick ONE):** AI + Education · **AI for Social Good** · AI + Cybersecurity · Open Innovation. Every project also competes for overall 1st/2nd/3rd.
 - **Prizes:** overall 1st $93 cash + ~$11.8k non-cash; 2nd/3rd non-cash. Track prize = certificate + recognition + perks TBA, goes to the best track project **outside the overall top 3**. Special: Vixentio $100 + Team month (several AI agents — team-built or in-product) · Best Use of Adaption $100 and The Adaption Prize $100 (no criteria published) · Best Prelint Catch $100 + $2,000 credits (needs PRs during the build + public X/LinkedIn post before deadline) · Tin $300 credits (first 100).
-- **Stacking special prizes with overall/track: NOT STATED.** October applied one prize per project. Do not count on stacking.
+- **Special prizes stack with overall/track: YES** (relayed by the user 2026-12-23; no written organizer statement on file. Keep the written reply if there is one). October had applied one prize per project.
 
 ## Project repo
 - `Dotman-Bei/forgehacks-december-2026` — private, created by the guide 2026-12-23. Local clone: `C:\Users\bamig\Documents\VIBE CODE\Hackathons\forgehacks-december-2026`.
@@ -34,9 +34,9 @@ Win the AI for Social Good track and qualify for first place overall (user's wor
 | Mode | Guided | Approvals at idea choice matter. |
 | Step 0 track | AI for Social Good only | User's goal; overall rubric is the same for all tracks. |
 | Risk appetite | **safe-feasible** (confirmed) | Innovation ≈20%, under the 30% trigger; ~4 days. Execution + presentation reward a finished, measured demo. |
-| Vixentio prize | Opportunistic: keep multi-agent evidence (dispatch logs, attribution, README section) | The pipeline is already multi-agent; near-zero cost. Evidence rules unpublished. |
-| Adaption | Optional for idea-forge: use only if it improves the core | Criteria unpublished; training takes hours; needs an account/API key. |
-| Prelint prize | **Skip** (guide's recommendation, user may override) | Needs a PR-based build + public post revealing the project; $100, may not stack. |
+| Vixentio prize | Pursue (stacks): keep multi-agent evidence (dispatch logs, attribution, README section) | The pipeline is already multi-agent; near-zero cost. Evidence rules unpublished. |
+| Adaption | Prefer for idea-forge where low-cost (e.g. hosted inference) and it genuinely helps the core; no model training unless the core needs it | Two $100 prizes that stack; criteria unpublished; training takes hours; needs an account/API key. |
+| Prelint prize | **Skip** (guide's recommendation, user may override) | Stacks, but needs a PR-based build planned at Step 1 + a public post revealing the project before judging; time cost too high for ~94 h. |
 | Kariaa challenge | Skip | Separate build. |
 | Tin credits | User's call | Unrelated to judging. |
 | Step 2 review | `checkpoint` for first 2–3 tasks, then `autonomous` (lean; confirm at Step 2 prep) | Time-boxed. |
@@ -62,6 +62,6 @@ User confirms they are a current student, then pastes the Step 0 kickoff into a 
 
 ## Open blockers
 1. **Eligibility — current students only.** No route for non-students is published; a recent graduate's question is unanswered. User to confirm.
-2. **Unanswered by organizers:** Adaption prize criteria · Vixentio evidence + access tier · prize stacking · (non-student eligibility). One email to team@forgehacks.dev covers them; user sends.
+2. **Unanswered by organizers:** Adaption prize criteria · Vixentio evidence + access tier · (non-student eligibility). One email to team@forgehacks.dev covers them; user sends.
 3. **Kit divergence.** `seesaw-frontend` is 6 ahead / 18 behind `origin/main`, with an uncommitted `frontend-history.md` edit. **Merge `origin/main` before Step 2.5** (user's call).
 4. **Discord #participant-perks** codes — user to fetch (or ask team@forgehacks.dev).
