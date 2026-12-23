@@ -6,6 +6,7 @@
   "evaluation",
   "server",
   "frontend-data",
+  "frontend-ui",
   "deploy-and-docs"
  ],
  "tasks": [
@@ -1737,6 +1738,455 @@
    "commit": "docs(deploy): record the live link",
    "human_gate": true,
    "gate_profile": "deploy",
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-ui:38",
+   "subsystem": "frontend-ui",
+   "title": "Design tokens, fonts and shared styles",
+   "plan": "docs/superpowers/plans/2026-12-24-frontend-ui.md",
+   "depends_on": [
+    "evaluation:22",
+    "frontend-data:29"
+   ],
+   "effort": "low",
+   "files": {
+    "create": [
+     "web/src/ui/tokens.css",
+     "web/src/ui/base.css"
+    ],
+    "modify": [
+     "web/package.json",
+     "web/package-lock.json"
+    ],
+    "test": [
+     "web/src/ui/tokens.test.ts"
+    ]
+   },
+   "provides": [
+    "web/src/ui/tokens.css and base.css: the tokens and the shared classes",
+    "npm packages react-router 8.5.5, @fontsource-variable/newsreader 5.3.1 and @fontsource/courier-prime 5.3.1"
+   ],
+   "requires": [],
+   "gate": {
+    "run": "npm --prefix web test -- src/ui/tokens.test.ts",
+    "expect": "PASS"
+   },
+   "commit": "feat(frontend-ui): design tokens, fonts and shared styles",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-ui:39",
+   "subsystem": "frontend-ui",
+   "title": "Page frame, router and the About page",
+   "plan": "docs/superpowers/plans/2026-12-24-frontend-ui.md",
+   "depends_on": [
+    "evaluation:22",
+    "frontend-data:29",
+    "frontend-ui:38"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "web/index.html",
+     "web/public/favicon.svg",
+     "web/src/main.tsx",
+     "web/src/App.tsx",
+     "web/src/routes.ts",
+     "web/src/ui/Frame.tsx",
+     "web/src/ui/parts.tsx",
+     "web/src/pages/About.tsx",
+     "web/src/pages/about.css",
+     "web/src/pages/Missing.tsx"
+    ],
+    "modify": [],
+    "test": [
+     "web/src/App.test.tsx"
+    ]
+   },
+   "provides": [
+    "PageEntry { path: string; title: string; Page: () => ReactNode } and Frame({ pages, children }) from web/src/ui/Frame.tsx",
+    "HouseMark(), Section({ title, id, children }), Group({ label, children }), Waiting({ children }), Trouble({ message, retry? }) and EvidenceList({ evidence }) from web/src/ui/parts.tsx",
+    "CONTACT_RULE: string and NOT_AN_ANSWER: string from web/src/ui/parts.tsx",
+    "PAGES: readonly PageEntry[] from web/src/routes.ts"
+   ],
+   "requires": [
+    "web/src/ui/tokens.css and base.css: the tokens and the shared classes",
+    "npm packages react-router 8.5.5, @fontsource-variable/newsreader 5.3.1 and @fontsource/courier-prime 5.3.1",
+    "types from web/src/data/types.ts: ClueKind, Scope, QuestionId, Clue, Place, Evidence, FoldedPlace, Line, NextQuestion, Shortlist, Stations, Health, NotesReading, Example, Story, Method, MethodRanks, CaseResult, GroupTotal, CaseGroup, SpellingTest, Results"
+   ],
+   "gate": {
+    "run": "npm --prefix web test -- src/App.test.tsx",
+    "expect": "PASS"
+   },
+   "commit": "feat(frontend-ui): page frame, router and the About page",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-ui:40",
+   "subsystem": "frontend-ui",
+   "title": "The field of station dots",
+   "plan": "docs/superpowers/plans/2026-12-24-frontend-ui.md",
+   "depends_on": [
+    "evaluation:22",
+    "frontend-data:29",
+    "frontend-ui:38",
+    "frontend-ui:39"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "web/src/ui/dots.ts",
+     "web/src/ui/DotField.tsx",
+     "web/src/ui/dots.css"
+    ],
+    "modify": [],
+    "test": [
+     "web/src/ui/dots.test.ts",
+     "web/src/ui/DotField.test.tsx"
+    ]
+   },
+   "provides": [
+    "Pin { key: string; lat: number; lon: number; text: string; kind: \"ring\" | \"number\"; side?: \"left\" | \"right\" } from web/src/ui/DotField.tsx",
+    "DotField({ stations, weights?, pins?, label, children? }) from web/src/ui/DotField.tsx"
+   ],
+   "requires": [
+    "types from web/src/data/types.ts: ClueKind, Scope, QuestionId, Clue, Place, Evidence, FoldedPlace, Line, NextQuestion, Shortlist, Stations, Health, NotesReading, Example, Story, Method, MethodRanks, CaseResult, GroupTotal, CaseGroup, SpellingTest, Results",
+    "fakeServer(answers: Record<string, unknown>): Sent[] and the invented CLUE, PLACE, SHORTLIST, STATIONS and STORY from web/src/data/testing.ts",
+    "web/src/ui/tokens.css and base.css: the tokens and the shared classes",
+    "HouseMark(), Section({ title, id, children }), Group({ label, children }), Waiting({ children }), Trouble({ message, retry? }) and EvidenceList({ evidence }) from web/src/ui/parts.tsx"
+   ],
+   "gate": {
+    "run": "npm --prefix web test -- src/ui/dots.test.ts src/ui/DotField.test.tsx",
+    "expect": "PASS"
+   },
+   "commit": "feat(frontend-ui): field of station dots",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-ui:41",
+   "subsystem": "frontend-ui",
+   "title": "The Story page",
+   "plan": "docs/superpowers/plans/2026-12-24-frontend-ui.md",
+   "depends_on": [
+    "evaluation:22",
+    "evaluation:24",
+    "frontend-data:29",
+    "frontend-data:30",
+    "frontend-data:32",
+    "frontend-ui:38",
+    "frontend-ui:39",
+    "frontend-ui:40"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "web/src/pages/Story.tsx",
+     "web/src/pages/story.css"
+    ],
+    "modify": [
+     "web/src/routes.ts"
+    ],
+    "test": [
+     "web/src/pages/Story.test.tsx"
+    ]
+   },
+   "provides": [
+    "StoryPage() from web/src/pages/Story.tsx, in PAGES at /story"
+   ],
+   "requires": [
+    "eval/results/lion.json, committed",
+    "types from web/src/data/types.ts: ClueKind, Scope, QuestionId, Clue, Place, Evidence, FoldedPlace, Line, NextQuestion, Shortlist, Stations, Health, NotesReading, Example, Story, Method, MethodRanks, CaseResult, GroupTotal, CaseGroup, SpellingTest, Results",
+    "fakeServer(answers: Record<string, unknown>): Sent[] and the invented CLUE, PLACE, SHORTLIST, STATIONS and STORY from web/src/data/testing.ts",
+    "shareText(share: number): string from web/src/data/words.ts",
+    "placeText(place: Place): string from web/src/data/words.ts",
+    "types from web/src/data/useStory.ts: StoryState",
+    "useStory(): StoryState from web/src/data/useStory.ts",
+    "web/src/ui/tokens.css and base.css: the tokens and the shared classes",
+    "HouseMark(), Section({ title, id, children }), Group({ label, children }), Waiting({ children }), Trouble({ message, retry? }) and EvidenceList({ evidence }) from web/src/ui/parts.tsx",
+    "CONTACT_RULE: string and NOT_AN_ANSWER: string from web/src/ui/parts.tsx",
+    "PAGES: readonly PageEntry[] from web/src/routes.ts",
+    "Pin { key: string; lat: number; lon: number; text: string; kind: \"ring\" | \"number\"; side?: \"left\" | \"right\" } from web/src/ui/DotField.tsx",
+    "DotField({ stations, weights?, pins?, label, children? }) from web/src/ui/DotField.tsx"
+   ],
+   "gate": {
+    "run": "npm --prefix web test -- src/pages/Story.test.tsx",
+    "expect": "PASS"
+   },
+   "commit": "feat(frontend-ui): Story page",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-ui:42",
+   "subsystem": "frontend-ui",
+   "title": "The Results page",
+   "plan": "docs/superpowers/plans/2026-12-24-frontend-ui.md",
+   "depends_on": [
+    "evaluation:22",
+    "evaluation:25",
+    "frontend-data:29",
+    "frontend-data:30",
+    "frontend-data:31",
+    "frontend-ui:38",
+    "frontend-ui:39",
+    "frontend-ui:41"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "web/src/pages/Results.tsx",
+     "web/src/pages/results.css"
+    ],
+    "modify": [
+     "web/src/routes.ts"
+    ],
+    "test": [
+     "web/src/pages/Results.test.tsx"
+    ]
+   },
+   "provides": [
+    "ResultsPage() from web/src/pages/Results.tsx, in PAGES at /results"
+   ],
+   "requires": [
+    "eval/results/results.json",
+    "types from web/src/data/types.ts: ClueKind, Scope, QuestionId, Clue, Place, Evidence, FoldedPlace, Line, NextQuestion, Shortlist, Stations, Health, NotesReading, Example, Story, Method, MethodRanks, CaseResult, GroupTotal, CaseGroup, SpellingTest, Results",
+    "getResults(signal?: AbortSignal): Promise<Results> from web/src/data/api.ts",
+    "fakeServer(answers: Record<string, unknown>): Sent[] and the invented CLUE, PLACE, SHORTLIST, STATIONS and STORY from web/src/data/testing.ts",
+    "shareText(share: number): string from web/src/data/words.ts",
+    "useResource<T>(load: (signal: AbortSignal) => Promise<T>): Resource<T> from web/src/data/useResource.ts",
+    "web/src/ui/tokens.css and base.css: the tokens and the shared classes",
+    "HouseMark(), Section({ title, id, children }), Group({ label, children }), Waiting({ children }), Trouble({ message, retry? }) and EvidenceList({ evidence }) from web/src/ui/parts.tsx",
+    "PAGES: readonly PageEntry[] from web/src/routes.ts",
+    "StoryPage() from web/src/pages/Story.tsx, in PAGES at /story"
+   ],
+   "gate": {
+    "run": "npm --prefix web test -- src/pages/Results.test.tsx",
+    "expect": "PASS"
+   },
+   "commit": "feat(frontend-ui): Results page",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-ui:43",
+   "subsystem": "frontend-ui",
+   "title": "Notes and clues for the Find page",
+   "plan": "docs/superpowers/plans/2026-12-24-frontend-ui.md",
+   "depends_on": [
+    "evaluation:22",
+    "frontend-data:29",
+    "frontend-data:30",
+    "frontend-data:31",
+    "frontend-ui:38"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "web/src/pages/find/Notes.tsx",
+     "web/src/pages/find/Clues.tsx"
+    ],
+    "modify": [],
+    "test": [
+     "web/src/pages/find/find.test.tsx"
+    ]
+   },
+   "provides": [
+    "Notes({ find, health }) from web/src/pages/find/Notes.tsx",
+    "Clues({ find }) and HoursField({ hours, change, label }) from web/src/pages/find/Clues.tsx"
+   ],
+   "requires": [
+    "types from web/src/data/types.ts: ClueKind, Scope, QuestionId, Clue, Place, Evidence, FoldedPlace, Line, NextQuestion, Shortlist, Stations, Health, NotesReading, Example, Story, Method, MethodRanks, CaseResult, GroupTotal, CaseGroup, SpellingTest, Results",
+    "getExamples(signal?: AbortSignal): Promise<Example[]> from web/src/data/api.ts",
+    "fakeServer(answers: Record<string, unknown>): Sent[] and the invented CLUE, PLACE, SHORTLIST, STATIONS and STORY from web/src/data/testing.ts",
+    "whatIsMissing(clue: Clue): string | null from web/src/data/clues.ts",
+    "MAX_VERSIONS = 5 from web/src/data/clues.ts",
+    "TYPED_KINDS: readonly ClueKind[] = [\"name\", \"near\", \"travel\", \"region\", \"other\"] from web/src/data/clues.ts",
+    "types from web/src/data/useFind.ts: Find",
+    "useResource<T>(load: (signal: AbortSignal) => Promise<T>): Resource<T> from web/src/data/useResource.ts",
+    "web/src/ui/tokens.css and base.css: the tokens and the shared classes"
+   ],
+   "gate": {
+    "run": "npm --prefix web test -- src/pages/find/find.test.tsx",
+    "expect": "PASS"
+   },
+   "commit": "feat(frontend-ui): notes and clues for the Find page",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-ui:44",
+   "subsystem": "frontend-ui",
+   "title": "The shortlist and the Find page",
+   "plan": "docs/superpowers/plans/2026-12-24-frontend-ui.md",
+   "depends_on": [
+    "evaluation:22",
+    "frontend-data:29",
+    "frontend-data:30",
+    "frontend-data:31",
+    "frontend-ui:38",
+    "frontend-ui:39",
+    "frontend-ui:40",
+    "frontend-ui:42",
+    "frontend-ui:43"
+   ],
+   "effort": "high",
+   "files": {
+    "create": [
+     "web/src/pages/find/Places.tsx",
+     "web/src/pages/Find.tsx",
+     "web/src/pages/find.css"
+    ],
+    "modify": [
+     "web/src/routes.ts"
+    ],
+    "test": [
+     "web/src/pages/Find.test.tsx"
+    ]
+   },
+   "provides": [
+    "FindPage() from web/src/pages/Find.tsx, in PAGES at /",
+    "web/src/pages/find.css"
+   ],
+   "requires": [
+    "types from web/src/data/types.ts: ClueKind, Scope, QuestionId, Clue, Place, Evidence, FoldedPlace, Line, NextQuestion, Shortlist, Stations, Health, NotesReading, Example, Story, Method, MethodRanks, CaseResult, GroupTotal, CaseGroup, SpellingTest, Results",
+    "getHealth(signal?: AbortSignal): Promise<Health> from web/src/data/api.ts",
+    "getStations(signal?: AbortSignal): Promise<Stations> from web/src/data/api.ts",
+    "fakeServer(answers: Record<string, unknown>): Sent[] and the invented CLUE, PLACE, SHORTLIST, STATIONS and STORY from web/src/data/testing.ts",
+    "shareText(share: number): string from web/src/data/words.ts",
+    "placeText(place: Place): string from web/src/data/words.ts",
+    "positionText(place: Place): string | null from web/src/data/words.ts",
+    "useResource<T>(load: (signal: AbortSignal) => Promise<T>): Resource<T> from web/src/data/useResource.ts",
+    "useFind(): Find from web/src/data/useFind.ts",
+    "web/src/ui/tokens.css and base.css: the tokens and the shared classes",
+    "HouseMark(), Section({ title, id, children }), Group({ label, children }), Waiting({ children }), Trouble({ message, retry? }) and EvidenceList({ evidence }) from web/src/ui/parts.tsx",
+    "CONTACT_RULE: string and NOT_AN_ANSWER: string from web/src/ui/parts.tsx",
+    "PAGES: readonly PageEntry[] from web/src/routes.ts",
+    "Pin { key: string; lat: number; lon: number; text: string; kind: \"ring\" | \"number\"; side?: \"left\" | \"right\" } from web/src/ui/DotField.tsx",
+    "DotField({ stations, weights?, pins?, label, children? }) from web/src/ui/DotField.tsx",
+    "ResultsPage() from web/src/pages/Results.tsx, in PAGES at /results",
+    "Notes({ find, health }) from web/src/pages/find/Notes.tsx",
+    "Clues({ find }) and HoursField({ hours, change, label }) from web/src/pages/find/Clues.tsx"
+   ],
+   "gate": {
+    "run": "npm --prefix web test -- src/pages/Find.test.tsx",
+    "expect": "PASS"
+   },
+   "commit": "feat(frontend-ui): shortlist and Find page",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-ui:45",
+   "subsystem": "frontend-ui",
+   "title": "Ask this next",
+   "plan": "docs/superpowers/plans/2026-12-24-frontend-ui.md",
+   "depends_on": [
+    "evaluation:22",
+    "frontend-data:29",
+    "frontend-data:30",
+    "frontend-data:31",
+    "frontend-ui:38",
+    "frontend-ui:43",
+    "frontend-ui:44"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "web/src/pages/find/AskNext.tsx"
+    ],
+    "modify": [
+     "web/src/pages/Find.tsx",
+     "web/src/pages/find.css"
+    ],
+    "test": [
+     "web/src/pages/find/AskNext.test.tsx"
+    ]
+   },
+   "provides": [
+    "AskNext({ find, question }) from web/src/pages/find/AskNext.tsx"
+   ],
+   "requires": [
+    "types from web/src/data/types.ts: ClueKind, Scope, QuestionId, Clue, Place, Evidence, FoldedPlace, Line, NextQuestion, Shortlist, Stations, Health, NotesReading, Example, Story, Method, MethodRanks, CaseResult, GroupTotal, CaseGroup, SpellingTest, Results",
+    "fakeServer(answers: Record<string, unknown>): Sent[] and the invented CLUE, PLACE, SHORTLIST, STATIONS and STORY from web/src/data/testing.ts",
+    "whatIsMissing(clue: Clue): string | null from web/src/data/clues.ts",
+    "types from web/src/data/useFind.ts: Find",
+    "web/src/ui/tokens.css and base.css: the tokens and the shared classes",
+    "Clues({ find }) and HoursField({ hours, change, label }) from web/src/pages/find/Clues.tsx",
+    "FindPage() from web/src/pages/Find.tsx, in PAGES at /",
+    "web/src/pages/find.css"
+   ],
+   "gate": {
+    "run": "npm --prefix web test -- src/pages/find/AskNext.test.tsx",
+    "expect": "PASS"
+   },
+   "commit": "feat(frontend-ui): ask this next",
+   "human_gate": false,
+   "allow_empty": false,
+   "status": "pending"
+  },
+  {
+   "id": "frontend-ui:46",
+   "subsystem": "frontend-ui",
+   "title": "Look at every page in a real browser",
+   "plan": "docs/superpowers/plans/2026-12-24-frontend-ui.md",
+   "depends_on": [
+    "evaluation:22",
+    "evaluation:25",
+    "server:28",
+    "frontend-ui:41",
+    "frontend-ui:42",
+    "frontend-ui:44",
+    "frontend-ui:45"
+   ],
+   "effort": "medium",
+   "files": {
+    "create": [
+     "tools/screens.py",
+     "docs/design/build/story-start.png",
+     "docs/design/build/story-clue-1.png",
+     "docs/design/build/story-clue-2.png",
+     "docs/design/build/story-clue-3.png",
+     "docs/design/build/story-answer.png",
+     "docs/design/build/story-end.png",
+     "docs/design/build/story-phone.png",
+     "docs/design/build/find-start.png",
+     "docs/design/build/find-list.png",
+     "docs/design/build/find-phone.png",
+     "docs/design/build/results.png",
+     "docs/design/build/results-phone.png",
+     "docs/design/build/about.png",
+     "docs/design/build/about-phone.png"
+    ],
+    "modify": [],
+    "test": []
+   },
+   "provides": [],
+   "requires": [
+    "eval/results/results.json",
+    "app.py",
+    "StoryPage() from web/src/pages/Story.tsx, in PAGES at /story",
+    "ResultsPage() from web/src/pages/Results.tsx, in PAGES at /results",
+    "FindPage() from web/src/pages/Find.tsx, in PAGES at /",
+    "AskNext({ find, question }) from web/src/pages/find/AskNext.tsx"
+   ],
+   "gate": {
+    "run": "uv run --with playwright==1.66.0 python -X utf8 -m tools.screens",
+    "expect": "PASS"
+   },
+   "commit": "test(frontend-ui): every page checked in a real browser",
+   "human_gate": false,
    "allow_empty": false,
    "status": "pending"
   }
