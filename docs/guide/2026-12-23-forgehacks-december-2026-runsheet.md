@@ -14,8 +14,8 @@ Guide session started 2026-12-23. Guide seat: `claude-sonnet-5-5` at open, `clau
 - **Special prizes stack with overall/track: YES** (relayed by the user 2026-12-23; no written organizer statement on file. Keep the written reply if there is one). October had applied one prize per project.
 
 ## Project repo
-- `Dotman-Bei/forgehacks-december-2026` — private, created by the guide 2026-12-23. Local clone: `C:\Users\bamig\Documents\VIBE CODE\Hackathons\forgehacks-december-2026`.
-- Rename to the project slug happens at idea-forge Step 4. Update this line then.
+- `Dotman-Bei/sounds-like-home` — private; renamed by idea-forge 2026-12-23 from `forgehacks-december-2026` (created by the guide). Local clone keeps the old folder name: `C:\Users\bamig\Documents\VIBE CODE\Hackathons\forgehacks-december-2026`.
+- Use `REPO: Dotman-Bei/sounds-like-home` in every kickoff.
 - **Kit checkout:** `C:\Users\bamig\Documents\VIBE CODE\Hackathons\build-system` on branch `seesaw-frontend` (only checkout with Step 1.5). Do NOT use `build-system-main`.
 
 ## Tollgate
@@ -50,7 +50,7 @@ Win the AI for Social Good track and qualify for first place overall (user's wor
 | Step | Status | Artifact / result | Seat settings |
 |---|---|---|---|
 | 0a | **done, verified** | pack commit `5a1b272`, tollgate `3d0a840`. Guide spot-checked the live rules page 2026-12-23: eligibility, equal weights, dates, repo rule match. Prize/video facts come from the Devpost overview via the pack (not re-checked). | `claude-opus-5-6`; effort high per kickoff |
-| 0 | pending — green-lit 2026-12-23 | — | — |
+| 0 | **done, verified** | `docs/idea-forge/2026-12-23-sounds-like-home-brief.md` (`ef37f17`). Guide checked: pushed, rename in place, must-haves + feasibility notes + accounts present. The pasted architect block omitted the Stack-requirements deliverable and the Stage-1 line; guide's kickoff restores them. | top tier per kickoff; model id not reported to guide |
 | 1 | pending | — | — |
 | 1.5 | pending | — | — |
 | 2 | pending | — | — |
@@ -58,10 +58,15 @@ Win the AI for Social Good track and qualify for first place overall (user's wor
 | 3 | pending | — | — |
 
 ## Next action
-User pastes the Step 0 kickoff into a fresh session at tier `top` (opus) / effort `max`.
+User pastes the guide's Step 1 (architect) kickoff into a fresh session at tier `top` (opus) / effort `xhigh`; in parallel creates the Adaption account + `ADAPTION_API_KEY` and checks Devpost loads normally in Chrome.
 
 ## Open blockers
 1. ~~Eligibility~~ — resolved 2026-12-23: user confirms they are a current student.
 2. **Unanswered by organizers:** Adaption prize criteria · Vixentio evidence + access tier. One email to team@forgehacks.dev covers them; user sends.
 3. **Kit divergence.** `seesaw-frontend` is 6 ahead / 18 behind `origin/main`, with an uncommitted `frontend-history.md` edit. **Merge `origin/main` before Step 2.5** (user's call).
 4. **Discord #participant-perks** codes — user to fetch (or ask team@forgehacks.dev).
+5. **Adaption key** (`ADAPTION_API_KEY`, user env var) — needed by the day-1 baseline check. User creates it; never in chat or repo.
+6. **Devpost security check** — the idea-forge session ran ~130 searches in the user's Chrome and a security check appeared. User confirms the site loads before Dec 27. Later seats: no bulk Devpost browsing.
+
+## Calendar fit after Step 0 (2026-12-23 20:10 UTC, ~93 h left)
+Fits, tight. Riskiest: the AI-alone baseline may match the ranking (day-1 check); data downloads on a slow connection; search speed over ~614k names. Sequence money shot + results page before polish. Do not hand-trim the brief.
