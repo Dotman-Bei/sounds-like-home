@@ -1,0 +1,686 @@
+{
+ "set": "new",
+ "counted_in_claim": true,
+ "recorded": "2026-12-23",
+ "credit": "Positions marked OpenStreetMap: © OpenStreetMap contributors, ODbL. Positions marked GeoNames: CC BY 4.0.",
+ "cases": [
+  {
+   "id": "new-01",
+   "title": "Girl found in Delhi, 2019",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Khurja"
+     ]
+    },
+    {
+     "kind": "near",
+     "names": [
+      "Sakapar"
+     ],
+     "hours": null
+    },
+    {
+     "kind": "near",
+     "names": [
+      "Sonbarsa"
+     ],
+     "hours": null
+    }
+   ],
+   "home": {
+    "name": "Kurja",
+    "also": [],
+    "sub_district": "Bansi",
+    "district": "Siddharth Nagar",
+    "state": "Uttar Pradesh",
+    "lat": 27.1334,
+    "lon": 82.919,
+    "position": "sub-district centre",
+    "position_source": "OpenStreetMap"
+   },
+   "sources": [
+    {
+     "publisher": "National Herald",
+     "date": "2019-08-18",
+     "url": "https://www.nationalheraldindia.com/national/google-maps-reunites-father-with-daughter-after-4-months",
+     "page_read": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "new-02",
+   "title": "Girl found in Noida, 2021",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Salarpur"
+     ]
+    },
+    {
+     "kind": "near",
+     "names": [
+      "Dadri"
+     ],
+     "hours": null
+    }
+   ],
+   "home": {
+    "name": "Salarpur",
+    "also": [
+     "Salarpur Kalan"
+    ],
+    "sub_district": "Dadri",
+    "district": "Gautam Buddha Nagar",
+    "state": "Uttar Pradesh",
+    "lat": 28.5805,
+    "lon": 77.6045,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "Hindustan Times (PressReader)",
+     "date": "2021-06-09",
+     "url": "https://www.pressreader.com/india/hindustan-times-st-noida/20210609/281706912618451",
+     "page_read": false
+    }
+   ],
+   "note": "The page would not open for us, so the clues come from passages quoted in search results. The home is the Salarpur in the Jarcha area, taken to be Salarpur Kalan. The builder should check this one against the page."
+  },
+  {
+   "id": "new-03",
+   "title": "Two siblings lost in 2010, reunited in Agra, 2023",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Bilaspur"
+     ]
+    },
+    {
+     "kind": "other",
+     "text": "a railway engine on display outside the station"
+    }
+   ],
+   "home": {
+    "name": "Bilasganj",
+    "also": [],
+    "sub_district": null,
+    "district": "Agra",
+    "state": "Uttar Pradesh",
+    "lat": 27.1766,
+    "lon": 77.9487,
+    "position": "exact",
+    "position_source": "OpenStreetMap"
+   },
+   "sources": [
+    {
+     "publisher": "Deccan Herald",
+     "date": "2023-12-28",
+     "url": "https://www.deccanherald.com/india/uttar-pradesh/siblings-reunite-with-mother-after-13-years-2828154",
+     "page_read": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "new-04",
+   "title": "Boy who ended up in Kerala, reunited 2026",
+   "clues": [
+    {
+     "kind": "near",
+     "names": [
+      "Chaibasa"
+     ],
+     "hours": null
+    }
+   ],
+   "home": {
+    "name": "Harimara",
+    "also": [],
+    "sub_district": "Sonua",
+    "district": "West Singhbhum",
+    "state": "Jharkhand",
+    "lat": 22.6237,
+    "lon": 85.5287,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "The Tribune",
+     "date": "2026-03-12",
+     "url": "https://www.tribuneindia.com/news/india/jharkhand-boy-who-ended-up-in-kerala-reunites-with-family-after-13-years/",
+     "page_read": true
+    }
+   ],
+   "note": "He could not name his village, so the town he gave is a 'near' clue."
+  },
+  {
+   "id": "new-05",
+   "title": "Girl lost at a fair in 1975, reunited 2024",
+   "clues": [
+    {
+     "kind": "near",
+     "names": [
+      "Chhuntidar"
+     ],
+     "hours": null,
+     "note": "spelling as reported"
+    },
+    {
+     "kind": "region",
+     "names": [
+      "Azamgarh"
+     ]
+    }
+   ],
+   "home": {
+    "name": "Chhuntidar",
+    "also": [],
+    "sub_district": null,
+    "district": "Mau",
+    "state": "Uttar Pradesh",
+    "lat": 26.0619,
+    "lon": 83.5707,
+    "position": "district centre",
+    "position_source": "OpenStreetMap"
+   },
+   "sources": [
+    {
+     "publisher": "ETV Bharat",
+     "date": "2024-12-27",
+     "url": "https://etvbharat.com/en/!state/lost-and-found-after-49-years-azamgarh-police-reunite-woman-with-family-under-operation-muskaan-enn24122702323",
+     "page_read": true
+    }
+   ],
+   "note": "Her uncle's village, found by police in Mau district. We found it on no map, so its position is the district centre."
+  },
+  {
+   "id": "new-06",
+   "title": "Boy lost in 2014, reunited in Chandigarh, 2024",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Mali"
+     ]
+    }
+   ],
+   "home": {
+    "name": "Madanpur",
+    "also": [],
+    "sub_district": "Waraseoni",
+    "district": "Balaghat",
+    "state": "Madhya Pradesh",
+    "lat": 21.7654,
+    "lon": 80.0883,
+    "position": "exact",
+    "position_source": "OpenStreetMap"
+   },
+   "sources": [
+    {
+     "publisher": "The Tribune",
+     "date": "2024-08-07",
+     "url": "https://www.tribuneindia.com/news/chandigarh/10-years-on-missing-18-year-old-boy-reunited-with-family",
+     "page_read": true
+    }
+   ],
+   "note": "The district also has a Madanpur Basti, in Paraswada. We use the exact name."
+  },
+  {
+   "id": "new-07",
+   "title": "Boy who reached Telangana, reunited 2024",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Ramganj Mandi"
+     ]
+    }
+   ],
+   "home": {
+    "name": "Satalkheri",
+    "also": [
+     "Satalkhedi"
+    ],
+    "sub_district": "Ramganj Mandi",
+    "district": "Kota",
+    "state": "Rajasthan",
+    "lat": 24.6522,
+    "lon": 75.9983,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "Patrika",
+     "date": "2024-11-29",
+     "url": "https://patrika.com/en/kota-news/rajasthan-kota-news-unique-story-reunion-lost-boy-found-became-software-engineer-19189657",
+     "page_read": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "new-08",
+   "title": "Woman taken in by a village near Damoh, reunited 2020",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Khanjma Nagar"
+     ]
+    },
+    {
+     "kind": "near",
+     "names": [
+      "Parsapur"
+     ],
+     "hours": null
+    }
+   ],
+   "home": {
+    "name": "Khanjamanagar",
+    "also": [
+     "Khanjma Nagar"
+    ],
+    "sub_district": "Achalpur",
+    "district": "Amravati",
+    "state": "Maharashtra",
+    "lat": 21.254,
+    "lon": 77.4478,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "Deccan Herald",
+     "date": "2020-06-20",
+     "url": "https://www.deccanherald.com/india/94-yr-old-woman-returns-home-forty-years-after-disappearing-851870.html",
+     "page_read": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "new-09",
+   "title": "Woman found at Bakkhali, reunited after 37 years, 2021",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Chorabasti"
+     ],
+     "note": "spelling as reported"
+    }
+   ],
+   "home": {
+    "name": "Chorabasti",
+    "also": [],
+    "sub_district": null,
+    "district": "Bokaro",
+    "state": "Jharkhand",
+    "lat": 23.726,
+    "lon": 85.9651,
+    "position": "district centre",
+    "position_source": "OpenStreetMap"
+   },
+   "sources": [
+    {
+     "publisher": "Devdiscourse",
+     "date": "2021-11-30",
+     "url": "https://www.devdiscourse.com/article/entertainment/1828385-ham-radio-operators-help-reunion-of-woman-with-family-after-37-years",
+     "page_read": true
+    }
+   ],
+   "note": "We found the village on no map, so its position is the district centre."
+  },
+  {
+   "id": "new-10",
+   "title": "Woman in an old-age home in Mandi, reunited 2025",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Asanpur"
+     ],
+     "note": "spelling as reported"
+    },
+    {
+     "kind": "region",
+     "names": [
+      "Hooghly"
+     ]
+    },
+    {
+     "kind": "region",
+     "names": [
+      "West Bengal"
+     ]
+    }
+   ],
+   "home": {
+    "name": "Asanpur",
+    "also": [],
+    "sub_district": "Balagarh",
+    "district": "Hooghly",
+    "state": "West Bengal",
+    "lat": 23.1244,
+    "lon": 88.4617,
+    "position": "sub-district centre",
+    "position_source": "OpenStreetMap"
+   },
+   "sources": [
+    {
+     "publisher": "The Tribune",
+     "date": "2025-02-11",
+     "url": "https://www.tribuneindia.com/news/himachal/woman-from-west-bengal-reunited-with-her-family/amp",
+     "page_read": true
+    }
+   ],
+   "note": "The district also has an Ashanpur, in Arambag. We use the exact name."
+  },
+  {
+   "id": "new-11",
+   "title": "Two sisters in a children's home in Panchkula, reunited 2020",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Lankapara"
+     ],
+     "note": "spelling as reported"
+    }
+   ],
+   "home": {
+    "name": "Lankapara",
+    "also": [
+     "Lankapara Hat",
+     "Lankapara Tea Garden"
+    ],
+    "sub_district": "Madarihat",
+    "district": "Alipurduar",
+    "state": "West Bengal",
+    "lat": 26.7949,
+    "lon": 89.2298,
+    "position": "exact",
+    "position_source": "OpenStreetMap"
+   },
+   "sources": [
+    {
+     "publisher": "The Tribune",
+     "date": "2020-09-07",
+     "url": "https://www.tribuneindia.com/news/chandigarh/sisters-reunite-with-father-after-8-years-137456/amp",
+     "page_read": true
+    }
+   ],
+   "note": "The report also names Alipurduar district, but not whether the sisters said it, so it is not a clue here."
+  },
+  {
+   "id": "new-12",
+   "title": "Man found at Bongaon, reunited 2020",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Anuppur"
+     ],
+     "note": "spelling as reported"
+    },
+    {
+     "kind": "region",
+     "names": [
+      "Madhya Pradesh"
+     ]
+    }
+   ],
+   "home": {
+    "name": "Anuppur",
+    "also": [],
+    "sub_district": "Anuppur",
+    "district": "Anuppur",
+    "state": "Madhya Pradesh",
+    "lat": 23.1034,
+    "lon": 81.6908,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "Millennium Post",
+     "date": "2020-09-21",
+     "url": "https://www.millenniumpost.in/kolkata/ham-radio-operators-help-man-reunite-with-family-after-15-years-418874",
+     "page_read": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "new-13",
+   "title": "Two sisters found in Thane, 2019",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Dildarnagar"
+     ],
+     "note": "spelling as reported"
+    },
+    {
+     "kind": "region",
+     "names": [
+      "Ghazipur"
+     ]
+    }
+   ],
+   "home": {
+    "name": "Dildarnagar",
+    "also": [
+     "Dildar Nagar"
+    ],
+    "sub_district": "Sevrai",
+    "district": "Ghazipur",
+    "state": "Uttar Pradesh",
+    "lat": 25.4319,
+    "lon": 83.6662,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "Business Standard (PTI)",
+     "date": "2019-02-12",
+     "url": "https://www.business-standard.com/article/pti-stories/up-siblings-who-got-lost-reunited-with-parents-119021200261_1.html",
+     "page_read": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "new-14",
+   "title": "Man missing for 22 years, reunited 2024",
+   "clues": [
+    {
+     "kind": "near",
+     "names": [
+      "Bala Chowk"
+     ],
+     "hours": null
+    },
+    {
+     "kind": "other",
+     "text": "an oil mill, sugarcane fields and bullock carts in the village"
+    }
+   ],
+   "home": {
+    "name": "Balachaur",
+    "also": [
+     "Balachor"
+    ],
+    "sub_district": "Saharanpur",
+    "district": "Saharanpur",
+    "state": "Uttar Pradesh",
+    "lat": 30.229,
+    "lon": 77.377,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "The Tribune",
+     "date": "2024-05-28",
+     "url": "https://www.tribuneindia.com/news/haryana/missing-man-reunites-with-family-after-22-years-625426/amp",
+     "page_read": true
+    },
+    {
+     "publisher": "The Hans India",
+     "date": "2024-05-28",
+     "url": "https://thehansindia.com/news/national/missing-for-22-yrs-man-rejoins-family-with-help-of-haryana-cops-881351",
+     "page_read": true
+    }
+   ],
+   "note": "A villager in Balachaur recognised him. The first report does not print the district; we infer Saharanpur."
+  },
+  {
+   "id": "new-15",
+   "title": "Woman in a Sindhudurg ashram, reunited 2025",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Karwar"
+     ],
+     "note": "spelling as reported"
+    }
+   ],
+   "home": {
+    "name": "Karwar",
+    "also": [],
+    "sub_district": "Karwar",
+    "district": "Uttara Kannada",
+    "state": "Karnataka",
+    "lat": 14.8136,
+    "lon": 74.1297,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "Deccan Herald",
+     "date": "2025-08-05",
+     "url": "https://www.deccanherald.com/india/maharashtra/missing-woman-reunited-with-family-thanks-to-google-search-and-ngo-efforts-3665981",
+     "page_read": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "new-16",
+   "title": "Man lost for 60 years, found in Nagpur, reported 2023",
+   "clues": [
+    {
+     "kind": "region",
+     "names": [
+      "Odisha"
+     ]
+    },
+    {
+     "kind": "other",
+     "text": "a village whose name begins with L, near a famous hot spring"
+    }
+   ],
+   "home": {
+    "name": "Luhagudi",
+    "also": [],
+    "sub_district": "Mohana",
+    "district": "Gajapati",
+    "state": "Odisha",
+    "lat": 19.4641,
+    "lon": 84.3573,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "Village Square",
+     "date": "2023-05-27",
+     "url": "https://villagesquare.in/?p=23357",
+     "page_read": true
+    }
+   ],
+   "note": "A state is a place clue, so this case goes in although the ranking can use almost nothing here."
+  },
+  {
+   "id": "new-17",
+   "title": "Girl lost at a wedding in South Delhi, 2017",
+   "clues": [
+    {
+     "kind": "region",
+     "names": [
+      "Meerut"
+     ]
+    }
+   ],
+   "home": {
+    "name": "Kol",
+    "also": [],
+    "sub_district": "Mawana",
+    "district": "Meerut",
+    "state": "Uttar Pradesh",
+    "lat": 29.119,
+    "lon": 77.9271,
+    "position": "sub-district centre",
+    "position_source": "OpenStreetMap"
+   },
+   "sources": [
+    {
+     "publisher": "SheThePeople",
+     "date": "2017-12-05",
+     "url": "https://www.shethepeople.tv/news/cops-use-google-maps-to-reunite-7-year-old-lost-girl-with-family",
+     "page_read": true
+    }
+   ],
+   "note": "Questioning established that she was from Meerut. The report says more clues followed, but not what they were."
+  },
+  {
+   "id": "new-18",
+   "title": "Man found in Janakpur, Nepal, reunited 2026",
+   "clues": [
+    {
+     "kind": "region",
+     "names": [
+      "Etawah"
+     ]
+    }
+   ],
+   "home": {
+    "name": "Nagla Motiram",
+    "also": [
+     "Kushgawan Ahiran",
+     "Nagla Moti Ram"
+    ],
+    "sub_district": "Bharthana",
+    "district": "Etawah",
+    "state": "Uttar Pradesh",
+    "lat": 26.697,
+    "lon": 79.2909,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "Aaj Tak (Hindi)",
+     "date": "2026-02-13",
+     "url": "https://www.aajtak.in/uttar-pradesh/story/missing-son-returns-home-after-20-years-family-eyes-fill-with-tears-lcla-strc-2466660-2026-02-13",
+     "page_read": true
+    }
+   ],
+   "note": "He said he was from the Etawah area of India."
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "set": "lion",
+ "counted_in_claim": false,
+ "recorded": "2026-12-23",
+ "credit": "Positions marked OpenStreetMap: © OpenStreetMap contributors, ODbL. Positions marked GeoNames: CC BY 4.0.",
+ "cases": [
+  {
+   "id": "lion",
+   "title": "Saroo Brierley, lost in 1986",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Bramapour",
+      "Berampur"
+     ]
+    },
+    {
+     "kind": "travel",
+     "names": [
+      "Kolkata"
+     ],
+     "hours": 14
+    },
+    {
+     "kind": "near",
+     "names": [
+      "Ginestlay"
+     ],
+     "hours": 1
+    }
+   ],
+   "home": {
+    "name": "Burhanpur",
+    "also": [],
+    "sub_district": "Burhanpur",
+    "district": "Burhanpur",
+    "state": "Madhya Pradesh",
+    "lat": 21.3344,
+    "lon": 76.1987,
+    "position": "exact",
+    "position_source": "datameet/railways"
+   },
+   "sources": [
+    {
+     "publisher": "BBC News Magazine",
+     "date": null,
+     "url": "https://www.bbc.com/news/magazine-17693816",
+     "page_read": true
+    },
+    {
+     "publisher": "Penguin Books Australia (book extract)",
+     "date": null,
+     "url": "https://www.penguin.com.au/books/a-long-way-home-9780143786504/extracts/1158-lio",
+     "page_read": true
+    }
+   ],
+   "note": "He gave these names for the station where his journey began, so the confirmed place is Burhanpur. His home was Ganesh Talai in Khandwa, about an hour away by train. This case never goes to the AI and is run last.",
+   "station_code": "BAU"
+  }
+ ]
+}

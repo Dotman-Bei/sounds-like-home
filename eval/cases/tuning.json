@@ -1,0 +1,252 @@
+{
+ "set": "tuning",
+ "counted_in_claim": false,
+ "recorded": "2026-12-23",
+ "credit": "Positions marked OpenStreetMap: © OpenStreetMap contributors, ODbL. Positions marked GeoNames: CC BY 4.0.",
+ "cases": [
+  {
+   "id": "tuning-01",
+   "title": "Boy in a Noida shelter, 2021",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Manni Kheda"
+     ]
+    },
+    {
+     "kind": "region",
+     "names": [
+      "Aligarh"
+     ]
+    }
+   ],
+   "home": {
+    "name": "Manni Kheda",
+    "also": [
+     "Manni Khera"
+    ],
+    "sub_district": "Sambhal",
+    "district": "Sambhal",
+    "state": "Uttar Pradesh",
+    "lat": 28.6349,
+    "lon": 78.4428,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "Devdiscourse",
+     "date": "2021-06-03",
+     "url": "https://www.devdiscourse.com/article/law-order/1597795-noida-cops-google-maps-help-reunite-differently-abled-boy-with-family",
+     "page_read": true
+    }
+   ],
+   "note": "The district he gave was wrong."
+  },
+  {
+   "id": "tuning-02",
+   "title": "Boy found in Panchkula, 2019",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Sadhugarh"
+     ]
+    },
+    {
+     "kind": "region",
+     "names": [
+      "Bhagalpur"
+     ]
+    },
+    {
+     "kind": "region",
+     "names": [
+      "Bihar"
+     ]
+    }
+   ],
+   "home": {
+    "name": "Sadhupur",
+    "also": [
+     "Sadhopur"
+    ],
+    "sub_district": "Rangra Chowk",
+    "district": "Bhagalpur",
+    "state": "Bihar",
+    "lat": 25.4328,
+    "lon": 87.1469,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "The Tribune",
+     "date": "2019-12-23",
+     "url": "https://www.tribuneindia.com/news/chandigarh/missing-boy-reunited-with-family-after-15-yrs-15608",
+     "page_read": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "tuning-03",
+   "title": "Boy in a children's home in Rajpura, 2023",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "dalghar"
+     ]
+    },
+    {
+     "kind": "region",
+     "names": [
+      "Samastipur"
+     ]
+    },
+    {
+     "kind": "region",
+     "names": [
+      "Bihar"
+     ]
+    }
+   ],
+   "home": {
+    "name": "Dalghar",
+    "also": [],
+    "sub_district": null,
+    "district": "Sirohi",
+    "state": "Rajasthan",
+    "lat": 24.7522,
+    "lon": 72.7495,
+    "position": "district centre",
+    "position_source": "OpenStreetMap"
+   },
+   "sources": [
+    {
+     "publisher": "The Tribune",
+     "date": "2023-05-25",
+     "url": "https://www.tribuneindia.com/news/haryana/10-years-on-police-reunite-lost-child-with-family-510935",
+     "page_read": true
+    }
+   ],
+   "note": "The district and state he first gave were wrong. The village is on no map we found, so its position is the district centre."
+  },
+  {
+   "id": "tuning-04",
+   "title": "Woman in Chandigarh, reunited 2026",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Khuni Nangla"
+     ]
+    },
+    {
+     "kind": "near",
+     "names": [
+      "Kaval"
+     ],
+     "hours": null
+    }
+   ],
+   "home": {
+    "name": "Nangla Mubarak",
+    "also": [
+     "Nagla Mubarik",
+     "Khuni Nangla"
+    ],
+    "sub_district": "Jansath",
+    "district": "Muzaffarnagar",
+    "state": "Uttar Pradesh",
+    "lat": 29.3763,
+    "lon": 77.8182,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "The India Post",
+     "date": "2026-10-18",
+     "url": "https://theindiapost.com/woman-reunites-with-family-after-13-years-following-chandigarh-social-workers-relentless-efforts/",
+     "page_read": true
+    }
+   ],
+   "note": "The village had been renamed since she left."
+  },
+  {
+   "id": "tuning-05",
+   "title": "Woman in a Bharatpur ashram, reunited 2026",
+   "clues": [
+    {
+     "kind": "name",
+     "names": [
+      "Akampur"
+     ],
+     "note": "spelling as reported"
+    },
+    {
+     "kind": "region",
+     "names": [
+      "Unnao"
+     ]
+    }
+   ],
+   "home": {
+    "name": "Akampur",
+    "also": [],
+    "sub_district": "Bighapur",
+    "district": "Unnao",
+    "state": "Uttar Pradesh",
+    "lat": 26.2629,
+    "lon": 80.8477,
+    "position": "exact",
+    "position_source": "GeoNames"
+   },
+   "sources": [
+    {
+     "publisher": "ETV Bharat",
+     "date": "2026-06-06",
+     "url": "https://www.etvbharat.com/en/state/emotional-reunion-lost-for-25-years-mother-reunites-with-children-at-rajasthans-ashram-enn26060601216",
+     "page_read": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "tuning-06",
+   "title": "Woman found in Bangladesh, 2025",
+   "clues": [
+    {
+     "kind": "near",
+     "names": [
+      "Sagar"
+     ],
+     "hours": null
+    }
+   ],
+   "home": {
+    "name": "Khajra",
+    "also": [],
+    "sub_district": null,
+    "district": "Sagar",
+    "state": "Madhya Pradesh",
+    "lat": 23.8404,
+    "lon": 78.6953,
+    "position": "district centre",
+    "position_source": "OpenStreetMap"
+   },
+   "sources": [
+    {
+     "publisher": "NewsGram",
+     "date": "2026-01-19",
+     "url": "https://www.newsgram.com/west-bengal/2026/01/19/amateur-radio-operators-west-bengal-track-missing-persons",
+     "page_read": true
+    }
+   ],
+   "note": "She said one word. The district has several villages with this name, so the position is the district centre."
+  }
+ ]
+}
