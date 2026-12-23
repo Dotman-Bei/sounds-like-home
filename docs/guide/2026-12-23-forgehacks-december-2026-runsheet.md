@@ -41,7 +41,7 @@ Win the AI for Social Good track and qualify for first place overall (user's wor
 | Tin credits | User's call | Unrelated to judging. |
 | Step 2 review | `checkpoint` for first 2–3 tasks, then `autonomous` (lean; confirm at Step 2 prep) | Time-boxed. |
 | Step 2.5 | RUN, browser-recorded | Video required ≤3 min; design the demo to be browser-only. |
-| Step 3 | Closing pass (repo share/flip, submission). **Add preflight if the brief needs an API key.** | No chain/deploy expected. |
+| Step 3 | Closing pass only. **Preflight skipped:** the one gate left is a free Vercel account, which the user creates. | The Adaption key is done; Upstash is added from the Vercel dashboard in Task 37. |
 | Frontend | seesaw reference at Step 1.5; superstate ineligible (last-3 rule) | User's directive. |
 
 **Calendar fit (guide's call):** ~94 h left at 2026-12-23 19:00 UTC. Tight single-flow MVP only. Budget: Step 0 tonight → 1 + 1.5 Dec 24 AM → Step 2 Dec 24 PM – Dec 26 → demo video Dec 26 night → submit Dec 27 by ~08:00 UTC. Feature freeze Dec 26 evening. Any model training must finish before the freeze.
@@ -51,22 +51,29 @@ Win the AI for Social Good track and qualify for first place overall (user's wor
 |---|---|---|---|
 | 0a | **done, verified** | pack commit `5a1b272`, tollgate `3d0a840`. Guide spot-checked the live rules page 2026-12-23: eligibility, equal weights, dates, repo rule match. Prize/video facts come from the Devpost overview via the pack (not re-checked). | `claude-opus-5-6`; effort high per kickoff |
 | 0 | **done, verified** | `docs/idea-forge/2026-12-23-sounds-like-home-brief.md` (`ef37f17`). Guide checked: pushed, rename in place, must-haves + feasibility notes + accounts present. The pasted architect block omitted the Stack-requirements deliverable and the Stage-1 line; guide's kickoff restores them. | top tier per kickoff; model id not reported to guide |
-| 1 | pending | — | — |
-| 1.5 | pending | — | — |
+| 1 | **done, verified** | spec, five plans (37 tasks), manifest, submission draft, stack rows (`9f8c079`). Guide checked 2026-12-24: manifest matches the plans (files, deps, effort, gate, commit), no cycles, every `requires` provided upstream; spec approval changes applied; safety rules unchanged; no page markup in plans; 18 new cases + Lion committed before any run (`ddb183e`). Guide did not re-run any task gate. | `claude-opus-5-6` per tollgate routing |
+| 1.5 | next | — | tier top · effort high |
 | 2 | pending | — | — |
 | 2.5 | pending | — | — |
 | 3 | pending | — | — |
 
 ## Next action
-User pastes the guide's Step 1 (architect) kickoff into a fresh session at tier `top` (opus) / effort `xhigh`; in parallel creates the Adaption account + `ADAPTION_API_KEY` and checks Devpost loads normally in Chrome.
+Run Step 1.5 frontend-taste in a fresh session (`/model opus`, `/effort high`), after restarting VS Code. Then the orchestrator (Step 2). **One committing session at a time in the project folder.**
 
 ## Open blockers
 1. ~~Eligibility~~ — resolved 2026-12-23: user confirms they are a current student.
 2. **Unanswered by organizers:** Adaption prize criteria · Vixentio evidence + access tier. One email to team@forgehacks.dev covers them; user sends.
 3. **Kit divergence.** `seesaw-frontend` is 6 ahead / 18 behind `origin/main`, with an uncommitted `frontend-history.md` edit. **Merge `origin/main` before Step 2.5** (user's call).
 4. **Discord #participant-perks** codes — user to fetch (or ask team@forgehacks.dev).
-5. **Adaption key** (`ADAPTION_API_KEY`, user env var) — needed by the day-1 baseline check. User creates it; never in chat or repo.
+5. ~~Adaption key~~ — resolved 2026-12-23: `ADAPTION_API_KEY` set, 500 credits claimed, a chat call replied. New sessions see it after a VS Code restart.
 6. **Devpost security check** — the idea-forge session ran ~130 searches in the user's Chrome and a security check appeared. User confirms the site loads before Dec 27. Later seats: no bulk Devpost browsing.
 
-## Calendar fit after Step 0 (2026-12-23 20:10 UTC, ~93 h left)
+## Step 1 notes (2026-12-24)
+- **Human stops in Step 2:** Tasks 19 and 22 (use the key), 35 and 37 (deploy, need a Vercel account).
+- **Disclosed mistake:** the held-out spelling sample was scored once during planning; spec §13 and the Results page text say so.
+- **Case `new-02`:** PressReader shows only the first paragraph without payment. Search excerpts of it (checked by the guide) say the girl gave "Salarpur", then that her brother studied in Dadri, and police found the Jarcha-area Salarpur. Matches the case as coded; full page still unread.
+- **Licence:** MIT for code (architect's choice; user may change before Task 36).
+- **Downloads:** `data/raw/` added to `.git/info/exclude`, because `.gitignore` only arrives with Task 1.
+
+## Calendar fit after Step 0
 Fits, tight. Riskiest: the AI-alone baseline may match the ranking (day-1 check); data downloads on a slow connection; search speed over ~614k names. Sequence money shot + results page before polish. Do not hand-trim the brief.
