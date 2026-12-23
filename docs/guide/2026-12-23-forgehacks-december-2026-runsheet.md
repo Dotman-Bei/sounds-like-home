@@ -50,7 +50,7 @@ Win the AI for Social Good track and qualify for first place overall (user's wor
 | Step | Status | Artifact / result | Seat settings |
 |---|---|---|---|
 | 0a | **done, verified** | pack commit `5a1b272`, tollgate `3d0a840`. Guide spot-checked the live rules page 2026-12-23: eligibility, equal weights, dates, repo rule match. Prize/video facts come from the Devpost overview via the pack (not re-checked). | `claude-opus-5-6`; effort high per kickoff |
-| 0 | pending (waits on eligibility confirmation) | — | — |
+| 0 | pending — green-lit 2026-12-23 | — | — |
 | 1 | pending | — | — |
 | 1.5 | pending | — | — |
 | 2 | pending | — | — |
@@ -58,10 +58,10 @@ Win the AI for Social Good track and qualify for first place overall (user's wor
 | 3 | pending | — | — |
 
 ## Next action
-User confirms they are a current student, then pastes the Step 0 kickoff into a fresh session at tier `top` (opus) / effort `max`.
+User pastes the Step 0 kickoff into a fresh session at tier `top` (opus) / effort `max`.
 
 ## Open blockers
-1. **Eligibility — current students only.** No route for non-students is published; a recent graduate's question is unanswered. User to confirm.
-2. **Unanswered by organizers:** Adaption prize criteria · Vixentio evidence + access tier · (non-student eligibility). One email to team@forgehacks.dev covers them; user sends.
+1. ~~Eligibility~~ — resolved 2026-12-23: user confirms they are a current student.
+2. **Unanswered by organizers:** Adaption prize criteria · Vixentio evidence + access tier. One email to team@forgehacks.dev covers them; user sends.
 3. **Kit divergence.** `seesaw-frontend` is 6 ahead / 18 behind `origin/main`, with an uncommitted `frontend-history.md` edit. **Merge `origin/main` before Step 2.5** (user's call).
 4. **Discord #participant-perks** codes — user to fetch (or ask team@forgehacks.dev).
