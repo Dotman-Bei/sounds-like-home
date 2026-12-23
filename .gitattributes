@@ -1,0 +1,2 @@
+# Data files are kept byte for byte, so their recorded checksums stay true on every system.
+data/** -text
