@@ -1,7 +1,7 @@
 # Sounds Like Home: design spec
 
 - **Date:** 2026-12-23
-- **Status:** design approved in conversation (parts 1 and 2); this written spec awaits the builder's review
+- **Status:** approved by the builder on 2026-12-23, with the changes now included below
 - **Brief:** `docs/idea-forge/2026-12-23-sounds-like-home-brief.md`
 - **Event facts:** `docs/resources/2026-12-23-forgehacks-december-2026/event.md`
 
@@ -189,6 +189,8 @@ The runner enforces this. It refuses to run new cases without a committed, uncha
 
 **Rules for new cases**
 - Clues are only what the person remembered **before** being reunited.
+- The searches used to find cases are recorded with the list.
+- **Every case found that has a place clue and a confirmed home goes in, including ones that look hard.** Any case left out is listed with its reason. Both lists are committed before anything is run.
 - No case is dropped or swapped after seeing a result.
 - If fewer than six are found, we report that number. Tuning cases are not moved over.
 
@@ -201,7 +203,9 @@ A place is a hit when it is within 30 km of the reported town, or inside the rep
 ### Baselines
 
 - **Ordinary fuzzy search:** plain edit distance over the same place list, with the same clues where it can use them.
-- **The AI alone:** the same clues, the same hit rule and 10 guesses. It uses `glm-5.2`, the most expensive model Adaption lists, so that we do not compare against a weak opponent. If that model cannot return valid JSON on the tuning cases, `qwen3.5-397b` replaces it. The choice is final once the settings are locked. Code looks up each guess on our place list, and uses the centre of the district named by the AI when the village is not found.
+- **The AI alone:** the same clues, the same hit rule and 10 guesses. It uses `glm-5.2`, the most expensive model Adaption lists, so that we do not compare against a weak opponent. If that model cannot return valid JSON on the tuning cases, `qwen3.5-397b` replaces it. The choice is final once the settings are locked.
+  - Each guess is a place name with its district and state. Code looks it up on our place list **inside the district the AI named**. If the village is not found there, the centre of that district is used.
+  - **A guess also counts as a hit when its name (allowing spelling differences) and its district match the confirmed place, even if our list lookup fails.** The AI is never marked wrong because of a gap in our data.
 - The Results page says the AI may already have read these published cases.
 
 ### What we claim
@@ -338,7 +342,7 @@ Creating accounts, adding secrets and deploying are all `human_gate`. The app ru
 | When (GMT+1) | What |
 |---|---|
 | Dec 24 morning | Step 1.5 picks the look and writes the UI plan. The builder restarts VS Code so that sessions can see the key. |
-| Dec 24 | Place data, sound model, ranking, settings lock, then the AI comparison. **No interface work before the comparison is done.** Then the test deploy. |
+| Dec 24 | Place data, sound model, ranking, settings lock, then the AI comparison. **No work on the pages before the comparison is done.** Server and frontend data tasks may run alongside the evaluation. Then the test deploy. |
 | Dec 25 | Story and Results, then Find, then "ask this next" |
 | Dec 26 until 12:00 | full deploy, or drop the public link; README |
 | Dec 26, 20:00 | feature freeze, then the video |
@@ -373,4 +377,5 @@ Creating accounts, adding secrets and deploying are all `human_gate`. The app ru
 | Is the processed data committed? | yes, about 24 MB | measured; this spec |
 | Which model is the AI alone? | `glm-5.2`, the most expensive one listed | this spec |
 | How is a folded line judged? | by its lead place only | this spec |
+| When may work on the pages start? | after the AI comparison; server and frontend data tasks may run alongside it | builder |
 | How does the sound model work? | learned letter costs, rather than a neural network or hand-written rules | approved in part 1 |
