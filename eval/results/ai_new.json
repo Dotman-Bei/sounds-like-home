@@ -1,0 +1,1055 @@
+{
+ "set": "new",
+ "model": "glm-5.2",
+ "effort": "high",
+ "lock": {
+  "commit": "b0992ea48b2298822fd08248b5db0a414131aa9c",
+  "time": "2026-12-24T10:37:26+01:00"
+ },
+ "cases": [
+  {
+   "id": "new-01",
+   "guesses": [
+    {
+     "place": "Khurja",
+     "district": "Bulandshahr",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Khurja",
+     "district": "Saharsa",
+     "state": "Bihar"
+    },
+    {
+     "place": "Khurja",
+     "district": "Sitamarhi",
+     "state": "Bihar"
+    },
+    {
+     "place": "Khurja",
+     "district": "Katihar",
+     "state": "Bihar"
+    },
+    {
+     "place": "Khurja",
+     "district": "Supaul",
+     "state": "Bihar"
+    },
+    {
+     "place": "Khurja",
+     "district": "Madhepura",
+     "state": "Bihar"
+    },
+    {
+     "place": "Khurja",
+     "district": "Araria",
+     "state": "Bihar"
+    },
+    {
+     "place": "Khurja",
+     "district": "Hathras",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Khurja",
+     "district": "Muzaffarnagar",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Khurja",
+     "district": "Ghazipur",
+     "state": "Uttar Pradesh"
+    }
+   ],
+   "problem": null,
+   "seconds": 70.1,
+   "rank": null
+  },
+  {
+   "id": "new-02",
+   "guesses": [
+    {
+     "place": "Salarpur",
+     "district": "Gautam Buddh Nagar",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Salarpur",
+     "district": "Bhiwani",
+     "state": "Haryana"
+    },
+    {
+     "place": "Salarpur",
+     "district": "Bulandshahr",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Salarpur",
+     "district": "Ghaziabad",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Salarpur",
+     "district": "Baghpat",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Salarpur",
+     "district": "Jhajjar",
+     "state": "Haryana"
+    },
+    {
+     "place": "Salarpur",
+     "district": "Alwar",
+     "state": "Rajasthan"
+    },
+    {
+     "place": "Salarpur",
+     "district": "Rewari",
+     "state": "Haryana"
+    },
+    {
+     "place": "Salarpur",
+     "district": "Meerut",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Salarpur",
+     "district": "Nuh",
+     "state": "Haryana"
+    }
+   ],
+   "problem": null,
+   "seconds": 18.4,
+   "rank": 1
+  },
+  {
+   "id": "new-03",
+   "guesses": [
+    {
+     "place": "Bilaspur",
+     "district": "Bilaspur",
+     "state": "Chhattisgarh"
+    },
+    {
+     "place": "Bilaspur",
+     "district": "Rampur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Bilaspur",
+     "district": "Yamunanagar",
+     "state": "Haryana"
+    },
+    {
+     "place": "Bilaspur",
+     "district": "Bilaspur",
+     "state": "Himachal Pradesh"
+    },
+    {
+     "place": "Bilaspur",
+     "district": "Ludhiana",
+     "state": "Punjab"
+    },
+    {
+     "place": "Bilaspur",
+     "district": "Tonk",
+     "state": "Rajasthan"
+    },
+    {
+     "place": "Bilaspur",
+     "district": "Seoni",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "place": "Bilaspur",
+     "district": "Nalanda",
+     "state": "Bihar"
+    },
+    {
+     "place": "Bilaspur",
+     "district": "Mehsana",
+     "state": "Gujarat"
+    },
+    {
+     "place": "Bilaspur",
+     "district": "Ramgarh",
+     "state": "Jharkhand"
+    }
+   ],
+   "problem": null,
+   "seconds": 27.6,
+   "rank": null
+  },
+  {
+   "id": "new-04",
+   "guesses": [
+    {
+     "place": "Chaibasa",
+     "district": "West Singhbhum",
+     "state": "Jharkhand"
+    },
+    {
+     "place": "Chakradharpur",
+     "district": "West Singhbhum",
+     "state": "Jharkhand"
+    },
+    {
+     "place": "Jhinkpani",
+     "district": "West Singhbhum",
+     "state": "Jharkhand"
+    },
+    {
+     "place": "Noamundi",
+     "district": "West Singhbhum",
+     "state": "Jharkhand"
+    },
+    {
+     "place": "Manoharpur",
+     "district": "West Singhbhum",
+     "state": "Jharkhand"
+    },
+    {
+     "place": "Jagannathpur",
+     "district": "West Singhbhum",
+     "state": "Jharkhand"
+    },
+    {
+     "place": "Tonto",
+     "district": "West Singhbhum",
+     "state": "Jharkhand"
+    },
+    {
+     "place": "Bandgaon",
+     "district": "West Singhbhum",
+     "state": "Jharkhand"
+    },
+    {
+     "place": "Khuntpani",
+     "district": "West Singhbhum",
+     "state": "Jharkhand"
+    },
+    {
+     "place": "Sonua",
+     "district": "West Singhbhum",
+     "state": "Jharkhand"
+    }
+   ],
+   "problem": null,
+   "seconds": 12.0,
+   "rank": 1
+  },
+  {
+   "id": "new-05",
+   "guesses": [
+    {
+     "place": "Chhunti",
+     "district": "Azamgarh",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Chhutia",
+     "district": "Azamgarh",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Chhutiyar",
+     "district": "Azamgarh",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Chhuntar",
+     "district": "Azamgarh",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Chhunni",
+     "district": "Azamgarh",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Chhutiyarpur",
+     "district": "Azamgarh",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Chhunti",
+     "district": "Mau",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Chhunti",
+     "district": "Ghazipur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Chhunti",
+     "district": "Jaunpur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Chhunti",
+     "district": "Ambedkar Nagar",
+     "state": "Uttar Pradesh"
+    }
+   ],
+   "problem": null,
+   "seconds": 10.6,
+   "rank": 7
+  },
+  {
+   "id": "new-06",
+   "guesses": [
+    {
+     "place": "Mali",
+     "district": "Pali",
+     "state": "Rajasthan"
+    },
+    {
+     "place": "Mali",
+     "district": "Jalore",
+     "state": "Rajasthan"
+    },
+    {
+     "place": "Mali",
+     "district": "Kutch",
+     "state": "Gujarat"
+    },
+    {
+     "place": "Mali",
+     "district": "Barwani",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "place": "Mali",
+     "district": "Chandrapur",
+     "state": "Maharashtra"
+    },
+    {
+     "place": "Mali",
+     "district": "Budaun",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Mali",
+     "district": "Khunti",
+     "state": "Jharkhand"
+    },
+    {
+     "place": "Mali",
+     "district": "Balasore",
+     "state": "Odisha"
+    },
+    {
+     "place": "Mali",
+     "district": "Belagavi",
+     "state": "Karnataka"
+    },
+    {
+     "place": "Mali",
+     "district": "Nadia",
+     "state": "West Bengal"
+    }
+   ],
+   "problem": null,
+   "seconds": 10.5,
+   "rank": null
+  },
+  {
+   "id": "new-07",
+   "guesses": [
+    {
+     "place": "Ramganj Mandi",
+     "district": "Kota",
+     "state": "Rajasthan"
+    },
+    {
+     "place": "Ramganj",
+     "district": "Lucknow",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Ramganj",
+     "district": "Barabanki",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Ramganj",
+     "district": "Ayodhya (Faizabad)",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Ramganj",
+     "district": "Lakhimpur Kheri",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Ramganj",
+     "district": "Azamgarh",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Ramganj",
+     "district": "Bareilly",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Ramganj",
+     "district": "Pratapgarh",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Ramganj",
+     "district": "South 24 Parganas",
+     "state": "West Bengal"
+    },
+    {
+     "place": "Ramganj",
+     "district": "Cuttack",
+     "state": "Odisha"
+    }
+   ],
+   "problem": null,
+   "seconds": 9.1,
+   "rank": 1
+  },
+  {
+   "id": "new-08",
+   "guesses": [
+    {
+     "place": "Khanjamanpur",
+     "district": "Pratapgarh",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Parsapur",
+     "district": "Pratapgarh",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Parsapur",
+     "district": "Jaunpur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Khanjamanpur",
+     "district": "Jaunpur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Parsapur",
+     "district": "Gopalganj",
+     "state": "Bihar"
+    },
+    {
+     "place": "Parsapur",
+     "district": "Aurangabad",
+     "state": "Bihar"
+    },
+    {
+     "place": "Khanjarpur",
+     "district": "Muzaffarnagar",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Khajma",
+     "district": "Budaun",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Khanjamanpur",
+     "district": "Fatehpur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Khanja",
+     "district": "Sultanpur",
+     "state": "Uttar Pradesh"
+    }
+   ],
+   "problem": null,
+   "seconds": 26.4,
+   "rank": null
+  },
+  {
+   "id": "new-09",
+   "guesses": [
+    {
+     "place": "Chorabasti (Guwahati)",
+     "district": "Kamrup Metropolitan",
+     "state": "Assam"
+    },
+    {
+     "place": "Chorabasti (Dibrugarh)",
+     "district": "Dibrugarh",
+     "state": "Assam"
+    },
+    {
+     "place": "Chorabasti (Tinsukia)",
+     "district": "Tinsukia",
+     "state": "Assam"
+    },
+    {
+     "place": "Chorabasti (Jorhat)",
+     "district": "Jorhat",
+     "state": "Assam"
+    },
+    {
+     "place": "Chorabasti (Nagaon)",
+     "district": "Nagaon",
+     "state": "Assam"
+    },
+    {
+     "place": "Chorabasti (Silchar)",
+     "district": "Cachar",
+     "state": "Assam"
+    },
+    {
+     "place": "Chorabasti (Tezpur)",
+     "district": "Sonitpur",
+     "state": "Assam"
+    },
+    {
+     "place": "Chorabasti (Golaghat)",
+     "district": "Golaghat",
+     "state": "Assam"
+    },
+    {
+     "place": "Chorabasti (Sivasagar)",
+     "district": "Sivasagar",
+     "state": "Assam"
+    },
+    {
+     "place": "Chorabasti (North Lakhimpur)",
+     "district": "Lakhimpur",
+     "state": "Assam"
+    }
+   ],
+   "problem": null,
+   "seconds": 19.9,
+   "rank": null
+  },
+  {
+   "id": "new-10",
+   "guesses": [
+    {
+     "place": "Asanpur",
+     "district": "Hooghly",
+     "state": "West Bengal"
+    },
+    {
+     "place": "Asanpur (Goghat II Block)",
+     "district": "Hooghly",
+     "state": "West Bengal"
+    },
+    {
+     "place": "Asanpur (Khanakul II Block)",
+     "district": "Hooghly",
+     "state": "West Bengal"
+    },
+    {
+     "place": "Asanpur (Arambag Block)",
+     "district": "Hooghly",
+     "state": "West Bengal"
+    },
+    {
+     "place": "Asnapur (Dhaniakhali Block)",
+     "district": "Hooghly",
+     "state": "West Bengal"
+    },
+    {
+     "place": "Asanpur (Pandua Block)",
+     "district": "Hooghly",
+     "state": "West Bengal"
+    },
+    {
+     "place": "Asanpur (Tarakeswar Block)",
+     "district": "Hooghly",
+     "state": "West Bengal"
+    },
+    {
+     "place": "Asanpur (Haripal Block)",
+     "district": "Hooghly",
+     "state": "West Bengal"
+    },
+    {
+     "place": "Asanpur (Pursurah Block)",
+     "district": "Hooghly",
+     "state": "West Bengal"
+    },
+    {
+     "place": "Asanpur (Balagarh Block)",
+     "district": "Hooghly",
+     "state": "West Bengal"
+    }
+   ],
+   "problem": null,
+   "seconds": 21.4,
+   "rank": 1
+  },
+  {
+   "id": "new-11",
+   "guesses": [
+    {
+     "place": "Lankapara",
+     "district": "Alipurduar",
+     "state": "West Bengal"
+    },
+    {
+     "place": "Lankapara",
+     "district": "Dhubri",
+     "state": "Assam"
+    },
+    {
+     "place": "Lankapara",
+     "district": "Goalpara",
+     "state": "Assam"
+    },
+    {
+     "place": "Lankapara",
+     "district": "Baksa",
+     "state": "Assam"
+    },
+    {
+     "place": "Lankapara",
+     "district": "Nagaon",
+     "state": "Assam"
+    },
+    {
+     "place": "Lankapara",
+     "district": "Barpeta",
+     "state": "Assam"
+    },
+    {
+     "place": "Lankapara",
+     "district": "Kamrup",
+     "state": "Assam"
+    },
+    {
+     "place": "Lankapara",
+     "district": "Sonitpur",
+     "state": "Assam"
+    },
+    {
+     "place": "Lankapara",
+     "district": "Cachar",
+     "state": "Assam"
+    },
+    {
+     "place": "Lankapara",
+     "district": "Kokrajhar",
+     "state": "Assam"
+    }
+   ],
+   "problem": null,
+   "seconds": 15.1,
+   "rank": 1
+  },
+  {
+   "id": "new-12",
+   "guesses": [
+    {
+     "place": "Anuppur",
+     "district": "Anuppur",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "place": "Anuppur",
+     "district": "Shahdol",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "place": "Anuppur",
+     "district": "Umaria",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "place": "Anuppur",
+     "district": "Dindori",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "place": "Anuppur",
+     "district": "Mandla",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "place": "Anuppur",
+     "district": "Bilaspur",
+     "state": "Chhattisgarh"
+    },
+    {
+     "place": "Anuppur",
+     "district": "Rewa",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "place": "Anuppur",
+     "district": "Sidhi",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "place": "Anuppur",
+     "district": "Satna",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "place": "Anuppur",
+     "district": "Balaghat",
+     "state": "Madhya Pradesh"
+    }
+   ],
+   "problem": null,
+   "seconds": 15.9,
+   "rank": 1
+  },
+  {
+   "id": "new-13",
+   "guesses": [
+    {
+     "place": "Dildarnagar",
+     "district": "Ghazipur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Dildarnagar Kamsar",
+     "district": "Ghazipur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Dildarnagar Railway Settlement",
+     "district": "Ghazipur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Usia",
+     "district": "Ghazipur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Gahmar",
+     "district": "Ghazipur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Zamania",
+     "district": "Ghazipur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Saidpur",
+     "district": "Ghazipur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Ghazipur",
+     "district": "Ghazipur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Buxar",
+     "district": "Buxar",
+     "state": "Bihar"
+    },
+    {
+     "place": "Mughalsarai (Pt. Deen Dayal Upadhyaya Nagar)",
+     "district": "Chandauli",
+     "state": "Uttar Pradesh"
+    }
+   ],
+   "problem": null,
+   "seconds": 14.4,
+   "rank": 1
+  },
+  {
+   "id": "new-14",
+   "guesses": [
+    {
+     "place": "Bala Chowk",
+     "district": "Latur",
+     "state": "Maharashtra"
+    },
+    {
+     "place": "Bala Chowk",
+     "district": "Nanded",
+     "state": "Maharashtra"
+    },
+    {
+     "place": "Bala Chowk",
+     "district": "Kolhapur",
+     "state": "Maharashtra"
+    },
+    {
+     "place": "Bala Chowk",
+     "district": "Pune",
+     "state": "Maharashtra"
+    },
+    {
+     "place": "Bala Chowk",
+     "district": "Ahmednagar",
+     "state": "Maharashtra"
+    },
+    {
+     "place": "Bala Chowk",
+     "district": "Nashik",
+     "state": "Maharashtra"
+    },
+    {
+     "place": "Bala Chowk",
+     "district": "Jalgaon",
+     "state": "Maharashtra"
+    },
+    {
+     "place": "Bala Chowk",
+     "district": "Dhule",
+     "state": "Maharashtra"
+    },
+    {
+     "place": "Bala Chowk",
+     "district": "Nandurbar",
+     "state": "Maharashtra"
+    },
+    {
+     "place": "Bala Chowk",
+     "district": "Belagavi",
+     "state": "Karnataka"
+    }
+   ],
+   "problem": null,
+   "seconds": 19.1,
+   "rank": null
+  },
+  {
+   "id": "new-15",
+   "guesses": [
+    {
+     "place": "Karwar",
+     "district": "Uttara Kannada",
+     "state": "Karnataka"
+    },
+    {
+     "place": "Karwar",
+     "district": "Ajmer",
+     "state": "Rajasthan"
+    },
+    {
+     "place": "Karwar",
+     "district": "Bhilwara",
+     "state": "Rajasthan"
+    },
+    {
+     "place": "Karwar",
+     "district": "Tonk",
+     "state": "Rajasthan"
+    },
+    {
+     "place": "Karwar",
+     "district": "Sehore",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "place": "Karwar",
+     "district": "Bhopal",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "place": "Karwar",
+     "district": "Bulandshahr",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Karwar",
+     "district": "Mathura",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Kalwar",
+     "district": "Jaipur",
+     "state": "Rajasthan"
+    },
+    {
+     "place": "Karur",
+     "district": "Karur",
+     "state": "Tamil Nadu"
+    }
+   ],
+   "problem": null,
+   "seconds": 27.5,
+   "rank": 1
+  },
+  {
+   "id": "new-16",
+   "guesses": [
+    {
+     "place": "Lathipada",
+     "district": "Nayagarh",
+     "state": "Odisha"
+    },
+    {
+     "place": "Lendheipada",
+     "district": "Nayagarh",
+     "state": "Odisha"
+    },
+    {
+     "place": "Laxmipur",
+     "district": "Ganjam",
+     "state": "Odisha"
+    },
+    {
+     "place": "Labarsingi",
+     "district": "Ganjam",
+     "state": "Odisha"
+    },
+    {
+     "place": "Lendura",
+     "district": "Khurda",
+     "state": "Odisha"
+    },
+    {
+     "place": "Lataharan",
+     "district": "Khurda",
+     "state": "Odisha"
+    },
+    {
+     "place": "Luhasingha",
+     "district": "Angul",
+     "state": "Odisha"
+    },
+    {
+     "place": "Laxmiprasad",
+     "district": "Angul",
+     "state": "Odisha"
+    },
+    {
+     "place": "Lajkura",
+     "district": "Jharsuguda",
+     "state": "Odisha"
+    },
+    {
+     "place": "Lekhmapur",
+     "district": "Jharsuguda",
+     "state": "Odisha"
+    }
+   ],
+   "problem": null,
+   "seconds": 18.3,
+   "rank": null
+  },
+  {
+   "id": "new-17",
+   "guesses": [
+    {
+     "place": "Meerut",
+     "district": "Meerut",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Meerut Cantonment",
+     "district": "Meerut",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Mawana",
+     "district": "Meerut",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Sardhana",
+     "district": "Meerut",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Modinagar",
+     "district": "Meerut",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Merta City",
+     "district": "Nagaur",
+     "state": "Rajasthan"
+    },
+    {
+     "place": "Mirzapur",
+     "district": "Mirzapur",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Muradnagar",
+     "district": "Ghaziabad",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Hastinapur",
+     "district": "Meerut",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Kharkhoda",
+     "district": "Meerut",
+     "state": "Uttar Pradesh"
+    }
+   ],
+   "problem": null,
+   "seconds": 19.9,
+   "rank": 1
+  },
+  {
+   "id": "new-18",
+   "guesses": [
+    {
+     "place": "Etawah",
+     "district": "Etawah",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Bharthana",
+     "district": "Etawah",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Jaswantnagar",
+     "district": "Etawah",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Ekdil",
+     "district": "Etawah",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Auraiya",
+     "district": "Auraiya",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Itawa",
+     "district": "Kota",
+     "state": "Rajasthan"
+    },
+    {
+     "place": "Itawa",
+     "district": "Sikar",
+     "state": "Rajasthan"
+    },
+    {
+     "place": "Itawa",
+     "district": "Bhopal",
+     "state": "Madhya Pradesh"
+    },
+    {
+     "place": "Itwa",
+     "district": "Siddharthnagar",
+     "state": "Uttar Pradesh"
+    },
+    {
+     "place": "Itwa",
+     "district": "Gonda",
+     "state": "Uttar Pradesh"
+    }
+   ],
+   "problem": null,
+   "seconds": 10.7,
+   "rank": 1
+  }
+ ]
+}
