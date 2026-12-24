@@ -6,8 +6,8 @@ reads the diff and commits.
 
 - **Model** is the model the task was sent to, as resolved by the boot probe.
 - **Effort** is the plan's effort, raised to the tier's floor (`top` medium, `standard` high).
-- **Agent type** is `general-purpose`, not `executor-high`: the variants were installed at boot, after this session had
-  read its list of agents. Model and effort were set on each spawn, so only the agent's name and tool list differ.
+- **Agent type:** the first tasks went to `general-purpose`, because the `executor-*` types were installed at boot and
+  only loaded a few minutes later. Model and effort were set on every spawn, so only the agent's name and tools differ.
 - Tasks 36 and 37 also wait for Task 46, on the builder's instruction. The manifest does not say so.
 
 | Task | Agent type | Model | Effort | Result |
