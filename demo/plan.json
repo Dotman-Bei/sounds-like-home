@@ -1,0 +1,118 @@
+{
+  "title": "Sounds Like Home",
+  "baseUrl": "http://127.0.0.1:8000",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "layout": "framed",
+  "targetSeconds": 170,
+  "disclosures": [
+    "The example notes are invented and were written by an AI model",
+    "The narration is a synthetic voice (Kokoro, af_heart)",
+    "The wait while the AI model reads the notes is cut",
+    "Recorded on a laptop running the same build as the live site",
+    "The AI model's guess varies between runs, so a new run can order the shortlist differently"
+  ],
+  "scenes": [
+    {
+      "id": "s0",
+      "title": "The problem",
+      "minSeconds": 23,
+      "retakes": 1,
+      "sentences": [
+        "A lost child or adult may remember very little: a name, a train, a river.",
+        "The name often sounds a bit wrong, so an exact search fails.",
+        "In 2025, one Mumbai foundation reunited 1,442 mentally ill people with their families.",
+        "Sounds Like Home turns such clues into places to call."
+      ]
+    },
+    {
+      "id": "s1",
+      "title": "One story, searched live",
+      "minSeconds": 55,
+      "retakes": 3,
+      "sentences": [
+        "In 1986, a five-year-old was lost on a train.",
+        "This is Saroo Brierley's story. He has not endorsed this project.",
+        "Each dot is one of 8,697 railway stations, ranked live.",
+        "First clue: a station that sounded like Bramapour, or Berampur.",
+        "His real station, Burhanpur, comes in at number 23.",
+        "Second clue: about 14 hours on the train to Kolkata.",
+        "Burhanpur slips to number 25.",
+        "Third: home was about an hour away, near Ginestlay.",
+        "Burhanpur stays at number 25, and another station leads.",
+        "We did not find it first, and the page shows that.",
+        "He needed 25 years to find home.",
+        "The timetable gives 29.8 hours for that train, not 14.",
+        "A travel-time filter would have deleted his home.",
+        "Here, a wrong clue can lower a place, but never remove it."
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Interview notes (invented example)",
+      "minSeconds": 9,
+      "retakes": 3,
+      "sentences": [
+        "Now the everyday job, with invented interview notes.",
+        "An AI model on Adaption reads them, so leave out names."
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Clues, each with its words",
+      "minSeconds": 15,
+      "retakes": 3,
+      "sentences": [
+        "Each clue comes back with the exact words it came from.",
+        "Code drops any clue whose quote is not in the notes.",
+        "The caseworker can correct any clue, or add one by hand.",
+        "The model's own guess counts only as weak."
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "A shortlist, with evidence",
+      "minSeconds": 28,
+      "retakes": 3,
+      "sentences": [
+        "Ordinary code then ranks over 1.5 million place records.",
+        "Names are compared by sound, learned from GeoNames spelling pairs.",
+        "Open a line to see the evidence, for and against.",
+        "The app also suggests one question to ask next.",
+        "It gives a shortlist, not an answer.",
+        "Some children ran from home.",
+        "So contact is for the caseworker and the Child Welfare Committee.",
+        "It never says anything about nationality."
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "What we measured",
+      "minSeconds": 34,
+      "retakes": 3,
+      "sentences": [
+        "Does it work? We locked every setting, then ran 18 new cases.",
+        "In the first ten, our ranking had the right area 12 times.",
+        "Ordinary fuzzy search did better, with 13.",
+        "The AI model on its own had 11.",
+        "On 1,000 held-out spellings, we put the right name first 310 times.",
+        "Fuzzy search managed 183.",
+        "On 100 mishearings written by an AI model, we put it first 47 times, fuzzy search 27.",
+        "Every case is on this page, including our misses."
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Try it",
+      "minSeconds": 6,
+      "retakes": 1,
+      "sentences": [
+        "It is live now, at the address on screen.",
+        "A shortlist to start calling from."
+      ]
+    }
+  ],
+  "generatedFrom": "docs/demo/2026-12-24-demo-script.md@sha256:e45fa21ce56af6e7f4c9642e97b4468ff081651ebe866956d654fb62679e8141"
+}

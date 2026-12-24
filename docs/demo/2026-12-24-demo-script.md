@@ -38,25 +38,25 @@ Money shot: scene S1.
 
 | # | item | how to verify | ✓ |
 |---|---|---|---|
-| 1 | App running — `uv run python -m slh`, pages built from today's source | http://127.0.0.1:8000 answers, and `/api/health` says `"ready": true` | |
-| 2 | Demo data — the committed place data, the three invented examples, the committed results file, `ADAPTION_API_KEY` set | `/api/health` says `"ai": true`; `/results` shows the 18-case sentence | |
-| 3 | Wallet state — N/A, the project has no blockchain | N/A | |
-| 4 | Browser hygiene — headless, fresh, history-free browser at 1600×900, no login state | `node browser.mjs` in `demo/` exits 0 | |
-| 5 | Desktop hygiene — headless recording, so no desktop, terminal or notification can appear | only the app's pages and two cards are recorded | |
-| 6 | Capture toolchain — tollgate card green | `docs/tollgate/2026-12-23-tollgate.md`, Step 2.5 card | |
-| 7 | Assets — title card, outro card with the live address as text and QR; music N/A | cards drawn by `showCard` | |
+| 1 | App running — `uv run python -m slh`, pages built from today's source | http://127.0.0.1:8000 answers, and `/api/health` says `"ready": true` | ✓ |
+| 2 | Demo data — the committed place data, the three invented examples, the committed results file, `ADAPTION_API_KEY` set | `/api/health` says `"ai": true`; `/results` shows the 18-case sentence | ✓ |
+| 3 | Wallet state — N/A, the project has no blockchain | N/A | N/A |
+| 4 | Browser hygiene — headless, fresh, history-free browser at 1600×900, no login state | `node browser.mjs` in `demo/` exits 0 | ✓ |
+| 5 | Desktop hygiene — headless recording, so no desktop, terminal or notification can appear | only the app's pages and two cards are recorded | ✓ |
+| 6 | Capture toolchain — tollgate card green | `docs/tollgate/2026-12-23-tollgate.md`, Step 2.5 card | ✓ |
+| 7 | Assets — title card, outro card with the live address as text and QR; music N/A | cards drawn by `showCard` | ✓ |
 
 ## 3 — Shot list
 
 | id | title | seconds | visual (route/action/window) | narration cue | driver | wallet verbs | gate assertion | retakes | take |
 |---|---|---|---|---|---|---|---|---|---|
-| S0 | The problem | 23 | showCard title: project name and one-line claim | S0 "A lost child…" | recorder | — | title card visible | 1 | |
-| S1 | One story, searched live | 55 | /story: six right-arrow presses, timed to the sentences | S1 "In 1986, a…" | recorder | — | ranks on screen equal `eval/results/results.json`; the 29.8-hour line is showing; the home station is not first | 3 | |
-| S2 | Interview notes (invented example) | 9 | /: load the English example, press Read the notes | S2 "Now the everyday…" | recorder | — | the invented-example label and the outside-AI warning are visible | 3 | |
-| S3 | Clues, each with its words | 15 | /: the clue list, scrolled slowly to the AI guess (waiting time cut before this scene) | S3 "Each clue comes…" | recorder | — | at least three clues show a quote; the AI guess is labelled | 3 | |
-| S4 | A shortlist, with evidence | 28 | /: open a line with evidence for and against, then Ask this next and the contact rule | S4 "Ordinary code then…" | recorder | — | ten lines; the open line shows both FOR and AGAINST; the contact rule is visible | 3 | |
-| S5 | What we measured | 34 | /results: claim sentence, 12 / 13 / 11, spelling tests | S5 "Does it work?…" | recorder | — | counts read 12, 13, 11; spelling tables show 31% and 18%, and 47% and 27% | 3 | |
-| S6 | Try it | 6 | showCard outro: live address and QR, code address, data credit | S6 "It is live…" | recorder | — | outro card visible with the live address | 1 | |
+| S0 | The problem | 23 | showCard title: project name and one-line claim | S0 "A lost child…" | recorder | — | title card visible | 1 | 1 |
+| S1 | One story, searched live | 55 | /story: six right-arrow presses, timed to the sentences | S1 "In 1986, a…" | recorder | — | ranks on screen equal `eval/results/results.json`; the 29.8-hour line is showing; the home station is not first | 3 | 1 |
+| S2 | Interview notes (invented example) | 9 | /: load the English example, press Read the notes | S2 "Now the everyday…" | recorder | — | the invented-example label and the outside-AI warning are visible | 3 | 1 |
+| S3 | Clues, each with its words | 15 | /: the clue list, scrolled slowly to the AI guess (waiting time cut before this scene) | S3 "Each clue comes…" | recorder | — | at least three clues show a quote; the AI guess is labelled | 3 | 1 |
+| S4 | A shortlist, with evidence | 28 | /: open a line with evidence for and against, then Ask this next and the contact rule | S4 "Ordinary code then…" | recorder | — | ten lines; the open line shows both FOR and AGAINST; the contact rule is visible | 3 | 1 |
+| S5 | What we measured | 34 | /results: claim sentence, 12 / 13 / 11, spelling tests | S5 "Does it work?…" | recorder | — | counts read 12, 13, 11; spelling tables show 31% and 18%, and 47% and 27% | 3 | 1 |
+| S6 | Try it | 6 | showCard outro: live address and QR, code address, data credit | S6 "It is live…" | recorder | — | outro card visible with the live address | 1 | 1 |
 
 ## 4 — Narration script
 
@@ -126,18 +126,20 @@ The wait while the AI reads the notes (about 12 seconds in rehearsal) falls betw
 
 | check | scene(s) | pass/fail | note |
 |---|---|---|---|
-| money shot visible | | | |
-| text legible at 1080p | | | |
-| captions present + synced | | | |
-| no capture yellow border | | N/A | no gfxcapture scene |
-| no secret / no address that shouldn't be on screen | | | |
-| per-scene duration within budget | | | |
-| total duration within ±10% | | | |
-| audio present, loudness sane | | | |
-| pointer visible at every click | | | |
-| title and captions clear of the product | | | |
-| narration matches the recorded result | | | |
-| page errors reviewed (each listed with a verdict) | | | |
+| money shot visible | S1 | pass | ranks 23, 25, 25, the leading station and the 29.8-hour line are on screen |
+| text legible at 1080p | all | pass | the smallest text (map labels, table notes) is small but readable |
+| captions present + synced | all | pass | 42 captions; a frame read for each one |
+| no capture yellow border | — | N/A | no gfxcapture scene |
+| no secret / no address that shouldn't be on screen | all | pass | only the app's pages and two cards; the notes are the invented English example |
+| per-scene duration within budget | all | pass | each within 0.3 s of its seconds |
+| total duration within ±10% | all | pass | 171.7 s against 170 s; under the 180 s limit |
+| audio present, loudness sane | all | pass | -14.6 LUFS, true peak -0.7 dBFS; Kokoro full model; checked by measurement, not by ear |
+| pointer visible at every click | S2, S4 | pass | |
+| title and captions clear of the product | all | pass | framed layout |
+| narration matches the recorded result | all | pass | S4 opened line 1: three entries for, one against |
+| page errors reviewed (each listed with a verdict) | all | pass | none; no failed takes, no blocked scenes |
+| residual: pointer | S5 | note | during the first sentence the pointer partly covers the "12" in the page headline |
+| residual: still card | S0 | note | the title card does not move for 23 s |
 
 ## 7 — Publish block
 
@@ -185,3 +187,5 @@ About this video: the example notes are invented and were written by an AI model
 |---|---|---|
 | 2026-12-24 | scripted | demo-studio |
 | 2026-12-24 | approved, with four changes: S0 lines 1 and 3, S1 line 11, the mishearing line in S5 and the description; scene seconds then refitted to the measured voice (2:50) | builder |
+| 2026-12-24 | pre-flight verified | demo-studio |
+| 2026-12-24 | recorded (7/7 scenes) · narrated (kokoro-onnx full, af_heart) · assembled · finished (I=-14.6 LUFS) · QC passed [residuals: pointer over the headline in S5; still title card in S0] | demo-studio |
