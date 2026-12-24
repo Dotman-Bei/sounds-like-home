@@ -24,3 +24,4 @@ reads the diff and commits.
 | 5. Build official villages and OpenStreetMap places | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 2 tests; 687,552 official villages, 96.1% placed by sub-district; commit `a665f8d` |
 | 31. State of the Find page | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 8 tests; commit `f3e4039` |
 | 32. State of the Story page | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 2 tests; commit `8e3757c` |
+| 7. Sound-alike model, learned from spelling pairs | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 5 tests; 10,572 fitting, 1,596 settings and 2,458 held-out pairs; commit `def8236` |
