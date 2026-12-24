@@ -1,0 +1,24 @@
+/* The stage fills one screen, so that the whole story can be recorded in one take. */
+.story-stage { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(28px, 3vw, 64px); align-items: center; min-height: calc(100svh - var(--bar)); padding: 0 var(--edge) 32px; }
+.story-stage .dots { height: calc(100svh - var(--bar) - 32px); min-height: 480px; }
+.story-line { min-height: calc(5 * 1.2 * clamp(24px, 2.1vw, 40px)); animation: told 0.6s ease-out both; }
+.story-line .told { font-size: clamp(24px, 2.1vw, 40px); line-height: 1.2; }
+.story-caption .over { font-size: clamp(20px, 1.4vw, 26px); }
+.story-result { min-height: 3em; }
+.story-ranks { min-height: 196px; }
+.story-ranks h2 { margin-bottom: 12px; font-size: var(--label); }
+.story-ranks li { color: var(--quiet); }
+.story-ranks li[aria-current] { color: var(--ink); }
+.story-ranks .rank { font-size: var(--head); line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+.top-ten { padding: 28px 0 56px; }
+.top-ten summary { display: inline-block; list-style: none; }
+.top-ten summary::-webkit-details-marker { display: none; }
+.top-ten p { margin: 20px 0 14px; }
+
+@keyframes told { from { opacity: 0; transform: translateY(8px); } }
+
+@media (max-width: 1000px) {
+  .story-stage { grid-template-columns: minmax(0, 1fr); min-height: 0; align-items: start; }
+  .story-stage .dots { height: min(56svh, 100vw); min-height: 320px; }
+  .story-line, .story-ranks { min-height: 0; }
+}
