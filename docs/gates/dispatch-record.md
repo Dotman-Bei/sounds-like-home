@@ -39,3 +39,4 @@ reads the diff and commits.
 | 18. The claim rule and the results file | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 10 tests; claim rule fixed before any new case is run; commit `18a96cf` |
 | 17. Steps that call the AI models | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 9 tests; no real AI call; commit `06e4003` |
 | 33. Check that page types match the server | executor-high | `claude-sonnet-5-6` | high | gate passed first time: the full Python suite; commit `f706196` |
+| 12, follow-up. Malformed AI replies | none: orchestrator, by hand | `claude-opus-5-6` | high | one-word fix and its test, approved by the builder before the settings lock; 12 tests; commit `5cffa82` |
