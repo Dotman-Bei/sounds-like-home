@@ -1,0 +1,34 @@
+{
+ "station_code": "BAU",
+ "searching": "Searching the 8,697 railway stations in our data",
+ "opening": ["In 1986, a five-year-old was lost on a train."],
+ "steps": [
+  {
+   "remembered": "He called the station “Bramapour” or “Berampur”.",
+   "clues": [{"id": "c1", "kind": "name", "names": ["Bramapour", "Berampur"], "hours": null}]
+  },
+  {
+   "remembered": "He was on the train to Kolkata for about 14 hours.",
+   "clues": [{"id": "c2", "kind": "travel", "names": ["Kolkata"], "hours": 14}]
+  },
+  {
+   "remembered": "Home was about an hour away, near a place he called “Ginestlay”.",
+   "clues": [{"id": "c3", "kind": "near", "names": ["Ginestlay"], "hours": 1}]
+  }
+ ],
+ "answer": {
+  "station": "Burhanpur",
+  "text": "The station was Burhanpur. Home was Ganesh Talai, a neighbourhood of Khandwa, about an hour away by train."
+ },
+ "closing": [
+  "It took him 25 years.",
+  "The timetable gives about 29.8 hours for the direct train, not 14. A filter on travel time would have deleted his home."
+ ],
+ "credit": {
+  "text": "This is the story of Saroo Brierley, told in his book A Long Way Home. He and his publishers have no connection with this project and have not endorsed it.",
+  "sources": [
+   {"publisher": "BBC News Magazine", "url": "https://www.bbc.com/news/magazine-17693816"},
+   {"publisher": "Penguin Books Australia", "url": "https://www.penguin.com.au/books/a-long-way-home-9780143786504/extracts/1158-lio"}
+  ]
+ }
+}
