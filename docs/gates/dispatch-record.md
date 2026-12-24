@@ -48,3 +48,4 @@ reads the diff and commits.
 | 26, follow-up. Empty answers from the counter | none: orchestrator, by hand | `claude-opus-5-6` | high | small fix and its tests, approved by the builder; 8 tests; commit `a2f1e04` |
 | 23. Score held-out spellings and mishearings | executor-high | `claude-sonnet-5-6` | high | gate passed first time; each test run once; commit `55add22` |
 | 24. Run the Lion case last | executor-high | `claude-sonnet-5-6` | high | gate passed first time; run once; commit `6712081` |
+| 25. Publish the results file | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `4b82873` |
