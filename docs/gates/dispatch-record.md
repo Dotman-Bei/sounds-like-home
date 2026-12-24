@@ -22,3 +22,4 @@ reads the diff and commits.
 | 4. Build towns, natural features, stations and trains | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 3 tests; 558,037 places, 8,697 stations, 5,183 trains; commit `6f09b25` |
 | 30. Rules for clues and short texts | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 12 tests; commit `c309cd7` |
 | 5. Build official villages and OpenStreetMap places | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 2 tests; 687,552 official villages, 96.1% placed by sub-district; commit `a665f8d` |
+| 31. State of the Find page | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 8 tests; commit `f3e4039` |
