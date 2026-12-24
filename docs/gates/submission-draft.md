@@ -20,7 +20,7 @@ AI for Social Good
 
 - Demo video (required, 3 minutes or less, public): https://youtu.be/Gt_X121eK2g
 - Repository (required): https://github.com/Dotman-Bei/sounds-like-home
-- Repository access (public, or private and shared with team@forgehacks.dev): TBD-post-build:repository access confirmed
+- Repository access: public
 - Live app (recommended): https://sounds-like-home.vercel.app
 
 ## Written description
@@ -86,7 +86,7 @@ Our sound-alike model beat ordinary fuzzy search on other spellings of a name: i
 ## Check before pressing Submit
 
 - [x] The video is public and no longer than 3 minutes.
-- [ ] The repository is public, or shared with team@forgehacks.dev.
-- [ ] No line in this file still says `TBD-post-build:`.
+- [x] The repository is public.
+- [x] Every field above is filled in.
 - [x] The claim sentence matches `eval/results/results.json` word for word.
 - [x] The builder is eligible: they confirmed on 2026-12-23 that they are a current student.

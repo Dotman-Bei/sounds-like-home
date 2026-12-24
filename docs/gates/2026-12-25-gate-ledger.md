@@ -27,7 +27,7 @@ Closing pass, opened 2026-12-25 by the gate concierge (`claude-opus-5-6`, tier t
 | # | Gate | Tier | Pass | Tools | Human moment | Risk | Status |
 |---|---|---|---|---|---|---|---|
 | 1 | Finish the texts: video link in the README and draft; live link, claim sentence, AI-guess line, lessons, diagram and username in the draft; commit and push | A | closing | file edits, `git` | approve the lessons and the diagram | low; no locked file is touched | done: commit `c46c17d`; all server and page tests pass |
-| 2 | Repository access: make it public, and add the live link to its GitHub page | A | closing | `gh repo edit` | choose public or shared | anything copied while public stays copied | pending |
+| 2 | Repository access: make it public, and add the live link to its GitHub page | A | closing | `gh repo edit` | choose public or shared | anything copied while public stays copied | done: public since 2026-12-25; opened and cloned without signing in; live link added |
 | 3 | Start the Devpost project, fill in every field, add the pictures, opt in to the Adaption and Vixentio prizes if offered, save as a draft | A | closing | Chrome | answer any personal question the form asks; add the pictures if the upload tool refuses them | low; not submitted | pending |
 | 4 | Press Submit, including any rules or terms box on that page | A | closing | Chrome | a separate go, after seeing the filled form | visible to the organizers | pending |
 
