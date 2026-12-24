@@ -7,7 +7,7 @@
 |---|---|
 | Project | Sounds Like Home |
 | Event | ForgeHacks December 2026 |
-| Target length | 2:45 |
+| Target length | 2:50 |
 | Resolution / fps | 1920×1080 @ 30 |
 | Voice | Kokoro |
 | Music | off |
@@ -26,11 +26,11 @@ Money shot: scene S1.
 
 | criterion | weight | seconds |
 |---|---|---|
-| Real-World Impact & Relevance | 20% | 33 |
-| Technical Implementation & AI Use | 20% | 33 |
-| Innovation & Creativity | 20% | 33 |
-| Execution & Completeness | 20% | 33 |
-| Presentation & Communication | 20% | 33 |
+| Real-World Impact & Relevance | 20% | 34 |
+| Technical Implementation & AI Use | 20% | 34 |
+| Innovation & Creativity | 20% | 34 |
+| Execution & Completeness | 20% | 34 |
+| Presentation & Communication | 20% | 34 |
 
 `event.md` weights all five criteria equally. Most scenes serve more than one. Impact: S0 and the safety lines in S4. Technical and AI use: S3, S4 and the tests in S5. Innovation: the Story (S1). Execution: S2 to S4, run live. Presentation: the whole cut, with S6.
 
@@ -50,23 +50,23 @@ Money shot: scene S1.
 
 | id | title | seconds | visual (route/action/window) | narration cue | driver | wallet verbs | gate assertion | retakes | take |
 |---|---|---|---|---|---|---|---|---|---|
-| S0 | The problem | 21 | showCard title: project name and one-line claim | S0 "A lost child…" | recorder | — | title card visible | 1 | |
-| S1 | One story, searched live | 56 | /story: six right-arrow presses, timed to the sentences | S1 "In 1986, a…" | recorder | — | ranks on screen equal `eval/results/results.json`; the 29.8-hour line is showing; the home station is not first | 3 | |
+| S0 | The problem | 23 | showCard title: project name and one-line claim | S0 "A lost child…" | recorder | — | title card visible | 1 | |
+| S1 | One story, searched live | 55 | /story: six right-arrow presses, timed to the sentences | S1 "In 1986, a…" | recorder | — | ranks on screen equal `eval/results/results.json`; the 29.8-hour line is showing; the home station is not first | 3 | |
 | S2 | Interview notes (invented example) | 9 | /: load the English example, press Read the notes | S2 "Now the everyday…" | recorder | — | the invented-example label and the outside-AI warning are visible | 3 | |
-| S3 | Clues, each with its words | 16 | /: the clue list, scrolled slowly to the AI guess (waiting time cut before this scene) | S3 "Each clue comes…" | recorder | — | at least three clues show a quote; the AI guess is labelled | 3 | |
-| S4 | A shortlist, with evidence | 29 | /: open a line with evidence for and against, then Ask this next and the contact rule | S4 "Ordinary code then…" | recorder | — | ten lines; the open line shows both FOR and AGAINST; the contact rule is visible | 3 | |
-| S5 | What we measured | 27 | /results: claim sentence, 12 / 13 / 11, spelling tests | S5 "Does it work?…" | recorder | — | counts read 12, 13, 11; spelling table shows 31% and 18% | 3 | |
-| S6 | Try it | 7 | showCard outro: live address and QR, code address, data credit | S6 "It is live…" | recorder | — | outro card visible with the live address | 1 | |
+| S3 | Clues, each with its words | 15 | /: the clue list, scrolled slowly to the AI guess (waiting time cut before this scene) | S3 "Each clue comes…" | recorder | — | at least three clues show a quote; the AI guess is labelled | 3 | |
+| S4 | A shortlist, with evidence | 28 | /: open a line with evidence for and against, then Ask this next and the contact rule | S4 "Ordinary code then…" | recorder | — | ten lines; the open line shows both FOR and AGAINST; the contact rule is visible | 3 | |
+| S5 | What we measured | 34 | /results: claim sentence, 12 / 13 / 11, spelling tests | S5 "Does it work?…" | recorder | — | counts read 12, 13, 11; spelling tables show 31% and 18%, and 47% and 27% | 3 | |
+| S6 | Try it | 6 | showCard outro: live address and QR, code address, data credit | S6 "It is live…" | recorder | — | outro card visible with the live address | 1 | |
 
 ## 4 — Narration script
 
-**S0** · words: 46 · planned: 21s @ ~2.4 w/s · tone: plain, unhurried · gloss: none
-1. A lost child may remember very little: a name, a train, a river.
+**S0** · words: 50 · planned: 23s @ ~2.4 w/s · tone: plain, unhurried · gloss: none
+1. A lost child or adult may remember very little: a name, a train, a river.
 2. The name often sounds a bit wrong, so an exact search fails.
-3. In 2025, one Mumbai foundation reunited 1,442 people with their families.
+3. In 2025, one Mumbai foundation reunited 1,442 mentally ill people with their families.
 4. Sounds Like Home turns such clues into places to call.
 
-**S1** · words: 128 · planned: 56s @ ~2.4 w/s · tone: storytelling, then matter-of-fact · gloss: Saroo → suh-ROO · Burhanpur → bur-HAAN-poor · Ginestlay → jin-EST-lay
+**S1** · words: 130 · planned: 55s @ ~2.4 w/s · tone: storytelling, then matter-of-fact · gloss: Saroo → suh-ROO · Burhanpur → bur-HAAN-poor · Ginestlay → jin-EST-lay
 1. In 1986, a five-year-old was lost on a train.
 2. This is Saroo Brierley's story. He has not endorsed this project.
 3. Each dot is one of 8,697 railway stations, ranked live.
@@ -77,7 +77,7 @@ Money shot: scene S1.
 8. Third: home was about an hour away, near Ginestlay.
 9. Burhanpur stays at number 25, and another station leads.
 10. We did not find it first, and the page shows that.
-11. It took him 25 years.
+11. He needed 25 years to find home.
 12. The timetable gives 29.8 hours for that train, not 14.
 13. A travel-time filter would have deleted his home.
 14. Here, a wrong clue can lower a place, but never remove it.
@@ -86,13 +86,13 @@ Money shot: scene S1.
 1. Now the everyday job, with invented interview notes.
 2. An AI model on Adaption reads them, so leave out names.
 
-**S3** · words: 41 · planned: 16s @ ~2.4 w/s · tone: practical · gloss: none
+**S3** · words: 41 · planned: 15s @ ~2.4 w/s · tone: practical · gloss: none
 1. Each clue comes back with the exact words it came from.
 2. Code drops any clue whose quote is not in the notes.
 3. The caseworker can correct any clue, or add one by hand.
 4. The model's own guess counts only as weak.
 
-**S4** · words: 67 · planned: 29s @ ~2.4 w/s · tone: careful · gloss: GeoNames → JEE-oh-names
+**S4** · words: 67 · planned: 28s @ ~2.4 w/s · tone: careful · gloss: GeoNames → JEE-oh-names
 1. Ordinary code then ranks over 1.5 million place records.
 2. Names are compared by sound, learned from GeoNames spelling pairs.
 3. Open a line to see the evidence, for and against.
@@ -102,16 +102,17 @@ Money shot: scene S1.
 7. So contact is for the caseworker and the Child Welfare Committee.
 8. It never says anything about nationality.
 
-**S5** · words: 64 · planned: 27s @ ~2.4 w/s · tone: flat and honest, no selling · gloss: none
+**S5** · words: 81 · planned: 34s @ ~2.4 w/s · tone: flat and honest, no selling · gloss: none
 1. Does it work? We locked every setting, then ran 18 new cases.
 2. In the first ten, our ranking had the right area 12 times.
 3. Ordinary fuzzy search did better, with 13.
 4. The AI model on its own had 11.
 5. On 1,000 held-out spellings, we put the right name first 310 times.
 6. Fuzzy search managed 183.
-7. Every case is on this page, including our misses.
+7. On 100 mishearings written by an AI model, we put it first 47 times, fuzzy search 27.
+8. Every case is on this page, including our misses.
 
-**S6** · words: 15 · planned: 7s @ ~2.4 w/s · tone: warm, brief · gloss: none
+**S6** · words: 15 · planned: 6s @ ~2.4 w/s · tone: warm, brief · gloss: none
 1. It is live now, at the address on screen.
 2. A shortlist to start calling from.
 
@@ -162,6 +163,7 @@ It gives a shortlist, not an answer. Whether to make contact is for the authoris
 What we measured
 - 18 new cases, right area in the first ten: our ranking 12, ordinary fuzzy search 13, the AI model on its own 11.
 - 1,000 held-out spellings, right name first: our sound model 310, ordinary fuzzy search 183.
+- 100 mishearings written by an AI model, right name first: our sound model 47, ordinary fuzzy search 27.
 - Saroo Brierley's station ranks 25th of 8,697 stations, not first.
 
 Live app: https://sounds-like-home.vercel.app
@@ -170,7 +172,7 @@ Built for ForgeHacks December 2026, AI for Social Good track.
 
 Saroo Brierley's story is told in his book A Long Way Home. He and his publishers have no connection with this project and have not endorsed it.
 Sources: BBC News Magazine https://www.bbc.com/news/magazine-17693816 and Penguin Books Australia https://www.penguin.com.au/books/a-long-way-home-9780143786504/extracts/1158-lio
-1,442 reunions in 2025: https://www.freepressjournal.in/mumbai/mumbai-sharaddha-rehabilitation-foundation-reunites-1442-mentally-ill-destitutes-with-families-in-2025
+In 2025, one Mumbai foundation reunited 1,442 mentally ill destitute people with their families: https://www.freepressjournal.in/mumbai/mumbai-sharaddha-rehabilitation-foundation-reunites-1442-mentally-ill-destitutes-with-families-in-2025
 
 Data: © OpenStreetMap contributors (ODbL), GeoNames (CC BY 4.0), datameet/railways (CC0), Local Government Directory (GODL-India).
 
@@ -182,3 +184,4 @@ About this video: the example notes are invented and were written by an AI model
 | date | event | by |
 |---|---|---|
 | 2026-12-24 | scripted | demo-studio |
+| 2026-12-24 | approved, with four changes: S0 lines 1 and 3, S1 line 11, the mishearing line in S5 and the description; scene seconds then refitted to the measured voice (2:50) | builder |
