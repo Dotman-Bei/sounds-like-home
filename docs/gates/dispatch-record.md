@@ -59,3 +59,4 @@ reads the diff and commits.
 | 45. Ask this next | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `4cf2fe4` |
 | 46. Look at every page in a real browser | executor-high | `claude-sonnet-5-6` | high | gate passed first time, but the agent found five differences from the design in the pictures and reported BLOCKED; the orchestrator fixed them (commit `602b11d`), then the gate passed again; commit `7251024` |
 | 36. README and licence | executor-high | `claude-sonnet-5-6` | high | gate passed first time; the agent corrected several facts in the planned text; commit `7a8a420` |
+| 35. Test deploy of the server and data (needs the builder) | none: the builder deployed, the orchestrator checked and wrote the record | `claude-opus-5-6` | high | gate passed first time; size and memory not read; commit `4d61514` |
