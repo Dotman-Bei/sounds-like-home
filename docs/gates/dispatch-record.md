@@ -28,3 +28,4 @@ reads the diff and commits.
 | 6. Load every place into memory | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 5 tests; commit `12fc6be` |
 | 8. Fast search by letter pairs | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 5 tests; search size 5,000; commit `bf0b436` |
 | 9. Score every place on one clue | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 19 tests, including the rule that no clue can remove a place; commit `14bb35f` |
+| 10. Choose the next question | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 7 tests; commit `c0c99be` |
