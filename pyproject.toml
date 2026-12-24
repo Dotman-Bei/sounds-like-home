@@ -1,0 +1,26 @@
+[project]
+name = "sounds-like-home"
+version = "0.1.0"
+description = "Turns half-remembered clues into a ranked shortlist of Indian villages and stations to call."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi==0.168.4",
+  "httpx==0.29.0",
+  "numpy==2.5.5",
+  "pydantic==2.14.4",
+  "uvicorn==0.58.0",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "scipy==1.18.1"]
+
+[tool.uv]
+package = false
+
+[tool.vercel]
+entrypoint = "app:app"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
