@@ -52,13 +52,13 @@ Win the AI for Social Good track and qualify for first place overall (user's wor
 | 0a | **done, verified** | pack commit `5a1b272`, tollgate `3d0a840`. Guide spot-checked the live rules page 2026-12-23: eligibility, equal weights, dates, repo rule match. Prize/video facts come from the Devpost overview via the pack (not re-checked). | `claude-opus-5-6`; effort high per kickoff |
 | 0 | **done, verified** | `docs/idea-forge/2026-12-23-sounds-like-home-brief.md` (`ef37f17`). Guide checked: pushed, rename in place, must-haves + feasibility notes + accounts present. The pasted architect block omitted the Stack-requirements deliverable and the Stage-1 line; guide's kickoff restores them. | top tier per kickoff; model id not reported to guide |
 | 1 | **done, verified** | spec, five plans (37 tasks), manifest, submission draft, stack rows (`9f8c079`). Guide checked 2026-12-24: manifest matches the plans (files, deps, effort, gate, commit), no cycles, every `requires` provided upstream; spec approval changes applied; safety rules unchanged; no page markup in plans; 18 new cases + Lion committed before any run (`ddb183e`). Guide did not re-run any task gate. | `claude-opus-5-6` per tollgate routing |
-| 1.5 | next | — | tier top · effort high |
-| 2 | pending | — | — |
+| 1.5 | **done, verified** | Reference: Frank Chimero; `docs/design/frontend-reference.md`, `2026-12-24-frontend-ui.md` (Tasks 38-46), `7cc1f20`. Guide checked: not among the last 3 references, manifest matches the plans at 46 tasks, page tasks wait for Task 22, spec and other plans unchanged. Guide did not re-run the page tests. | `claude-opus-5-6` (reported) |
+| 2 | next | kickoff handed over 2026-12-24 | tier top · effort high |
 | 2.5 | pending | — | — |
 | 3 | pending | — | — |
 
 ## Next action
-Run Step 1.5 frontend-taste in a fresh session (`/model opus`, `/effort high`), after restarting VS Code. Then the orchestrator (Step 2). **One committing session at a time in the project folder.**
+Run Step 2 (orchestrator) in a fresh session (`/model opus`, `/effort high`), with the guide's kickoff: review `checkpoint` for Tasks 1-3, then `autonomous`; fix the `new-02` note before any case run; Tasks 36-37 wait for Task 46; keep `docs/gates/dispatch-record.md`. Return here at Task 19. **One committing session at a time in the project folder.**
 
 ## Open blockers
 1. ~~Eligibility~~ — resolved 2026-12-23: user confirms they are a current student.
@@ -74,6 +74,10 @@ Run Step 1.5 frontend-taste in a fresh session (`/model opus`, `/effort high`), 
 - **Case `new-02`:** PressReader shows only the first paragraph without payment. Search excerpts of it (checked by the guide) say the girl gave "Salarpur", then that her brother studied in Dadri, and police found the Jarcha-area Salarpur. Matches the case as coded; full page still unread.
 - **Licence:** MIT for code (architect's choice; user may change before Task 36).
 - **Downloads:** `data/raw/` added to `.git/info/exclude`, because `.gitignore` only arrives with Task 1.
+
+## Step 1.5 notes (2026-12-24)
+- **Reference screenshots:** kept on disk only (`docs/design/ref/`, in `.git/info/exclude`). Removed from the latest commit and force-pushed with the user's approval, before any settings lock. The links to them in the design record work only on this machine.
+- **API key:** visible to new sessions after the VS Code restart on Dec 24.
 
 ## Calendar fit after Step 0
 Fits, tight. Riskiest: the AI-alone baseline may match the ranking (day-1 check); data downloads on a slow connection; search speed over ~614k names. Sequence money shot + results page before polish. Do not hand-trim the brief.
