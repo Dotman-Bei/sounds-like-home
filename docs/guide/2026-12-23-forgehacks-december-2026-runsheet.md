@@ -87,5 +87,8 @@ Run Step 2.5 (demo-studio) in a fresh session (`/model sonnet`, `/effort high`) 
 - **Video kit:** `build-system-demo` (worktree at `origin/main` 5c8eb43); no merge of the kit branch needed.
 - **Open for Step 3:** repo public or shared (check what a public repo exposes first, including commit author email and the guide/tollgate docs); Devpost username; lessons paragraph; open the live site before judging (slow first load).
 
+## Design fixes (2026-12-24)
+- The user asked whether the app matched the reference. Guide compared the live pages: label font, bar alignment, late fonts and underline colour differed. Fixed, reviewed from screenshots by the guide, deployed (`7d6d04f`, record `838d029`). Guide checked: pushed, five URLs answer 200, new font in the live stylesheet.
+
 ## Calendar fit after Step 0
 Fits, tight. Riskiest: the AI-alone baseline may match the ranking (day-1 check); data downloads on a slow connection; search speed over ~614k names. Sequence money shot + results page before polish. Do not hand-trim the brief.
