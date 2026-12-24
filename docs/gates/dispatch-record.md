@@ -14,3 +14,4 @@ reads the diff and commits.
 |---|---|---|---|---|
 | 1. Project setup and names in ten scripts | general-purpose | `claude-sonnet-5-6` | high | gate passed first time, 17 tests; builder approved the diff; commit `179d49c` |
 | 3. Download the place data | general-purpose | `claude-sonnet-5-6` | high | gate passed first time, 3 tests; the six files were already downloaded; commit `1cb3515` |
+| 2. Packed texts and distances | general-purpose | `claude-sonnet-5-6` | high | gate passed first time, 4 tests; commit `1169a1c` |
