@@ -12,6 +12,8 @@ Sounds Like Home
 
 A lost child half-remembers a place name, and an exact search finds nothing. Sounds Like Home turns a misheard name, a train ride and a river into a ranked shortlist of Indian villages and stations to call, with the evidence for each.
 
+On Devpost, cut to its 200 characters: A lost child half-remembers a place name. Sounds Like Home turns a misheard name, a train ride and a river into a ranked shortlist of Indian places to call, with the evidence for each.
+
 ## Track (exactly one)
 
 AI for Social Good
