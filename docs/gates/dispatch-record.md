@@ -34,3 +34,4 @@ reads the diff and commits.
 | 13. Read notes into clues, and ask an AI for guesses | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 7 tests; no real AI call; commit `5b631e7` |
 | 27. Web server | executor-high | `claude-opus-5-6` | high | gate passed first time, 24 tests; commit `1536557` |
 | 28. One command to run everything | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 4 tests; commit `ffc6f25` |
+| 15. Ordinary fuzzy search, measuring and tuning | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 10 tests; settings chosen on the six tuning cases only; commit `0a74bd8` |
