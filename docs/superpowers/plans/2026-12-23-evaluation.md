@@ -106,6 +106,7 @@ def test_all_tries_share_one_time_limit(waits):
     ([reply("not json")], "bad-answer"),
     ([reply('{"other": 1}')], "bad-answer"),
     ([reply("[1]")], "bad-answer"),
+    ([httpx.Response(200, json={"choices": [None]})], "bad-answer"),
     ([reply('{"n": 1', "length")], "too-long"),
 ])
 def test_every_failure_has_a_short_reason_that_holds_no_text(replies, reason):
@@ -187,7 +188,7 @@ class Adaption:
             if choice.get("finish_reason") == "length":
                 raise AIUnavailable("too-long")
             answer = json.loads(choice["message"]["content"])
-        except (ValueError, KeyError, IndexError, TypeError):
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError):
             raise AIUnavailable("bad-answer") from None
         if not isinstance(answer, dict) or not set(schema.get("required", [])) <= set(answer):
             raise AIUnavailable("bad-answer")

@@ -64,6 +64,7 @@ def test_all_tries_share_one_time_limit(waits):
     ([reply("not json")], "bad-answer"),
     ([reply('{"other": 1}')], "bad-answer"),
     ([reply("[1]")], "bad-answer"),
+    ([httpx.Response(200, json={"choices": [None]})], "bad-answer"),
     ([reply('{"n": 1', "length")], "too-long"),
 ])
 def test_every_failure_has_a_short_reason_that_holds_no_text(replies, reason):

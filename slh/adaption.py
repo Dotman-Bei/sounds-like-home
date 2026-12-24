@@ -53,7 +53,7 @@ class Adaption:
             if choice.get("finish_reason") == "length":
                 raise AIUnavailable("too-long")
             answer = json.loads(choice["message"]["content"])
-        except (ValueError, KeyError, IndexError, TypeError):
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError):
             raise AIUnavailable("bad-answer") from None
         if not isinstance(answer, dict) or not set(schema.get("required", [])) <= set(answer):
             raise AIUnavailable("bad-answer")
