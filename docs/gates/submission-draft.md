@@ -31,7 +31,7 @@ Children and adults who are lost in India often remember very little: a name tha
 
 ### What it does
 
-The caseworker pastes interview notes or types clues. The app ranks 8,697 railway stations and about 1.5 million villages, towns and neighbourhoods, and shows up to ten places to call. Each place comes with the clues for and against it. The app then suggests the one question whose answer would help most.
+The caseworker pastes interview notes or types clues. The app ranks 1,562,607 place records, 8,697 of them railway stations and the rest villages, towns and neighbourhoods, and shows up to ten places to call. Each place comes with the clues for and against it. The app then suggests the one question whose answer would help most.
 
 It gives a shortlist, not an answer. Whether to make contact stays with the authorised caseworker and the Child Welfare Committee, because some children ran from home. It never says anything about nationality.
 
@@ -45,7 +45,7 @@ It gives a shortlist, not an answer. Whether to make contact stays with the auth
 
 ### How we tested it
 
-We listed 18 published cases, with their clues and confirmed homes, and locked every setting in a commit before running any of them. We compared our ranking with ordinary fuzzy search and with a large AI model on its own. Saroo Brierley's case ran last and never influenced a setting.
+We listed 18 published cases, with their clues and confirmed homes, and locked every setting in a commit before running any of them. We compared our ranking with ordinary fuzzy search and with a large AI model on its own. Saroo Brierley's case ran last. It was not a blind test, because we knew two facts about it before we chose the travel and distance settings.
 
 TBD-post-build:the claim sentence from eval/results/results.json, word for word
 

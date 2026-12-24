@@ -58,3 +58,4 @@ reads the diff and commits.
 | 44. The shortlist and the Find page | executor-high | `claude-sonnet-5-6` | high | gate passed first time; the orchestrator fixed two small faults that the agent reported; commit `7458095` |
 | 45. Ask this next | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `4cf2fe4` |
 | 46. Look at every page in a real browser | executor-high | `claude-sonnet-5-6` | high | gate passed first time, but the agent found five differences from the design in the pictures and reported BLOCKED; the orchestrator fixed them (commit `602b11d`), then the gate passed again; commit `7251024` |
+| 36. README and licence | executor-high | `claude-sonnet-5-6` | high | gate passed first time; the agent corrected several facts in the planned text; commit `7a8a420` |
