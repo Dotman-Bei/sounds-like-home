@@ -50,13 +50,13 @@ Money shot: scene S1.
 
 | id | title | seconds | visual (route/action/window) | narration cue | driver | wallet verbs | gate assertion | retakes | take |
 |---|---|---|---|---|---|---|---|---|---|
-| S0 | The problem | 23 | four cards on the recording page, one for each spoken line, using only words and figures from the narration | S0 "A lost child…" | recorder | — | each card visible as its line is spoken | 1 | 1 |  
-| S1 | One story, searched live | 55 | /story: six right-arrow presses, timed to the sentences | S1 "In 1986, a…" | recorder | — | ranks on screen equal `eval/results/results.json`; the 29.8-hour line is showing; the home station is not first | 3 | 1 |  
-| S2 | Interview notes (invented example) | 9 | /: load the English example, press Read the notes | S2 "Now the everyday…" | recorder | — | the invented-example label and the outside-AI warning are visible | 3 | 1 |  
-| S3 | Clues, each with its words | 12 | /: the clues and their quotes, scrolled to the AI guess (waiting time cut before this scene) | S3 "Each clue comes…" | recorder | — | at least three clues show a quote; the AI guess is labelled | 3 | 1 |  
-| S4 | A shortlist, with evidence | 30 | /: open a line with evidence for and against, answer Ask this next with the invented answer Bareilly and add it, then the contact rule | S4 "Ordinary code then…" | recorder | — | ten lines; the open line shows both FOR and AGAINST; the question asks for a town; after Bareilly is added the first line has at least twice the share of the second; the contact rule is visible | 3 | 1 |  
-| S5 | What we measured | 34 | /results: claim sentence, 12 / 13 / 11, spelling tests | S5 "Does it work?…" | recorder | — | counts read 12, 13, 11; spelling tables show 31% and 18%, and 47% and 27% | 3 | 1 |  
-| S6 | Try it | 6 | showCard outro: live address and QR, code address, data credit | S6 "It is live…" | recorder | — | outro card visible with the live address | 1 | 1 |  
+| S0 | The problem | 23 | four cards on the recording page, one for each spoken line, using only words and figures from the narration | S0 "A lost child…" | recorder | — | each card visible as its line is spoken | 1 | 1 |
+| S1 | One story, searched live | 55 | /story: six right-arrow presses, timed to the sentences | S1 "In 1986, a…" | recorder | — | ranks on screen equal `eval/results/results.json`; the 29.8-hour line is showing; the home station is not first | 3 | 1 |
+| S2 | Interview notes (invented example) | 9 | /: load the English example, press Read the notes | S2 "Now the everyday…" | recorder | — | the invented-example label and the outside-AI warning are visible | 3 | 1 |
+| S3 | Clues, each with its words | 12 | /: the clues and their quotes, scrolled to the AI guess (waiting time cut before this scene) | S3 "Each clue comes…" | recorder | — | at least three clues show a quote; the AI guess is labelled | 3 | 1 |
+| S4 | A shortlist, with evidence | 30 | /: open a line with evidence for and against, answer Ask this next with the invented answer Bareilly and add it, then the contact rule | S4 "Ordinary code then…" | recorder | — | ten lines; the open line shows both FOR and AGAINST; the question asks for a town; after Bareilly is added the first line has at least twice the share of the second; the contact rule is visible | 3 | 1 |
+| S5 | What we measured | 34 | /results: claim sentence, 12 / 13 / 11, spelling tests | S5 "Does it work?…" | recorder | — | counts read 12, 13, 11; spelling tables show 31% and 18%, and 47% and 27% | 3 | 1 |
+| S6 | Try it | 6 | showCard outro: live address and QR, code address, data credit | S6 "It is live…" | recorder | — | outro card visible with the live address | 1 | 1 |
 
 ## 4 — Narration script
 
@@ -140,6 +140,14 @@ The wait while the AI reads the notes (about 12 seconds in rehearsal) falls betw
 | page errors reviewed (each listed with a verdict) | all | pass | none; no failed takes, no blocked scenes |
 | residual: pointer | S5 | note | during the first sentence the pointer partly covers the "12" in the page headline |
 | residual: still card | S0 | note | the title card does not move for 23 s |
+| second take: every spoken line against its frame | all | pass | 42 captions; narration matches what is on screen |
+| second take: opening cards | S0 | pass | four cards, one for each line, words and figures from the narration only |
+| second take: answer and result in step | S4 | pass | a first recording showed the new list about 1 s late and was recorded again; now it appears about 0.4 s into "One village moves well ahead" and stays about 3 s; first line 34%, second 12% |
+| second take: pointer off the headline and the figures | S5 | pass | |
+| second take: total duration | all | pass | 170.7 s, under the 180 s limit |
+| second take: audio | all | pass | -14.6 LUFS, true peak -0.7 dBFS; checked by measurement, not by ear |
+| second take: no secret on screen | all | pass | the notes and the typed answer are invented |
+| second take: page errors | all | pass | none; no failed takes, no blocked scenes |
 
 ## 7 — Publish block
 
@@ -191,3 +199,4 @@ About this video: the example notes are invented and were written by an AI model
 | 2026-12-24 | recorded (7/7 scenes) · narrated (kokoro-onnx full, af_heart) · assembled · finished (I=-14.6 LUFS) · QC passed [residuals: pointer over the headline in S5; still title card in S0] | demo-studio |
 | 2026-12-24 | superseded-edit (the builder asked for one more take: moving title card, the question loop in S4, two S3/S4 lines cut, pointer off the headline, description) | builder |
 | 2026-12-24 | approved for that take; the builder said no new script approval is needed | builder |
+| 2026-12-25 | recorded (7/7 scenes) · narrated (kokoro-onnx full, af_heart) · assembled · finished (I=-14.6 LUFS) · QC passed (second take) | demo-studio |
