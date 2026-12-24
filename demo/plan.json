@@ -9,6 +9,7 @@
   "targetSeconds": 170,
   "disclosures": [
     "The example notes are invented and were written by an AI model",
+    "The follow-up answer typed in the video is invented",
     "The narration is a synthetic voice (Kokoro, af_heart)",
     "The wait while the AI model reads the notes is cut",
     "Recorded on a laptop running the same build as the live site",
@@ -62,29 +63,29 @@
     {
       "id": "s3",
       "title": "Clues, each with its words",
-      "minSeconds": 15,
+      "minSeconds": 12,
       "retakes": 3,
       "sentences": [
         "Each clue comes back with the exact words it came from.",
         "Code drops any clue whose quote is not in the notes.",
-        "The caseworker can correct any clue, or add one by hand.",
         "The model's own guess counts only as weak."
       ]
     },
     {
       "id": "s4",
       "title": "A shortlist, with evidence",
-      "minSeconds": 28,
+      "minSeconds": 30,
       "retakes": 3,
       "sentences": [
         "Ordinary code then ranks over 1.5 million place records.",
         "Names are compared by sound, learned from GeoNames spelling pairs.",
         "Open a line to see the evidence, for and against.",
-        "The app also suggests one question to ask next.",
+        "The app also suggests what to ask next.",
+        "Say the boy answers, Bareilly.",
+        "One village moves well ahead.",
         "It gives a shortlist, not an answer.",
         "Some children ran from home.",
-        "So contact is for the caseworker and the Child Welfare Committee.",
-        "It never says anything about nationality."
+        "So contact is for the caseworker and the Child Welfare Committee."
       ]
     },
     {
@@ -114,5 +115,5 @@
       ]
     }
   ],
-  "generatedFrom": "docs/demo/2026-12-24-demo-script.md@sha256:e45fa21ce56af6e7f4c9642e97b4468ff081651ebe866956d654fb62679e8141"
+  "generatedFrom": "docs/demo/2026-12-24-demo-script.md@sha256:42f4dd59bd6cbac48a6d8a0b416093050153b7638174ab6762afcaaed37b8389"
 }

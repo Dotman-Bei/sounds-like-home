@@ -50,13 +50,13 @@ Money shot: scene S1.
 
 | id | title | seconds | visual (route/action/window) | narration cue | driver | wallet verbs | gate assertion | retakes | take |
 |---|---|---|---|---|---|---|---|---|---|
-| S0 | The problem | 23 | showCard title: project name and one-line claim | S0 "A lost child…" | recorder | — | title card visible | 1 | 1 |
-| S1 | One story, searched live | 55 | /story: six right-arrow presses, timed to the sentences | S1 "In 1986, a…" | recorder | — | ranks on screen equal `eval/results/results.json`; the 29.8-hour line is showing; the home station is not first | 3 | 1 |
-| S2 | Interview notes (invented example) | 9 | /: load the English example, press Read the notes | S2 "Now the everyday…" | recorder | — | the invented-example label and the outside-AI warning are visible | 3 | 1 |
-| S3 | Clues, each with its words | 15 | /: the clue list, scrolled slowly to the AI guess (waiting time cut before this scene) | S3 "Each clue comes…" | recorder | — | at least three clues show a quote; the AI guess is labelled | 3 | 1 |
-| S4 | A shortlist, with evidence | 28 | /: open a line with evidence for and against, then Ask this next and the contact rule | S4 "Ordinary code then…" | recorder | — | ten lines; the open line shows both FOR and AGAINST; the contact rule is visible | 3 | 1 |
-| S5 | What we measured | 34 | /results: claim sentence, 12 / 13 / 11, spelling tests | S5 "Does it work?…" | recorder | — | counts read 12, 13, 11; spelling tables show 31% and 18%, and 47% and 27% | 3 | 1 |
-| S6 | Try it | 6 | showCard outro: live address and QR, code address, data credit | S6 "It is live…" | recorder | — | outro card visible with the live address | 1 | 1 |
+| S0 | The problem | 23 | four cards on the recording page, one for each spoken line, using only words and figures from the narration | S0 "A lost child…" | recorder | — | each card visible as its line is spoken | 1 | 1 |  
+| S1 | One story, searched live | 55 | /story: six right-arrow presses, timed to the sentences | S1 "In 1986, a…" | recorder | — | ranks on screen equal `eval/results/results.json`; the 29.8-hour line is showing; the home station is not first | 3 | 1 |  
+| S2 | Interview notes (invented example) | 9 | /: load the English example, press Read the notes | S2 "Now the everyday…" | recorder | — | the invented-example label and the outside-AI warning are visible | 3 | 1 |  
+| S3 | Clues, each with its words | 12 | /: the clues and their quotes, scrolled to the AI guess (waiting time cut before this scene) | S3 "Each clue comes…" | recorder | — | at least three clues show a quote; the AI guess is labelled | 3 | 1 |  
+| S4 | A shortlist, with evidence | 30 | /: open a line with evidence for and against, answer Ask this next with the invented answer Bareilly and add it, then the contact rule | S4 "Ordinary code then…" | recorder | — | ten lines; the open line shows both FOR and AGAINST; the question asks for a town; after Bareilly is added the first line has at least twice the share of the second; the contact rule is visible | 3 | 1 |  
+| S5 | What we measured | 34 | /results: claim sentence, 12 / 13 / 11, spelling tests | S5 "Does it work?…" | recorder | — | counts read 12, 13, 11; spelling tables show 31% and 18%, and 47% and 27% | 3 | 1 |  
+| S6 | Try it | 6 | showCard outro: live address and QR, code address, data credit | S6 "It is live…" | recorder | — | outro card visible with the live address | 1 | 1 |  
 
 ## 4 — Narration script
 
@@ -86,21 +86,21 @@ Money shot: scene S1.
 1. Now the everyday job, with invented interview notes.
 2. An AI model on Adaption reads them, so leave out names.
 
-**S3** · words: 41 · planned: 15s @ ~2.4 w/s · tone: practical · gloss: none
+**S3** · words: 30 · planned: 12s @ ~2.4 w/s · tone: practical · gloss: none
 1. Each clue comes back with the exact words it came from.
 2. Code drops any clue whose quote is not in the notes.
-3. The caseworker can correct any clue, or add one by hand.
-4. The model's own guess counts only as weak.
+3. The model's own guess counts only as weak.
 
-**S4** · words: 67 · planned: 28s @ ~2.4 w/s · tone: careful · gloss: GeoNames → JEE-oh-names
+**S4** · words: 70 · planned: 30s @ ~2.4 w/s · tone: careful · gloss: GeoNames → JEE-oh-names · Bareilly → buh-RAY-lee
 1. Ordinary code then ranks over 1.5 million place records.
 2. Names are compared by sound, learned from GeoNames spelling pairs.
 3. Open a line to see the evidence, for and against.
-4. The app also suggests one question to ask next.
-5. It gives a shortlist, not an answer.
-6. Some children ran from home.
-7. So contact is for the caseworker and the Child Welfare Committee.
-8. It never says anything about nationality.
+4. The app also suggests what to ask next.
+5. Say the boy answers, Bareilly.
+6. One village moves well ahead.
+7. It gives a shortlist, not an answer.
+8. Some children ran from home.
+9. So contact is for the caseworker and the Child Welfare Committee.
 
 **S5** · words: 81 · planned: 34s @ ~2.4 w/s · tone: flat and honest, no selling · gloss: none
 1. Does it work? We locked every setting, then ran 18 new cases.
@@ -149,7 +149,7 @@ The wait while the AI reads the notes (about 12 seconds in rehearsal) falls betw
 | Title | Sounds Like Home: from half-remembered clues to places to call |
 | Description | the block below this table; music attribution: none, there is no music |
 | Tags | ForgeHacks, AI for Social Good, missing children, India, fuzzy matching, open data |
-| Disclosures | The example notes are invented and were written by an AI model; The narration is a synthetic voice (Kokoro, af_heart); The wait while the AI model reads the notes is cut; Recorded on a laptop running the same build as the live site; The AI model's guess varies between runs, so a new run can order the shortlist differently |
+| Disclosures | The example notes are invented and were written by an AI model; The follow-up answer typed in the video is invented; The narration is a synthetic voice (Kokoro, af_heart); The wait while the AI model reads the notes is cut; Recorded on a laptop running the same build as the live site; The AI model's guess varies between runs, so a new run can order the shortlist differently |
 | Visibility | public |
 | URL | TBD |
 | Verified logged-out | TBD |
@@ -158,7 +158,7 @@ The wait while the AI reads the notes (about 12 seconds in rehearsal) falls betw
 Description:
 
 ```
-A lost child half-remembers a place name, and an exact search finds nothing. Sounds Like Home turns a misheard name, a train ride and a river into a ranked shortlist of Indian villages and stations to call, with the evidence for each.
+A lost child or adult half-remembers a place name, and an exact search finds nothing. Sounds Like Home turns a misheard name, a train ride and a river into a ranked shortlist of Indian villages and stations to call, with the evidence for each.
 
 It gives a shortlist, not an answer. Whether to make contact is for the authorised caseworker and the Child Welfare Committee, because some children ran from home.
 
@@ -178,7 +178,7 @@ In 2025, one Mumbai foundation reunited 1,442 mentally ill destitute people with
 
 Data: © OpenStreetMap contributors (ODbL), GeoNames (CC BY 4.0), datameet/railways (CC0), Local Government Directory (GODL-India).
 
-About this video: the example notes are invented and were written by an AI model. The narration is a synthetic voice (Kokoro). The wait while the AI model reads the notes is cut. It was recorded on a laptop running the same build as the live app.
+About this video: the example notes are invented and were written by an AI model, and the follow-up answer typed in the video (Bareilly) is invented too. The narration is a synthetic voice (Kokoro). The wait while the AI model reads the notes is cut. It was recorded on a laptop running the same build as the live app.
 ```
 
 ## 8 — Status ledger
@@ -189,3 +189,5 @@ About this video: the example notes are invented and were written by an AI model
 | 2026-12-24 | approved, with four changes: S0 lines 1 and 3, S1 line 11, the mishearing line in S5 and the description; scene seconds then refitted to the measured voice (2:50) | builder |
 | 2026-12-24 | pre-flight verified | demo-studio |
 | 2026-12-24 | recorded (7/7 scenes) · narrated (kokoro-onnx full, af_heart) · assembled · finished (I=-14.6 LUFS) · QC passed [residuals: pointer over the headline in S5; still title card in S0] | demo-studio |
+| 2026-12-24 | superseded-edit (the builder asked for one more take: moving title card, the question loop in S4, two S3/S4 lines cut, pointer off the headline, description) | builder |
+| 2026-12-24 | approved for that take; the builder said no new script approval is needed | builder |
