@@ -74,9 +74,9 @@ TBD-post-build:two or three sentences from the build, written by the builder
 
 ## Pictures (recommended)
 
-- TBD-post-build:screenshot of the Story page after the third clue
-- TBD-post-build:screenshot of a shortlist with one line open
-- TBD-post-build:screenshot of the Results page
+- Story page after the third clue (the home station is number 25 of 8,697): `docs/screenshots/story-third-clue.png`
+- A shortlist with one line open, made from the invented English example notes: `docs/screenshots/shortlist-line-open.png`
+- Results page: `docs/screenshots/results.png`
 - TBD-post-build:architecture diagram, drawn from section 3 of the spec
 
 ## Team

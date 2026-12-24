@@ -1,0 +1,184 @@
+<!-- demo-script-schema: v2 -->
+# Sounds Like Home — demo script
+
+## 0 — Production card
+
+| field | value |
+|---|---|
+| Project | Sounds Like Home |
+| Event | ForgeHacks December 2026 |
+| Target length | 2:45 |
+| Resolution / fps | 1920×1080 @ 30 |
+| Voice | Kokoro |
+| Music | off |
+| Wallet on camera | N/A (no blockchain) |
+| Upload target | manual: the builder uploads to YouTube as Public |
+| Layout | framed · 1600×900 |
+| Assembly | compose |
+| Schema | v2 |
+
+The finished file must be 3:00 or shorter. The viewport is 1600×900 so that the footage fills the framed box pixel for pixel.
+
+## 1 — Story & time budget
+
+Prove: from a few half-remembered clues, the app gives places to call with the evidence for each, and it says plainly how well it does.
+Money shot: scene S1.
+
+| criterion | weight | seconds |
+|---|---|---|
+| Real-World Impact & Relevance | 20% | 33 |
+| Technical Implementation & AI Use | 20% | 33 |
+| Innovation & Creativity | 20% | 33 |
+| Execution & Completeness | 20% | 33 |
+| Presentation & Communication | 20% | 33 |
+
+`event.md` weights all five criteria equally. Most scenes serve more than one. Impact: S0 and the safety lines in S4. Technical and AI use: S3, S4 and the tests in S5. Innovation: the Story (S1). Execution: S2 to S4, run live. Presentation: the whole cut, with S6.
+
+## 2 — Pre-flight — set up before recording
+
+| # | item | how to verify | ✓ |
+|---|---|---|---|
+| 1 | App running — `uv run python -m slh`, pages built from today's source | http://127.0.0.1:8000 answers, and `/api/health` says `"ready": true` | |
+| 2 | Demo data — the committed place data, the three invented examples, the committed results file, `ADAPTION_API_KEY` set | `/api/health` says `"ai": true`; `/results` shows the 18-case sentence | |
+| 3 | Wallet state — N/A, the project has no blockchain | N/A | |
+| 4 | Browser hygiene — headless, fresh, history-free browser at 1600×900, no login state | `node browser.mjs` in `demo/` exits 0 | |
+| 5 | Desktop hygiene — headless recording, so no desktop, terminal or notification can appear | only the app's pages and two cards are recorded | |
+| 6 | Capture toolchain — tollgate card green | `docs/tollgate/2026-12-23-tollgate.md`, Step 2.5 card | |
+| 7 | Assets — title card, outro card with the live address as text and QR; music N/A | cards drawn by `showCard` | |
+
+## 3 — Shot list
+
+| id | title | seconds | visual (route/action/window) | narration cue | driver | wallet verbs | gate assertion | retakes | take |
+|---|---|---|---|---|---|---|---|---|---|
+| S0 | The problem | 21 | showCard title: project name and one-line claim | S0 "A lost child…" | recorder | — | title card visible | 1 | |
+| S1 | One story, searched live | 56 | /story: six right-arrow presses, timed to the sentences | S1 "In 1986, a…" | recorder | — | ranks on screen equal `eval/results/results.json`; the 29.8-hour line is showing; the home station is not first | 3 | |
+| S2 | Interview notes (invented example) | 9 | /: load the English example, press Read the notes | S2 "Now the everyday…" | recorder | — | the invented-example label and the outside-AI warning are visible | 3 | |
+| S3 | Clues, each with its words | 16 | /: the clue list, scrolled slowly to the AI guess (waiting time cut before this scene) | S3 "Each clue comes…" | recorder | — | at least three clues show a quote; the AI guess is labelled | 3 | |
+| S4 | A shortlist, with evidence | 29 | /: open a line with evidence for and against, then Ask this next and the contact rule | S4 "Ordinary code then…" | recorder | — | ten lines; the open line shows both FOR and AGAINST; the contact rule is visible | 3 | |
+| S5 | What we measured | 27 | /results: claim sentence, 12 / 13 / 11, spelling tests | S5 "Does it work?…" | recorder | — | counts read 12, 13, 11; spelling table shows 31% and 18% | 3 | |
+| S6 | Try it | 7 | showCard outro: live address and QR, code address, data credit | S6 "It is live…" | recorder | — | outro card visible with the live address | 1 | |
+
+## 4 — Narration script
+
+**S0** · words: 46 · planned: 21s @ ~2.4 w/s · tone: plain, unhurried · gloss: none
+1. A lost child may remember very little: a name, a train, a river.
+2. The name often sounds a bit wrong, so an exact search fails.
+3. In 2025, one Mumbai foundation reunited 1,442 people with their families.
+4. Sounds Like Home turns such clues into places to call.
+
+**S1** · words: 128 · planned: 56s @ ~2.4 w/s · tone: storytelling, then matter-of-fact · gloss: Saroo → suh-ROO · Burhanpur → bur-HAAN-poor · Ginestlay → jin-EST-lay
+1. In 1986, a five-year-old was lost on a train.
+2. This is Saroo Brierley's story. He has not endorsed this project.
+3. Each dot is one of 8,697 railway stations, ranked live.
+4. First clue: a station that sounded like Bramapour, or Berampur.
+5. His real station, Burhanpur, comes in at number 23.
+6. Second clue: about 14 hours on the train to Kolkata.
+7. Burhanpur slips to number 25.
+8. Third: home was about an hour away, near Ginestlay.
+9. Burhanpur stays at number 25, and another station leads.
+10. We did not find it first, and the page shows that.
+11. It took him 25 years.
+12. The timetable gives 29.8 hours for that train, not 14.
+13. A travel-time filter would have deleted his home.
+14. Here, a wrong clue can lower a place, but never remove it.
+
+**S2** · words: 19 · planned: 9s @ ~2.4 w/s · tone: practical · gloss: Adaption → uh-DAP-shun
+1. Now the everyday job, with invented interview notes.
+2. An AI model on Adaption reads them, so leave out names.
+
+**S3** · words: 41 · planned: 16s @ ~2.4 w/s · tone: practical · gloss: none
+1. Each clue comes back with the exact words it came from.
+2. Code drops any clue whose quote is not in the notes.
+3. The caseworker can correct any clue, or add one by hand.
+4. The model's own guess counts only as weak.
+
+**S4** · words: 67 · planned: 29s @ ~2.4 w/s · tone: careful · gloss: GeoNames → JEE-oh-names
+1. Ordinary code then ranks over 1.5 million place records.
+2. Names are compared by sound, learned from GeoNames spelling pairs.
+3. Open a line to see the evidence, for and against.
+4. The app also suggests one question to ask next.
+5. It gives a shortlist, not an answer.
+6. Some children ran from home.
+7. So contact is for the caseworker and the Child Welfare Committee.
+8. It never says anything about nationality.
+
+**S5** · words: 64 · planned: 27s @ ~2.4 w/s · tone: flat and honest, no selling · gloss: none
+1. Does it work? We locked every setting, then ran 18 new cases.
+2. In the first ten, our ranking had the right area 12 times.
+3. Ordinary fuzzy search did better, with 13.
+4. The AI model on its own had 11.
+5. On 1,000 held-out spellings, we put the right name first 310 times.
+6. Fuzzy search managed 183.
+7. Every case is on this page, including our misses.
+
+**S6** · words: 15 · planned: 7s @ ~2.4 w/s · tone: warm, brief · gloss: none
+1. It is live now, at the address on screen.
+2. A shortlist to start calling from.
+
+## 5 — Assembly plan
+
+Order: S0 (title card) → S1 → S2 → S3 → S4 → S5 → S6 (outro card). Transitions: hard cuts. Captions: on, sentence-timed (compose), white under the footage, scene title above it. Music: off. Finish: `finish.py`, −14 LUFS. Export: 1080p h264, `exports/demo-final.mp4`. Mechanics: `references/demo-stack.md`.
+
+The wait while the AI reads the notes (about 12 seconds in rehearsal) falls between S2 and S3 and is cut. Nothing is sped up.
+
+## 6 — QC record
+
+| check | scene(s) | pass/fail | note |
+|---|---|---|---|
+| money shot visible | | | |
+| text legible at 1080p | | | |
+| captions present + synced | | | |
+| no capture yellow border | | N/A | no gfxcapture scene |
+| no secret / no address that shouldn't be on screen | | | |
+| per-scene duration within budget | | | |
+| total duration within ±10% | | | |
+| audio present, loudness sane | | | |
+| pointer visible at every click | | | |
+| title and captions clear of the product | | | |
+| narration matches the recorded result | | | |
+| page errors reviewed (each listed with a verdict) | | | |
+
+## 7 — Publish block
+
+| field | value |
+|---|---|
+| Upload target + account | manual: the builder's own YouTube account |
+| Title | Sounds Like Home: from half-remembered clues to places to call |
+| Description | the block below this table; music attribution: none, there is no music |
+| Tags | ForgeHacks, AI for Social Good, missing children, India, fuzzy matching, open data |
+| Disclosures | The example notes are invented and were written by an AI model; The narration is a synthetic voice (Kokoro, af_heart); The wait while the AI model reads the notes is cut; Recorded on a laptop running the same build as the live site; The AI model's guess varies between runs, so a new run can order the shortlist differently |
+| Visibility | public |
+| URL | TBD |
+| Verified logged-out | TBD |
+| Resolves | submission-draft demo video URL |
+
+Description:
+
+```
+A lost child half-remembers a place name, and an exact search finds nothing. Sounds Like Home turns a misheard name, a train ride and a river into a ranked shortlist of Indian villages and stations to call, with the evidence for each.
+
+It gives a shortlist, not an answer. Whether to make contact is for the authorised caseworker and the Child Welfare Committee, because some children ran from home.
+
+What we measured
+- 18 new cases, right area in the first ten: our ranking 12, ordinary fuzzy search 13, the AI model on its own 11.
+- 1,000 held-out spellings, right name first: our sound model 310, ordinary fuzzy search 183.
+- Saroo Brierley's station ranks 25th of 8,697 stations, not first.
+
+Live app: https://sounds-like-home.vercel.app
+Code: https://github.com/Dotman-Bei/sounds-like-home
+Built for ForgeHacks December 2026, AI for Social Good track.
+
+Saroo Brierley's story is told in his book A Long Way Home. He and his publishers have no connection with this project and have not endorsed it.
+Sources: BBC News Magazine https://www.bbc.com/news/magazine-17693816 and Penguin Books Australia https://www.penguin.com.au/books/a-long-way-home-9780143786504/extracts/1158-lio
+1,442 reunions in 2025: https://www.freepressjournal.in/mumbai/mumbai-sharaddha-rehabilitation-foundation-reunites-1442-mentally-ill-destitutes-with-families-in-2025
+
+Data: © OpenStreetMap contributors (ODbL), GeoNames (CC BY 4.0), datameet/railways (CC0), Local Government Directory (GODL-India).
+
+About this video: the example notes are invented and were written by an AI model. The narration is a synthetic voice (Kokoro). The wait while the AI model reads the notes is cut. It was recorded on a laptop running the same build as the live app.
+```
+
+## 8 — Status ledger
+
+| date | event | by |
+|---|---|---|
+| 2026-12-24 | scripted | demo-studio |

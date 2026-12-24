@@ -7,7 +7,13 @@ A lost child half-remembers a place name. We turn it into a ranked list of villa
 
 - Video: TBD-post-build:demo video URL
 - Live app: https://sounds-like-home.vercel.app
-- Screenshot: TBD-post-build:screenshot
+- Screenshots: the Story page, a shortlist and the Results page
+
+![The Story page after the third clue. The home station, Burhanpur, is number 25 of 8,697 stations.](docs/screenshots/story-third-clue.png)
+
+![A shortlist made from the invented English example notes, with the first line open to show its evidence.](docs/screenshots/shortlist-line-open.png)
+
+![The Results page: on 18 new cases, 12 for our ranking, 13 for ordinary fuzzy search and 11 for the AI model on its own, in the first ten.](docs/screenshots/results.png)
 
 ## What it does
 
