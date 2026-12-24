@@ -20,3 +20,4 @@ reads the diff and commits.
 | 34. Hosting files and a site check | general-purpose | `claude-sonnet-5-6` | high | gate passed first time, 9 tests; commit `abc519c` |
 | 29. Web project, types and API client | general-purpose | `claude-sonnet-5-6` | high | gate passed first time, 4 tests and the type check; commit `dc0ae77` |
 | 4. Build towns, natural features, stations and trains | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 3 tests; 558,037 places, 8,697 stations, 5,183 trains; commit `6f09b25` |
+| 30. Rules for clues and short texts | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 12 tests; commit `c309cd7` |
