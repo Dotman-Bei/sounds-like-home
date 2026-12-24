@@ -53,3 +53,8 @@ reads the diff and commits.
 | 39. Page frame, router and the About page | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `efc2eaf` |
 | 43. Notes and clues for the Find page | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `f7c18ab` |
 | 40. The field of station dots | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `1663dc0` |
+| 41. The Story page | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `03cb6f4` |
+| 42. The Results page | executor-high | `claude-sonnet-5-6` | high | gate passed first time; the orchestrator fixed one wording ("1 hours") that the agent reported; commit `b3d41b9` |
+| 44. The shortlist and the Find page | executor-high | `claude-sonnet-5-6` | high | gate passed first time; the orchestrator fixed two small faults that the agent reported; commit `7458095` |
+| 45. Ask this next | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `4cf2fe4` |
+| 46. Look at every page in a real browser | executor-high | `claude-sonnet-5-6` | high | gate passed first time, but the agent found five differences from the design in the pictures and reported BLOCKED; the orchestrator fixed them (commit `602b11d`), then the gate passed again; commit `7251024` |
