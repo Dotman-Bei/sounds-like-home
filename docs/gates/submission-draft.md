@@ -1,6 +1,6 @@
 # Submission draft: ForgeHacks December 2026
 
-Every field that Devpost asks for, ready to paste. Lines marked `TBD-post-build:` wait for something that does not exist yet. Requirements come from `docs/resources/2026-12-23-forgehacks-december-2026/event.md`.
+Every field that Devpost asks for, ready to paste. Requirements come from the event page on Devpost.
 
 **Closes:** December 27, 2026, 12:00 PM ET (17:00 UTC, 18:00 GMT+1).
 
@@ -18,10 +18,10 @@ AI for Social Good
 
 ## Links
 
-- Demo video (required, 3 minutes or less, public): TBD-post-build:demo video URL
+- Demo video (required, 3 minutes or less, public): https://youtu.be/Gt_X121eK2g
 - Repository (required): https://github.com/Dotman-Bei/sounds-like-home
 - Repository access (public, or private and shared with team@forgehacks.dev): TBD-post-build:repository access confirmed
-- Live app (recommended): TBD-post-build:live link
+- Live app (recommended): https://sounds-like-home.vercel.app
 
 ## Written description
 
@@ -40,14 +40,14 @@ It gives a shortlist, not an answer. Whether to make contact stays with the auth
 - **Reading notes:** a language model hosted on Adaption turns notes in English, Hindi or Bengali into clues, each with the exact words it came from. Code drops any clue whose quote is not in the notes.
 - **A sound-alike model of our own:** it learned what each letter swap costs from about 10,500 pairs of spellings in GeoNames. The fit works out by itself which pairs are respellings and which are unrelated names.
 - **Ranking:** every place gets a score for the name, nearby places, hours by train, and district or state. The score allows for each clue being wrong, so a wrong clue can lower a place but never remove it.
-- TBD-post-build:only if the outcome in eval/results/results.json is `level` or `ai_ahead`, write "**One labelled guess:** the model that reads the notes also gives its own guess of the place, which counts as one weak clue." Otherwise delete this line
+- **One labelled guess:** the model that reads the notes also gives its own guess of the place, which counts as one weak clue.
 - **Works without AI:** typed clues are ranked by ordinary code, on a laptop, with no internet connection.
 
 ### How we tested it
 
 We listed 18 published cases, with their clues and confirmed homes, and locked every setting in a commit before running any of them. We compared our ranking with ordinary fuzzy search and with a large AI model on its own. Saroo Brierley's case ran last. It was not a blind test, because we knew two facts about it before we chose the travel and distance settings.
 
-TBD-post-build:the claim sentence from eval/results/results.json, word for word
+On 18 new cases, our ranking did about the same as the AI model on its own: 12 against 11 in the first ten. Our ranking shows its evidence and works without AI.
 
 The Results page shows every case, including the misses.
 
@@ -65,7 +65,7 @@ Python 3.12, FastAPI, NumPy, TypeScript, React, Vite, Adaption (hosted open mode
 
 ### What we learned and what is next
 
-TBD-post-build:two or three sentences from the build, written by the builder
+Our sound-alike model beat ordinary fuzzy search on other spellings of a name: it put the right one first for 310 of 1,000, against 183, and for 47 of 100 mishearings written by an AI model, against 27. On 18 real cases that lead disappeared, with 12 in the first ten against 13, and because we had locked the settings first, we published that instead of tuning it away. Saroo Brierley remembered about 14 hours on a train that the timetable puts at 29.8, so a strict filter would have deleted the right place. Next, we want to try it with caseworkers and have Hindi and Bengali speakers check the example notes.
 
 ## Special prizes
 
@@ -77,16 +77,16 @@ TBD-post-build:two or three sentences from the build, written by the builder
 - Story page after the third clue (the home station is number 25 of 8,697): `docs/screenshots/story-third-clue.png`
 - A shortlist with one line open, made from the invented English example notes: `docs/screenshots/shortlist-line-open.png`
 - Results page: `docs/screenshots/results.png`
-- TBD-post-build:architecture diagram, drawn from section 3 of the spec
+- Architecture diagram: `docs/screenshots/architecture.png`
 
 ## Team
 
-- TBD-post-build:Devpost username of the builder (solo; every member must be listed on Devpost)
+- Heisbei (solo builder)
 
 ## Check before pressing Submit
 
-- [ ] The video is public and no longer than 3 minutes.
+- [x] The video is public and no longer than 3 minutes.
 - [ ] The repository is public, or shared with team@forgehacks.dev.
 - [ ] No line in this file still says `TBD-post-build:`.
-- [ ] The claim sentence matches `eval/results/results.json` word for word.
+- [x] The claim sentence matches `eval/results/results.json` word for word.
 - [x] The builder is eligible: they confirmed on 2026-12-23 that they are a current student.

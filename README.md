@@ -5,7 +5,7 @@ A lost child half-remembers a place name. We turn it into a ranked list of villa
 
 ## Demo
 
-- Video: TBD-post-build:demo video URL
+- Video: https://youtu.be/Gt_X121eK2g
 - Live app: https://sounds-like-home.vercel.app
 - Screenshots: the Story page, a shortlist and the Results page
 
@@ -57,10 +57,14 @@ Then open http://127.0.0.1:8000/story. The first start installs the packages and
 | Frontend designer (Step 1.5) | Claude Opus 5.6 | chose the design reference and wrote the plan for the pages |
 | Orchestrator | Claude Opus 5.6 | gave each build task to a fresh agent, ran every check again itself, reviewed and committed the work, and fixed small faults |
 | Executors | Claude Sonnet 5.6 (39 tasks) and Claude Opus 5.6 (3 tasks) | built 42 tasks, each with a fresh agent; `docs/gates/dispatch-record.md` lists them |
+| Demo studio | Claude Sonnet 5.6 | wrote the script and recorded the demo video |
+| Gate concierge | Claude Opus 5.6 | prepared the submission |
 
 A person chose the idea, set the safety rules and the rules for a fair test, and approved the spec and every step that used an account, a key or a deployment.
 
 ## How it works
+
+![How the parts fit together: an AI model reads the notes, code checks its quotes, and ordinary code ranks every place and picks the next question.](docs/screenshots/architecture.png)
 
 1. **Notes become clues.** A language model on Adaption reads the notes and returns clues, each with the exact words it came from. Code drops any clue whose quote is not in the notes. Clues can also be typed. The model also gives its own guess of the place, which counts as one weak clue and is labelled as an AI guess.
 2. **Names are compared by sound.** The cost of confusing each pair of letters was learned from spelling pairs in GeoNames, so "Rampoor" is close to "Rampur". Names in nine Indian scripts are converted to Latin letters by code.

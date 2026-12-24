@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><title>Sounds Like Home: architecture</title>
+<!-- Source of docs/screenshots/architecture.png. Rendered at 1800x1200. -->
+<style>
+@font-face{font-family:N;src:url("../../web/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2");font-weight:200 800}
+@font-face{font-family:C;src:url("../../web/src/ui/fonts/courier-prime-sans-400.woff2")}
+*{box-sizing:border-box;margin:0}body{width:1800px;height:1200px;background:#fff;color:#000;position:relative;font-family:N,Georgia,serif}
+h1{position:absolute;left:60px;top:48px;font-size:50px;font-weight:500;letter-spacing:-.01em}
+.key{position:absolute;right:60px;top:66px;display:flex;gap:30px;font:21px C,monospace}
+.key i{display:inline-block;width:24px;height:24px;border:2px solid #000;border-radius:5px;vertical-align:-5px;margin-right:10px}
+.b{position:absolute;border:2px solid #000;border-radius:8px;padding:18px 20px;background:#fff;display:flex;flex-direction:column;justify-content:center}
+.b b{font-size:31px;font-weight:600;line-height:1.12}.b p{font-size:23px;line-height:1.25;margin-top:8px}
+.ai{background:#c3adf5}.data{background:#ebefe2}.who{background:#ffda8f}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 4px}
+.four span{border:1.5px solid #000;border-radius:6px;padding:10px 6px;text-align:center;font:20px/1.2 C,monospace;display:flex;align-items:center;justify-content:center}
+.t{position:absolute;font:20px/1.25 C,monospace}
+svg{position:absolute;inset:0}
+footer{position:absolute;left:60px;right:60px;top:1150px;font:20px C,monospace}
+</style>
+<h1>How Sounds Like Home works</h1>
+<div class="key"><span><i class="ai"></i>AI model</span><span><i></i>ordinary code</span><span><i class="data"></i>open data</span><span><i class="who"></i>a person</span></div>
+<svg width="1800" height="1200" fill="none" stroke="#000" stroke-width="2.5">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000" stroke="none"/></marker></defs>
+<g marker-end="url(#a)">
+<path d="M400 325H478"/><path d="M820 235H898"/><path d="M1240 235H1318"/><path d="M1070 315V348"/>
+<path d="M1240 420H1318"/><path d="M400 577H1318"/>
+<path d="M1530 635V698"/><path d="M1320 1020V952"/><path d="M900 820H822"/><path d="M480 820H402"/>
+<path d="M650 950V1008"/><path d="M480 1070H30V577H58"/>
+</g></svg>
+<div class="b who" style="left:60px;top:160px;width:340px;height:330px"><b>Interview notes</b><p>English, Hindi or Bengali, pasted by a caseworker, without people’s names</p></div>
+<div class="b ai" style="left:480px;top:160px;width:340px;height:330px"><b>AI reads the notes</b><p>An open model hosted on Adaption returns clues, each with the exact words it came from</p></div>
+<div class="b ai" style="left:900px;top:350px;width:340px;height:140px"><b>AI makes a guess</b><p>From those clues. Counts as one weak clue, labelled as AI</p></div>
+<div class="b" style="left:900px;top:160px;width:340px;height:155px"><b>Code checks quotes</b><p>Drops a clue if its words are not in the notes</p></div>
+<div class="b who" style="left:60px;top:520px;width:340px;height:115px"><b>Typed clues</b><p>Work without any AI</p></div>
+<div class="b" style="left:1320px;top:160px;width:420px;height:475px"><b>Clues</b><p>A name that sounded like…</p><p>A place nearby</p><p>Hours on a train</p><p>A district or state</p></div>
+<div class="b" style="left:900px;top:700px;width:840px;height:250px"><b>Ranking: every place, on every clue, with no AI</b>
+<div class="four"><span>name, by sound</span><span>places nearby</span><span>hours by train</span><span>district or state</span></div>
+<p>Our sound-alike model learned the cost of each letter swap from about 10,500 spelling pairs. A wrong clue can lower a place, but never remove it.</p></div>
+<div class="b" style="left:480px;top:700px;width:340px;height:250px"><b>Shortlist</b><p>Up to ten places to call, with the evidence for and against each one</p></div>
+<div class="b who" style="left:60px;top:700px;width:340px;height:250px"><b>People decide</b><p>The caseworker and the Child Welfare Committee decide whether to make contact</p></div>
+<div class="b" style="left:480px;top:1010px;width:340px;height:120px"><b>Ask this next</b><p>The question that helps most</p></div>
+<div class="b data" style="left:900px;top:1020px;width:840px;height:110px"><b>1,562,607 place records, built once</b><p>datameet/railways, GeoNames, Local Government Directory, OpenStreetMap</p></div>
+<div class="t" style="left:46px;top:1016px;width:420px">the answer becomes a new clue</div>
+<footer>One Python server (FastAPI) serves the React pages and the API, on a laptop or on Vercel. Notes and clues are never stored.</footer>
