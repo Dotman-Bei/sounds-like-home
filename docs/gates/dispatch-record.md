@@ -6,7 +6,10 @@ reads the diff and commits.
 
 - **Model** is the model the task was sent to, as resolved by the boot probe.
 - **Effort** is the plan's effort, raised to the tier's floor (`top` medium, `standard` high).
+- **Agent type** is `general-purpose`, not `executor-high`: the variants were installed at boot, after this session had
+  read its list of agents. Model and effort were set on each spawn, so only the agent's name and tool list differ.
 - Tasks 36 and 37 also wait for Task 46, on the builder's instruction. The manifest does not say so.
 
 | Task | Agent type | Model | Effort | Result |
 |---|---|---|---|---|
+| 1. Project setup and names in ten scripts | general-purpose | `claude-sonnet-5-6` | high | gate passed first time, 17 tests; builder approved the diff; commit `179d49c` |
