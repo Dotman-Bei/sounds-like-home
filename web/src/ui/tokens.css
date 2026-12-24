@@ -1,4 +1,8 @@
 /* Every colour, font and size of the pages. The values come from docs/design/frontend-reference.md. */
+
+/* Newsreader draws "ī" with its dot and its bar on top of each other. Only this letter is taken from Georgia. */
+@font-face { font-family: "Long I"; src: local("Georgia"); unicode-range: U+012B; size-adjust: 88%; }
+
 :root {
   --paper: #ffffff;
   --ink: #000000;
@@ -17,7 +21,7 @@
   --lilac: #c3adf5;
   --grey: #ededed;
 
-  --serif: "Newsreader Variable", "Nirmala UI", "Noto Serif", Georgia, serif;
+  --serif: "Long I", "Newsreader Variable", "Nirmala UI", "Noto Serif", Georgia, serif;
   --type: "Courier Prime", "Courier New", monospace;
 
   --head: 32px;

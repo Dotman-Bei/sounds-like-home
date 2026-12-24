@@ -12,7 +12,7 @@
 .pin-ring .label { top: -13px; padding: 5px 8px 3px; border-radius: 4px; background: var(--ink); color: var(--paper); }
 .pin-ring.pin-right .label { left: 20px; }
 .pin-ring.pin-left .label { right: 20px; }
-.pin-number .label { left: -12px; top: -12px; width: 24px; height: 24px; padding-top: 4px; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); font-size: 13px; letter-spacing: 0; text-align: center; }
+.pin-number .label { left: var(--shift, 0); top: -12px; min-width: 24px; height: 24px; padding: 4px 6px 0; border-radius: 12px; transform: translateX(-50%); background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); font-size: 13px; letter-spacing: 0; text-align: center; }
 
 @media (max-width: 700px) {
   .dots .field { bottom: 76px; }

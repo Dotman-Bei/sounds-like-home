@@ -1,8 +1,8 @@
 /** All railway stations as dots on a red plate. The dots draw the country by themselves: no map, no borders. */
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Stations } from "../data/types";
-import { type Box, fitTo, looksOf } from "./dots";
+import { type Box, type Mark, fitTo, looksOf, shareMarks, shiftInside } from "./dots";
 import "./dots.css";
 
 export interface Pin {
@@ -10,7 +10,7 @@ export interface Pin {
   lat: number;
   lon: number;
   text: string;
-  /** "ring" circles a dot and names it. "number" is a small numbered disc. */
+  /** "ring" circles a dot and names it. "number" is a small numbered disc. Discs that would hide each other share one. */
   kind: "ring" | "number";
   /** Which side the name goes on, when there is room. */
   side?: "left" | "right";
@@ -88,20 +88,34 @@ export function DotField({ stations, weights, pins = [], label, children }: {
     return () => cancelAnimationFrame(frame);
   }, [stations, fit, target, box]);
 
+  const marks = useMemo(() => {
+    if (!fit) return [];
+    return shareMarks(pins.filter((pin) => pin.kind === "number").map(({ key, lat, lon, text }): Mark => {
+      const [x, y] = fit(lat, lon);
+      return { key, x, y, text };
+    }));
+  }, [fit, pins]);
+
   return (
     <div className="plate dots">
       <div className="field" ref={field}>
         <canvas ref={canvas} role="img" aria-label={label} />
-        {fit && pins.map((pin) => {
+        {fit && pins.filter((pin) => pin.kind === "ring").map((pin) => {
           const [x, y] = fit(pin.lat, pin.lon);
           const wanted = pin.side ?? "right";
           const side = x > box.width * 0.72 ? "left" : x < box.width * 0.28 ? "right" : wanted;
           return (
-            <span className={`pin pin-${pin.kind} pin-${side}`} key={pin.key} style={{ left: x, top: y }} aria-hidden="true">
+            <span className={`pin pin-ring pin-${side}`} key={pin.key} style={{ left: x, top: y }} aria-hidden="true">
               <span className="label">{pin.text}</span>
             </span>
           );
         })}
+        {marks.map((mark) => (
+          <span className="pin pin-number" key={mark.key} aria-hidden="true"
+            style={{ left: mark.x, top: mark.y, "--shift": `${shiftInside(mark, box.width)}px` } as CSSProperties}>
+            <span className="label">{mark.text}</span>
+          </span>
+        ))}
       </div>
       {children}
     </div>

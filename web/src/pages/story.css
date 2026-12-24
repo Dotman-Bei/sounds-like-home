@@ -2,8 +2,7 @@
 .story-stage { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(28px, 3vw, 64px); align-items: center; min-height: calc(100svh - var(--bar)); padding: 0 var(--edge) 32px; }
 .story-stage .dots { height: calc(100svh - var(--bar) - 32px); min-height: 480px; }
 .story-line { min-height: calc(5 * 1.2 * clamp(24px, 2.1vw, 40px)); animation: told 0.6s ease-out both; }
-.story-line .told { font-size: clamp(24px, 2.1vw, 40px); line-height: 1.2; }
-.story-caption .over { font-size: clamp(20px, 1.4vw, 26px); }
+.story-line .over, .story-line .told { font-size: clamp(24px, 2.1vw, 40px); line-height: 1.2; }
 .story-result { min-height: 3em; }
 .story-ranks { min-height: 196px; }
 .story-ranks h2 { margin-bottom: 12px; font-size: var(--label); }

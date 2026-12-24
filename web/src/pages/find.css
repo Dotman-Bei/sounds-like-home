@@ -29,7 +29,7 @@
 .places-old { opacity: 0.5; }
 .places > ol > li { border-top: 1px solid var(--line); }
 .line summary { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: baseline; padding: 10px 0; list-style: none; cursor: pointer; transition: opacity var(--quick); }
-.line > summary::-webkit-details-marker { display: none; }
+.line summary::-webkit-details-marker { display: none; }
 .line > summary:hover { opacity: 0.6; }
 .line[open] > summary > span:nth-child(2) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .line[open] > summary .quiet { display: inline-block; text-decoration: none; }
@@ -38,8 +38,9 @@
 .evidence li + li { margin-top: 8px; }
 .folded { margin-top: 22px; }
 .folded details { margin-top: 8px; }
-.folded summary { display: list-item; padding: 0; list-style: disclosure-closed inside; }
-.folded details[open] > summary { list-style-type: disclosure-open; }
+.folded summary { display: block; padding: 0 0 0 20px; }
+.folded summary::before { content: "+"; float: left; margin-left: -20px; font-family: var(--type); }
+.folded details[open] > summary::before { content: "–"; }
 .folded .evidence { padding: 10px 0 10px 20px; }
 
 @media (max-width: 1000px) {
@@ -55,6 +56,7 @@
 
 /* The question on its amber plate. The red plate gets shorter, so that both stay on the screen. */
 .find-side:has(.ask) .dots { height: min(460px, 46svh); min-height: 320px; }
+@media (max-height: 860px) { .find-side:has(.ask) { position: static; } }
 .ask { padding: 22px 24px 24px; background: var(--amber); }
 .ask form { display: grid; gap: 16px; justify-items: start; margin-top: 16px; }
 .ask h3 { margin: 8px 0 6px; font-size: var(--title); line-height: 1.25; }

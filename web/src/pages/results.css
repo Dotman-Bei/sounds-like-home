@@ -17,7 +17,7 @@ th:not(:first-child), td { padding-right: 0; padding-left: 16px; text-align: rig
 .group .table { margin-top: 14px; }
 
 .cases { margin-top: 56px; }
-.case { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gap); padding: 20px 0 36px; border-top: 1px solid var(--ink); }
+.case { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gap); padding: 20px 0 36px; border-top: 1px solid var(--line); }
 .case h3 { margin: 0; font-size: var(--title); font-weight: 400; line-height: 1.25; }
 .case .actions { margin-top: 14px; }
 .case p + .small { margin-top: 6px; }
@@ -33,6 +33,6 @@ th:not(:first-child), td { padding-right: 0; padding-left: 16px; text-align: rig
 }
 @media (max-width: 700px) {
   .counts { grid-template-columns: 1fr; }
-  th:not(:first-child), td { padding-left: 8px; }
-  thead .label { font-size: 13px; letter-spacing: 0; }
+  th:not(:first-child), td { padding-left: 14px; }
+  thead .label { font-size: 13px; letter-spacing: 0; white-space: normal; vertical-align: bottom; }
 }

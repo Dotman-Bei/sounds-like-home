@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { STATIONS } from "../data/testing";
-import { FAINTEST, SMALLEST, fitTo, lookOf, looksOf } from "./dots";
+import { FAINTEST, SMALLEST, fitTo, lookOf, looksOf, shareMarks, shiftInside } from "./dots";
 
 test("every station lands inside the box, with north up and east to the right", () => {
   const stations = { lat: [8, 33, 20], lon: [77, 75, 95] };
@@ -41,4 +41,16 @@ test("without weights all dots look the same", () => {
   const { radius, alpha } = looksOf(3, undefined);
   expect(new Set(radius).size).toBe(1);
   expect(new Set(alpha).size).toBe(1);
+});
+
+test("numbers that would hide each other share one mark, and no number is lost", () => {
+  const at = (text: string, x: number, y: number) => ({ key: text, x, y, text });
+  const marks = shareMarks([at("4", 300, 40), at("3", 105, 100), at("2", 100, 108), at("1", 100, 100)]);
+  expect(marks.map((mark) => [mark.key, mark.text, mark.x])).toEqual([["4", "4", 300], ["1", "1 2 3", 100]]);
+});
+
+test("a mark at the edge moves its text inside the plate", () => {
+  expect(shiftInside({ key: "a", x: 200, y: 0, text: "1" }, 400)).toBe(0);
+  expect(shiftInside({ key: "a", x: 395, y: 0, text: "1 2 3" }, 400)).toBeLessThan(-20);
+  expect(shiftInside({ key: "a", x: 2, y: 0, text: "1" }, 400)).toBeGreaterThan(0);
 });

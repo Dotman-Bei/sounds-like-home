@@ -60,3 +60,30 @@ export function looksOf(count: number, weights: number[] | undefined): { radius:
   }
   return { radius, alpha };
 }
+
+export interface Mark {
+  key: string;
+  x: number;
+  y: number;
+  text: string;
+}
+
+const REACH = 20; // two discs closer than this, in pixels, would hide each other
+
+/** Numbers that would hide each other share one mark, such as "1 2", at the point of the lowest number.
+ * The list runs from the last number to the first, before and after, so that the first is drawn on top. */
+export function shareMarks(marks: Mark[]): Mark[] {
+  const shared: Mark[] = [];
+  for (const mark of [...marks].reverse()) {
+    const near = shared.find((other) => Math.hypot(other.x - mark.x, other.y - mark.y) < REACH);
+    if (near) near.text += ` ${mark.text}`;
+    else shared.push({ ...mark });
+  }
+  return shared.reverse();
+}
+
+/** How far a mark's text moves sideways, so that it stays inside the plate. */
+export function shiftInside({ x, text }: Mark, width: number): number {
+  const half = Math.max(12, text.length * 3.9 + 6) + 6;
+  return width < 2 * half ? 0 : Math.min(Math.max(x, half), width - half) - x;
+}
