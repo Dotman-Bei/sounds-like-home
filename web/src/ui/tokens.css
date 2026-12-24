@@ -1,0 +1,44 @@
+/* Every colour, font and size of the pages. The values come from docs/design/frontend-reference.md. */
+:root {
+  --paper: #ffffff;
+  --ink: #000000;
+  --quiet: #6b6b6b;
+  --line: rgb(0 0 0 / 0.09);
+  --field: rgb(0 0 0 / 0.5);
+  --problem: #c40000;
+
+  --red: #ee0000;
+  --aubergine: #49252d;
+  --pink: #ff99bb;
+  --lime: #beff00;
+  --blue: #a8d8fa;
+  --sage: #ebefe2;
+  --amber: #ffda8f;
+  --lilac: #c3adf5;
+  --grey: #ededed;
+
+  --serif: "Newsreader Variable", "Nirmala UI", "Noto Serif", Georgia, serif;
+  --type: "Courier Prime", "Courier New", monospace;
+
+  --head: 32px;
+  --title: 24px;
+  --body: 18px;
+  --small: 15px;
+  --label: 14px;
+
+  --page: 1280px;
+  --edge: 80px;
+  --gap: 40px;
+  --band: 80px;
+  --bar: 74px;
+  --radius: 8px;
+  --quick: 0.18s ease-out;
+}
+
+@media (max-width: 1100px) {
+  :root { --edge: 40px; }
+}
+
+@media (max-width: 700px) {
+  :root { --edge: 20px; --gap: 28px; --band: 56px; --bar: 60px; }
+}
