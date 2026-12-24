@@ -1,0 +1,20 @@
+[
+ {
+  "id": "en",
+  "language": "English",
+  "label": "Invented example, written by an AI model",
+  "text": "Boy, about nine, found at the station last week. He calls his village Rampoor or Rampura. He says there is a big river close by and that people went to the market in Milk on foot. He came by train. He thinks it was one night, about ten hours, and he got down in Delhi. He speaks Hindi. His family makes clay pots."
+ },
+ {
+  "id": "hi",
+  "language": "Hindi",
+  "label": "Invented example, written by an AI model and not checked by a Hindi speaker",
+  "text": "महिला, उम्र लगभग पैंतीस साल। वह अपने गाँव का नाम सोनपुरा बताती है। कहती है कि गाँव के पास गंडक नदी है। उसने कहा कि घर बिहार में है। पटना से ट्रेन में करीब तीन घंटे लगे थे। घर के पास एक पुराना शिव मंदिर है।"
+ },
+ {
+  "id": "bn",
+  "language": "Bengali",
+  "label": "Invented example, written by an AI model and not checked by a Bengali speaker",
+  "text": "ছেলেটির বয়স প্রায় বারো। সে বলে তার গ্রামের নাম শিমুলতলা। কাছেই কাটোয়া নামে একটা শহর আছে, বাসে এক ঘণ্টা লাগে। সে বলেছে বাড়ি বর্ধমান জেলায়। হাওড়া থেকে ট্রেনে প্রায় তিন ঘণ্টা। বাড়ির কাছে একটা বড় পুকুর আছে।"
+ }
+]
