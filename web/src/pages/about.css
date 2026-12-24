@@ -1,0 +1,6 @@
+.about-plate { position: sticky; top: calc(var(--bar) + 20px); display: grid; place-content: center; aspect-ratio: 1; background: var(--blue); }
+.about-plate .mark { width: 220px; height: 220px; }
+@media (max-width: 1000px) {
+  .about-plate { position: relative; top: 0; aspect-ratio: 3 / 2; }
+  .about-plate .mark { width: 120px; height: 120px; }
+}
