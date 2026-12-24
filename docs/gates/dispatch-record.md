@@ -29,3 +29,4 @@ reads the diff and commits.
 | 8. Fast search by letter pairs | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 5 tests; search size 5,000; commit `bf0b436` |
 | 9. Score every place on one clue | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 19 tests, including the rule that no clue can remove a place; commit `14bb35f` |
 | 10. Choose the next question | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 7 tests; commit `c0c99be` |
+| 14. Cases and the rule for a hit | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 8 tests; commit `5fd2054` |
