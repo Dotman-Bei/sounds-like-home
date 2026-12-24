@@ -1,0 +1,1554 @@
+{
+ "made_at": "2026-12-24T10:41:19+00:00",
+ "lock": {
+  "commit": "b0992ea48b2298822fd08248b5db0a414131aa9c",
+  "time": "2026-12-24T10:37:26+01:00"
+ },
+ "changes_after_lock": [
+  {
+   "date": "2026-12-24",
+   "text": "No locked file was changed. The AI-written mishearings were made with a separate script, added after the lock, because the locked one gave the AI model too little room to finish its answers. The new script uses the same model, names and instructions and only allows a longer answer and more time. No mishearing had been saved or scored before that."
+  }
+ ],
+ "claim": {
+  "outcome": "level",
+  "text": "On 18 new cases, our ranking did about the same as the AI model on its own: 12 against 11 in the first ten. Our ranking shows its evidence and works without AI.",
+  "ranking": 12,
+  "ai": 11,
+  "cases": 18
+ },
+ "hit_rule": "A suggested place is a hit when it is within 30 km of the confirmed place, or inside its reported sub-district. A line that holds several places is judged by its first place only. The AI model's guess is also a hit when its name, allowing for spelling, and its district match the confirmed place, even if our map does not have it.",
+ "ai_model": "glm-5.2",
+ "searched": {
+  "stations": 8697,
+  "places": 1562607
+ },
+ "groups": [
+  {
+   "id": "new",
+   "title": "New cases, run after the settings were locked",
+   "counted": true,
+   "cases": [
+    {
+     "id": "new-01",
+     "title": "Girl found in Delhi, 2019",
+     "note": "",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Khurja"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "near",
+       "names": [
+        "Sakapar"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "near",
+       "names": [
+        "Sonbarsa"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Kurja",
+      "sub_district": "Bansi",
+      "district": "Siddharth Nagar",
+      "state": "Uttar Pradesh",
+      "position": "sub-district centre"
+     },
+     "sources": [
+      {
+       "publisher": "National Herald",
+       "date": "2019-08-18",
+       "url": "https://www.nationalheraldindia.com/national/google-maps-reunites-father-with-daughter-after-4-months"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Kurja, Siddharth Nagar, Uttar Pradesh"
+      },
+      "fuzzy": {
+       "folded": 2,
+       "unfolded": 4,
+       "first": "Khurja, Bulandshahr, Uttar Pradesh"
+      },
+      "ai": {
+       "rank": null,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-02",
+     "title": "Girl found in Noida, 2021",
+     "note": "The page would not open in full for us, so the clues come from passages quoted in search results. The home is the Salarpur in the Jarcha area, taken to be Salarpur Kalan.",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Salarpur"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "near",
+       "names": [
+        "Dadri"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Salarpur",
+      "sub_district": "Dadri",
+      "district": "Gautam Buddha Nagar",
+      "state": "Uttar Pradesh",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "Hindustan Times (PressReader)",
+       "date": "2021-06-09",
+       "url": "https://www.pressreader.com/india/hindustan-times-st-noida/20210609/281706912618451"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Salarpur, Gautam Buddha Nagar, Uttar Pradesh"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Salarpur, Gautam Buddha Nagar, Uttar Pradesh"
+      },
+      "ai": {
+       "rank": 1,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-03",
+     "title": "Two siblings lost in 2010, reunited in Agra, 2023",
+     "note": "",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Bilaspur"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "other",
+       "names": [],
+       "hours": null,
+       "text": "a railway engine on display outside the station"
+      }
+     ],
+     "home": {
+      "name": "Bilasganj",
+      "sub_district": null,
+      "district": "Agra",
+      "state": "Uttar Pradesh",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "Deccan Herald",
+       "date": "2023-12-28",
+       "url": "https://www.deccanherald.com/india/uttar-pradesh/siblings-reunite-with-mother-after-13-years-2828154"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 422,
+       "unfolded": 546,
+       "first": "Bilāspur, Bilāspur, Chhattīsgarh"
+      },
+      "fuzzy": {
+       "folded": 261,
+       "unfolded": 331,
+       "first": "Bilāspur, Bilāspur, Chhattīsgarh"
+      },
+      "ai": {
+       "rank": null,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-04",
+     "title": "Boy who ended up in Kerala, reunited 2026",
+     "note": "He could not name his village, so the town he gave is a 'near' clue.",
+     "clues": [
+      {
+       "kind": "near",
+       "names": [
+        "Chaibasa"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Harimara",
+      "sub_district": "Sonua",
+      "district": "West Singhbhum",
+      "state": "Jharkhand",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "The Tribune",
+       "date": "2026-03-12",
+       "url": "https://www.tribuneindia.com/news/india/jharkhand-boy-who-ended-up-in-kerala-reunites-with-family-after-13-years/"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Chāībāsa, Pashchim Singhbhūm, Jhārkhand"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Chāībāsa, Pashchim Singhbhūm, Jhārkhand"
+      },
+      "ai": {
+       "rank": 1,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-05",
+     "title": "Girl lost at a fair in 1975, reunited 2024",
+     "note": "Her uncle's village, found by police in Mau district. We found it on no map, so its position is the district centre.",
+     "clues": [
+      {
+       "kind": "near",
+       "names": [
+        "Chhuntidar"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "region",
+       "names": [
+        "Azamgarh"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Chhuntidar",
+      "sub_district": null,
+      "district": "Mau",
+      "state": "Uttar Pradesh",
+      "position": "district centre"
+     },
+     "sources": [
+      {
+       "publisher": "ETV Bharat",
+       "date": "2024-12-27",
+       "url": "https://etvbharat.com/en/!state/lost-and-found-after-49-years-azamgarh-police-reunite-woman-with-family-under-operation-muskaan-enn24122702323"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": null,
+       "unfolded": 36164,
+       "first": "Kumhārli, Dehradun, Uttarākhand"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Chhutihar, Mau, Uttar Pradesh"
+      },
+      "ai": {
+       "rank": 7,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-06",
+     "title": "Boy lost in 2014, reunited in Chandigarh, 2024",
+     "note": "The district also has a Madanpur Basti, in Paraswada. We use the exact name.",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Mali"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Madanpur",
+      "sub_district": "Waraseoni",
+      "district": "Balaghat",
+      "state": "Madhya Pradesh",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "The Tribune",
+       "date": "2024-08-07",
+       "url": "https://www.tribuneindia.com/news/chandigarh/10-years-on-missing-18-year-old-boy-reunited-with-family"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 500,
+       "unfolded": 713,
+       "first": "Mali, Chhindwāra, Madhya Pradesh"
+      },
+      "fuzzy": {
+       "folded": null,
+       "unfolded": 8035,
+       "first": "Mali, Chhindwāra, Madhya Pradesh"
+      },
+      "ai": {
+       "rank": null,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-07",
+     "title": "Boy who reached Telangana, reunited 2024",
+     "note": "",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Ramganj Mandi"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Satalkheri",
+      "sub_district": "Ramganj Mandi",
+      "district": "Kota",
+      "state": "Rajasthan",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "Patrika",
+       "date": "2024-11-29",
+       "url": "https://patrika.com/en/kota-news/rajasthan-kota-news-unique-story-reunion-lost-boy-found-became-software-engineer-19189657"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Rāmganj Mandi, Kota, Rājasthān"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Rāmganj Mandi, Kota, Rājasthān"
+      },
+      "ai": {
+       "rank": 1,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-08",
+     "title": "Woman taken in by a village near Damoh, reunited 2020",
+     "note": "",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Khanjma Nagar"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "near",
+       "names": [
+        "Parsapur"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Khanjamanagar",
+      "sub_district": "Achalpur",
+      "district": "Amravati",
+      "state": "Maharashtra",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "Deccan Herald",
+       "date": "2020-06-20",
+       "url": "https://www.deccanherald.com/india/94-yr-old-woman-returns-home-forty-years-after-disappearing-851870.html"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Khanjamanagar, Amravati, Maharashtra"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Khanjamanagar, Amravati, Maharashtra"
+      },
+      "ai": {
+       "rank": null,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-09",
+     "title": "Woman found at Bakkhali, reunited after 37 years, 2021",
+     "note": "We found the village on no map, so its position is the district centre.",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Chorabasti"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Chorabasti",
+      "sub_district": null,
+      "district": "Bokaro",
+      "state": "Jharkhand",
+      "position": "district centre"
+     },
+     "sources": [
+      {
+       "publisher": "Devdiscourse",
+       "date": "2021-11-30",
+       "url": "https://www.devdiscourse.com/article/entertainment/1828385-ham-radio-operators-help-reunion-of-woman-with-family-after-37-years"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 359,
+       "unfolded": 458,
+       "first": "Charan Basti, Nagaon, Assam"
+      },
+      "fuzzy": {
+       "folded": 619,
+       "unfolded": 746,
+       "first": "Chor Bassi, Alwar, Rājasthān"
+      },
+      "ai": {
+       "rank": null,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-10",
+     "title": "Woman in an old-age home in Mandi, reunited 2025",
+     "note": "The district also has an Ashanpur, in Arambag. We use the exact name.",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Asanpur"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "region",
+       "names": [
+        "Hooghly"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "region",
+       "names": [
+        "West Bengal"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Asanpur",
+      "sub_district": "Balagarh",
+      "district": "Hooghly",
+      "state": "West Bengal",
+      "position": "sub-district centre"
+     },
+     "sources": [
+      {
+       "publisher": "The Tribune",
+       "date": "2025-02-11",
+       "url": "https://www.tribuneindia.com/news/himachal/woman-from-west-bengal-reunited-with-her-family/amp"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Asanpur, Hooghly, West Bengal"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Asanpur, Hooghly, West Bengal"
+      },
+      "ai": {
+       "rank": 1,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-11",
+     "title": "Two sisters in a children's home in Panchkula, reunited 2020",
+     "note": "The report also names Alipurduar district, but not whether the sisters said it, so it is not a clue here.",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Lankapara"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Lankapara",
+      "sub_district": "Madarihat",
+      "district": "Alipurduar",
+      "state": "West Bengal",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "The Tribune",
+       "date": "2020-09-07",
+       "url": "https://www.tribuneindia.com/news/chandigarh/sisters-reunite-with-father-after-8-years-137456/amp"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Lankāpāra Hāt, Alipurduar, West Bengal"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Lankāpāra Hāt, Alipurduar, West Bengal"
+      },
+      "ai": {
+       "rank": 1,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-12",
+     "title": "Man found at Bongaon, reunited 2020",
+     "note": "",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Anuppur"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "region",
+       "names": [
+        "Madhya Pradesh"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Anuppur",
+      "sub_district": "Anuppur",
+      "district": "Anuppur",
+      "state": "Madhya Pradesh",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "Millennium Post",
+       "date": "2020-09-21",
+       "url": "https://www.millenniumpost.in/kolkata/ham-radio-operators-help-man-reunite-with-family-after-15-years-418874"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Anūppur, Anuppur, Madhya Pradesh"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Anūppur, Anuppur, Madhya Pradesh"
+      },
+      "ai": {
+       "rank": 1,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-13",
+     "title": "Two sisters found in Thane, 2019",
+     "note": "",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Dildarnagar"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "region",
+       "names": [
+        "Ghazipur"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Dildarnagar",
+      "sub_district": "Sevrai",
+      "district": "Ghazipur",
+      "state": "Uttar Pradesh",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "Business Standard (PTI)",
+       "date": "2019-02-12",
+       "url": "https://www.business-standard.com/article/pti-stories/up-siblings-who-got-lost-reunited-with-parents-119021200261_1.html"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Dildarnagar Jn, Ghazipur, Uttar Pradesh"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Dildarnagar Jn, Ghazipur, Uttar Pradesh"
+      },
+      "ai": {
+       "rank": 1,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-14",
+     "title": "Man missing for 22 years, reunited 2024",
+     "note": "A villager in Balachaur recognised him. The first report does not print the district; we infer Saharanpur.",
+     "clues": [
+      {
+       "kind": "near",
+       "names": [
+        "Bala Chowk"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "other",
+       "names": [],
+       "hours": null,
+       "text": "an oil mill, sugarcane fields and bullock carts in the village"
+      }
+     ],
+     "home": {
+      "name": "Balachaur",
+      "sub_district": "Saharanpur",
+      "district": "Saharanpur",
+      "state": "Uttar Pradesh",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "The Tribune",
+       "date": "2024-05-28",
+       "url": "https://www.tribuneindia.com/news/haryana/missing-man-reunites-with-family-after-22-years-625426/amp"
+      },
+      {
+       "publisher": "The Hans India",
+       "date": "2024-05-28",
+       "url": "https://thehansindia.com/news/national/missing-for-22-yrs-man-rejoins-family-with-help-of-haryana-cops-881351"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": null,
+       "unfolded": 54612,
+       "first": "Wāris Alīganj, Nawāda, Bihar"
+      },
+      "fuzzy": {
+       "folded": 15,
+       "unfolded": 18,
+       "first": "Bālāchor, Shahid Bhagat Singh Nagar, Punjab"
+      },
+      "ai": {
+       "rank": null,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-15",
+     "title": "Woman in a Sindhudurg ashram, reunited 2025",
+     "note": "",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Karwar"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Karwar",
+      "sub_district": "Karwar",
+      "district": "Uttara Kannada",
+      "state": "Karnataka",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "Deccan Herald",
+       "date": "2025-08-05",
+       "url": "https://www.deccanherald.com/india/maharashtra/missing-woman-reunited-with-family-thanks-to-google-search-and-ngo-efforts-3665981"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Karwar, Uttar Kannada, Karnataka"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Karwar, Uttar Kannada, Karnataka"
+      },
+      "ai": {
+       "rank": 1,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-16",
+     "title": "Man lost for 60 years, found in Nagpur, reported 2023",
+     "note": "A state is a place clue, so this case goes in although the ranking can use almost nothing here.",
+     "clues": [
+      {
+       "kind": "region",
+       "names": [
+        "Odisha"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "other",
+       "names": [],
+       "hours": null,
+       "text": "a village whose name begins with L, near a famous hot spring"
+      }
+     ],
+     "home": {
+      "name": "Luhagudi",
+      "sub_district": "Mohana",
+      "district": "Gajapati",
+      "state": "Odisha",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "Village Square",
+       "date": "2023-05-27",
+       "url": "https://villagesquare.in/?p=23357"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 104,
+       "unfolded": 105,
+       "first": "Nowrangapur, Nabarangpur, Odisha"
+      },
+      "fuzzy": {
+       "folded": 98,
+       "unfolded": 99,
+       "first": "Nowrangapur, Nabarangpur, Odisha"
+      },
+      "ai": {
+       "rank": null,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-17",
+     "title": "Girl lost at a wedding in South Delhi, 2017",
+     "note": "Questioning established that she was from Meerut. The report says more clues followed, but not what they were.",
+     "clues": [
+      {
+       "kind": "region",
+       "names": [
+        "Meerut"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Kol",
+      "sub_district": "Mawana",
+      "district": "Meerut",
+      "state": "Uttar Pradesh",
+      "position": "sub-district centre"
+     },
+     "sources": [
+      {
+       "publisher": "SheThePeople",
+       "date": "2017-12-05",
+       "url": "https://www.shethepeople.tv/news/cops-use-google-maps-to-reunite-7-year-old-lost-girl-with-family"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Meerut, Meerut, Uttar Pradesh"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Meerut, Meerut, Uttar Pradesh"
+      },
+      "ai": {
+       "rank": 1,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "new-18",
+     "title": "Man found in Janakpur, Nepal, reunited 2026",
+     "note": "He said he was from the Etawah area of India.",
+     "clues": [
+      {
+       "kind": "region",
+       "names": [
+        "Etawah"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Nagla Motiram",
+      "sub_district": "Bharthana",
+      "district": "Etawah",
+      "state": "Uttar Pradesh",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "Aaj Tak (Hindi)",
+       "date": "2026-02-13",
+       "url": "https://www.aajtak.in/uttar-pradesh/story/missing-son-returns-home-after-20-years-family-eyes-fill-with-tears-lcla-strc-2466660-2026-02-13"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Etāwah, Etawah, Uttar Pradesh"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Etāwah, Etawah, Uttar Pradesh"
+      },
+      "ai": {
+       "rank": 1,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    }
+   ],
+   "totals": [
+    {
+     "method": "ranking",
+     "title": "Our ranking",
+     "view": "folded",
+     "top1": 12,
+     "top10": 12,
+     "top50": 12
+    },
+    {
+     "method": "ranking",
+     "title": "Our ranking",
+     "view": "unfolded",
+     "top1": 12,
+     "top10": 12,
+     "top50": 12
+    },
+    {
+     "method": "fuzzy",
+     "title": "Ordinary fuzzy search",
+     "view": "folded",
+     "top1": 12,
+     "top10": 13,
+     "top50": 14
+    },
+    {
+     "method": "fuzzy",
+     "title": "Ordinary fuzzy search",
+     "view": "unfolded",
+     "top1": 12,
+     "top10": 13,
+     "top50": 14
+    },
+    {
+     "method": "ai",
+     "title": "The AI model on its own",
+     "view": "guesses",
+     "top1": 10,
+     "top10": 11,
+     "top50": null
+    }
+   ]
+  },
+  {
+   "id": "tuning",
+   "title": "Tuning cases, used to choose the settings",
+   "counted": false,
+   "cases": [
+    {
+     "id": "tuning-01",
+     "title": "Boy in a Noida shelter, 2021",
+     "note": "The district he gave was wrong.",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Manni Kheda"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "region",
+       "names": [
+        "Aligarh"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Manni Kheda",
+      "sub_district": "Sambhal",
+      "district": "Sambhal",
+      "state": "Uttar Pradesh",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "Devdiscourse",
+       "date": "2021-06-03",
+       "url": "https://www.devdiscourse.com/article/law-order/1597795-noida-cops-google-maps-help-reunite-differently-abled-boy-with-family"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Mannikhera, Sambhal, Uttar Pradesh"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Mannikhera, Sambhal, Uttar Pradesh"
+      },
+      "ai": {
+       "rank": null,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "tuning-02",
+     "title": "Boy found in Panchkula, 2019",
+     "note": "",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Sadhugarh"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "region",
+       "names": [
+        "Bhagalpur"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "region",
+       "names": [
+        "Bihar"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Sadhupur",
+      "sub_district": "Rangra Chowk",
+      "district": "Bhagalpur",
+      "state": "Bihar",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "The Tribune",
+       "date": "2019-12-23",
+       "url": "https://www.tribuneindia.com/news/chandigarh/missing-boy-reunited-with-family-after-15-yrs-15608"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 5,
+       "unfolded": 7,
+       "first": "Sahugarh, Madhepura, Bihār"
+      },
+      "fuzzy": {
+       "folded": 53,
+       "unfolded": 72,
+       "first": "Sadhugarh (155), Fatehgarh Sahib, Punjab"
+      },
+      "ai": {
+       "rank": 1,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "tuning-03",
+     "title": "Boy in a children's home in Rajpura, 2023",
+     "note": "The district and state he first gave were wrong. The village is on no map we found, so its position is the district centre.",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "dalghar"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "region",
+       "names": [
+        "Samastipur"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "region",
+       "names": [
+        "Bihar"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Dalghar",
+      "sub_district": null,
+      "district": "Sirohi",
+      "state": "Rajasthan",
+      "position": "district centre"
+     },
+     "sources": [
+      {
+       "publisher": "The Tribune",
+       "date": "2023-05-25",
+       "url": "https://www.tribuneindia.com/news/haryana/10-years-on-police-reunite-lost-child-with-family-510935"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 605,
+       "unfolded": 828,
+       "first": "Dalhar, Sheikhpura, Bihar"
+      },
+      "fuzzy": {
+       "folded": null,
+       "unfolded": 5242,
+       "first": "Dalhar, Sheikhpura, Bihar"
+      },
+      "ai": {
+       "rank": null,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "tuning-04",
+     "title": "Woman in Chandigarh, reunited 2026",
+     "note": "The village had been renamed since she left.",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Khuni Nangla"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "near",
+       "names": [
+        "Kaval"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Nangla Mubarak",
+      "sub_district": "Jansath",
+      "district": "Muzaffarnagar",
+      "state": "Uttar Pradesh",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "The India Post",
+       "date": "2026-10-18",
+       "url": "https://theindiapost.com/woman-reunites-with-family-after-13-years-following-chandigarh-social-workers-relentless-efforts/"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 4,
+       "unfolded": 4,
+       "first": "Khūni Nagla, Budaun, Uttar Pradesh"
+      },
+      "fuzzy": {
+       "folded": 55,
+       "unfolded": 61,
+       "first": "Khūni Nagla, Budaun, Uttar Pradesh"
+      },
+      "ai": {
+       "rank": 2,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "tuning-05",
+     "title": "Woman in a Bharatpur ashram, reunited 2026",
+     "note": "",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Akampur"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "region",
+       "names": [
+        "Unnao"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Akampur",
+      "sub_district": "Bighapur",
+      "district": "Unnao",
+      "state": "Uttar Pradesh",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "ETV Bharat",
+       "date": "2026-06-06",
+       "url": "https://www.etvbharat.com/en/state/emotional-reunion-lost-for-25-years-mother-reunites-with-children-at-rajasthans-ashram-enn26060601216"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Ākampur, Unnao, Uttar Pradesh"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Ākampur, Unnao, Uttar Pradesh"
+      },
+      "ai": {
+       "rank": 1,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    },
+    {
+     "id": "tuning-06",
+     "title": "Woman found in Bangladesh, 2025",
+     "note": "She said one word. The district has several villages with this name, so the position is the district centre.",
+     "clues": [
+      {
+       "kind": "near",
+       "names": [
+        "Sagar"
+       ],
+       "hours": null,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Khajra",
+      "sub_district": null,
+      "district": "Sagar",
+      "state": "Madhya Pradesh",
+      "position": "district centre"
+     },
+     "sources": [
+      {
+       "publisher": "NewsGram",
+       "date": "2026-01-19",
+       "url": "https://www.newsgram.com/west-bengal/2026/01/19/amateur-radio-operators-west-bengal-track-missing-persons"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Saugor, Sāgar, Madhya Pradesh"
+      },
+      "fuzzy": {
+       "folded": 1,
+       "unfolded": 1,
+       "first": "Saugor, Sāgar, Madhya Pradesh"
+      },
+      "ai": {
+       "rank": 4,
+       "guesses": 10,
+       "problem": null
+      }
+     }
+    }
+   ],
+   "totals": [
+    {
+     "method": "ranking",
+     "title": "Our ranking",
+     "view": "folded",
+     "top1": 3,
+     "top10": 5,
+     "top50": 5
+    },
+    {
+     "method": "ranking",
+     "title": "Our ranking",
+     "view": "unfolded",
+     "top1": 3,
+     "top10": 5,
+     "top50": 5
+    },
+    {
+     "method": "fuzzy",
+     "title": "Ordinary fuzzy search",
+     "view": "folded",
+     "top1": 3,
+     "top10": 3,
+     "top50": 3
+    },
+    {
+     "method": "fuzzy",
+     "title": "Ordinary fuzzy search",
+     "view": "unfolded",
+     "top1": 3,
+     "top10": 3,
+     "top50": 3
+    },
+    {
+     "method": "ai",
+     "title": "The AI model on its own",
+     "view": "guesses",
+     "top1": 2,
+     "top10": 4,
+     "top50": null
+    }
+   ]
+  },
+  {
+   "id": "lion",
+   "title": "Saroo Brierley",
+   "counted": false,
+   "cases": [
+    {
+     "id": "lion",
+     "title": "Saroo Brierley, lost in 1986",
+     "note": "He gave these names for the station where his journey began, so the confirmed place is Burhanpur. His home was Ganesh Talai in Khandwa, about an hour away by train. This case never goes to the AI and is run last.",
+     "clues": [
+      {
+       "kind": "name",
+       "names": [
+        "Bramapour",
+        "Berampur"
+       ],
+       "hours": null,
+       "text": null
+      },
+      {
+       "kind": "travel",
+       "names": [
+        "Kolkata"
+       ],
+       "hours": 14,
+       "text": null
+      },
+      {
+       "kind": "near",
+       "names": [
+        "Ginestlay"
+       ],
+       "hours": 1,
+       "text": null
+      }
+     ],
+     "home": {
+      "name": "Burhanpur",
+      "sub_district": "Burhanpur",
+      "district": "Burhanpur",
+      "state": "Madhya Pradesh",
+      "position": "exact"
+     },
+     "sources": [
+      {
+       "publisher": "BBC News Magazine",
+       "date": null,
+       "url": "https://www.bbc.com/news/magazine-17693816"
+      },
+      {
+       "publisher": "Penguin Books Australia (book extract)",
+       "date": null,
+       "url": "https://www.penguin.com.au/books/a-long-way-home-9780143786504/extracts/1158-lio"
+      }
+     ],
+     "ranks": {
+      "ranking": {
+       "folded": null,
+       "unfolded": 7431,
+       "first": "Berampur, Kasganj, Uttar Pradesh"
+      },
+      "fuzzy": {
+       "folded": null,
+       "unfolded": 5712,
+       "first": "Berampur, Kasganj, Uttar Pradesh"
+      },
+      "ai": null
+     }
+    }
+   ],
+   "totals": [
+    {
+     "method": "ranking",
+     "title": "Our ranking",
+     "view": "folded",
+     "top1": 0,
+     "top10": 0,
+     "top50": 0
+    },
+    {
+     "method": "ranking",
+     "title": "Our ranking",
+     "view": "unfolded",
+     "top1": 0,
+     "top10": 0,
+     "top50": 0
+    },
+    {
+     "method": "fuzzy",
+     "title": "Ordinary fuzzy search",
+     "view": "folded",
+     "top1": 0,
+     "top10": 0,
+     "top50": 0
+    },
+    {
+     "method": "fuzzy",
+     "title": "Ordinary fuzzy search",
+     "view": "unfolded",
+     "top1": 0,
+     "top10": 0,
+     "top50": 0
+    }
+   ]
+  }
+ ],
+ "lion_stations": {
+  "rank": 25,
+  "share": 0.0057,
+  "first": "Bikrampur",
+  "rank_after_each_clue": [
+   23,
+   25,
+   25
+  ]
+ },
+ "spelling_tests": [
+  {
+   "id": "spellings",
+   "title": "Held-out spellings",
+   "note": "Another spelling goes in; does the main name come out near the top?",
+   "count": 1000,
+   "methods": [
+    {
+     "method": "sound",
+     "title": "Our sound-alike model",
+     "top1": 310,
+     "top10": 540,
+     "top50": 625
+    },
+    {
+     "method": "fuzzy",
+     "title": "Ordinary fuzzy search",
+     "top1": 183,
+     "top10": 458,
+     "top50": 559
+    }
+   ]
+  },
+  {
+   "id": "mishearings",
+   "title": "Mishearings written by an AI model",
+   "note": "A mishearing goes in; does the right name come out near the top?",
+   "count": 100,
+   "methods": [
+    {
+     "method": "sound",
+     "title": "Our sound-alike model",
+     "top1": 47,
+     "top10": 90,
+     "top50": 99
+    },
+    {
+     "method": "fuzzy",
+     "title": "Ordinary fuzzy search",
+     "top1": 27,
+     "top10": 75,
+     "top50": 93
+    }
+   ]
+  }
+ ],
+ "admissions": [
+  "Case numbers are small. These counts describe these cases and nothing more.",
+  "Clues come from news reports, which may have tidied up what the person said. In seven of the new cases the report prints only the correct spelling, which makes them easier than real life.",
+  "The AI model may already have read these published cases.",
+  "We knew two things about Saroo Brierley's case before we began: his 14 hours is about 29.8 in the timetable, and the second place was about an hour away. So the travel and distance settings were not chosen blind for that case.",
+  "OpenStreetMap gained Ganesh Talai, his neighbourhood, in February 2017, after the film.",
+  "While planning, three names from his case were used in a speed test of the search. No ranking was seen, and the search size was then set from spelling data only.",
+  "The held-out spelling test was run once by mistake during planning, before the settings were locked. The sound model was not changed afterwards. Pairs that share a spelling with the fitting pairs were then taken out of the test.",
+  "Many spelling pairs in GeoNames are two different names for one place. No search by sound can match those.",
+  "The mishearings were written by an AI model, not by people.",
+  "The Hindi and Bengali example notes were written by an AI model and nobody has checked them."
+ ]
+}
