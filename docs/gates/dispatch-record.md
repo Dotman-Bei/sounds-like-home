@@ -47,3 +47,4 @@ reads the diff and commits.
 | 22. Run the AI alone on the new cases (uses the key) | none: the builder ran it | `no agent` | n/a | gate passed; `glm-5.2` answered all 18 cases, `glm-5.3-flash` wrote the mishearings with the separate script; commit `b6760ad` |
 | 26, follow-up. Empty answers from the counter | none: orchestrator, by hand | `claude-opus-5-6` | high | small fix and its tests, approved by the builder; 8 tests; commit `a2f1e04` |
 | 23. Score held-out spellings and mishearings | executor-high | `claude-sonnet-5-6` | high | gate passed first time; each test run once; commit `55add22` |
+| 24. Run the Lion case last | executor-high | `claude-sonnet-5-6` | high | gate passed first time; run once; commit `6712081` |
