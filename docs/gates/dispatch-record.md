@@ -41,3 +41,4 @@ reads the diff and commits.
 | 33. Check that page types match the server | executor-high | `claude-sonnet-5-6` | high | gate passed first time: the full Python suite; commit `f706196` |
 | 12, follow-up. Malformed AI replies | none: orchestrator, by hand | `claude-opus-5-6` | high | one-word fix and its test, approved by the builder before the settings lock; 12 tests; commit `5cffa82` |
 | 19. Choose the AI models (uses the key) | none: the builder ran it | `no agent` | n/a | gate passed; `gemma-4-31b-it` reads notes, `glm-5.2` guesses alone; commit `d3322f0` |
+| 20. Lock the settings | executor-high | `claude-sonnet-5-6` | high | gate passed; 34 files locked before any new case was run; commit `b0992ea` |
