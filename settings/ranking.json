@@ -1,0 +1,16 @@
+{
+ "candidates": 5000,
+ "name_decay": 0.7,
+ "wrong_name": 0.1,
+ "wrong_near": 0.2,
+ "wrong_travel": 0.2,
+ "wrong_region": 0.5,
+ "wrong_guess": 0.5,
+ "near_km": 15.0,
+ "travel_spread": 0.7,
+ "region_fall_km": 40.0,
+ "known_name": 8.0,
+ "fold_km": 10.0,
+ "fold_sound": 6.0,
+ "enough_share": 0.1
+}

@@ -1,0 +1,391 @@
+{
+ "chosen_on": "tuning cases only",
+ "cases": [
+  "tuning-01",
+  "tuning-02",
+  "tuning-03",
+  "tuning-04",
+  "tuning-05",
+  "tuning-06"
+ ],
+ "tried": [
+  {
+   "name_decay": 0.5,
+   "wrong_region": 0.2,
+   "near_km": 10.0,
+   "loss": 3.085,
+   "ranks": [
+    1,
+    6,
+    15565,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.5,
+   "wrong_region": 0.2,
+   "near_km": 15.0,
+   "loss": 3.085,
+   "ranks": [
+    1,
+    6,
+    15565,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.5,
+   "wrong_region": 0.2,
+   "near_km": 25.0,
+   "loss": 3.085,
+   "ranks": [
+    1,
+    6,
+    15565,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.5,
+   "wrong_region": 0.3,
+   "near_km": 10.0,
+   "loss": 2.521,
+   "ranks": [
+    1,
+    6,
+    1489,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.5,
+   "wrong_region": 0.3,
+   "near_km": 15.0,
+   "loss": 2.521,
+   "ranks": [
+    1,
+    6,
+    1489,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.5,
+   "wrong_region": 0.3,
+   "near_km": 25.0,
+   "loss": 2.521,
+   "ranks": [
+    1,
+    6,
+    1489,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.5,
+   "wrong_region": 0.5,
+   "near_km": 10.0,
+   "loss": 2.452,
+   "ranks": [
+    1,
+    6,
+    1116,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.5,
+   "wrong_region": 0.5,
+   "near_km": 15.0,
+   "loss": 2.452,
+   "ranks": [
+    1,
+    6,
+    1116,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.5,
+   "wrong_region": 0.5,
+   "near_km": 25.0,
+   "loss": 2.452,
+   "ranks": [
+    1,
+    6,
+    1116,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.7,
+   "wrong_region": 0.2,
+   "near_km": 10.0,
+   "loss": 3.107,
+   "ranks": [
+    1,
+    6,
+    17011,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.7,
+   "wrong_region": 0.2,
+   "near_km": 15.0,
+   "loss": 3.107,
+   "ranks": [
+    1,
+    6,
+    17011,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.7,
+   "wrong_region": 0.2,
+   "near_km": 25.0,
+   "loss": 3.107,
+   "ranks": [
+    1,
+    6,
+    17011,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.7,
+   "wrong_region": 0.3,
+   "near_km": 10.0,
+   "loss": 2.448,
+   "ranks": [
+    1,
+    6,
+    1100,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.7,
+   "wrong_region": 0.3,
+   "near_km": 15.0,
+   "loss": 2.448,
+   "ranks": [
+    1,
+    6,
+    1100,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.7,
+   "wrong_region": 0.3,
+   "near_km": 25.0,
+   "loss": 2.448,
+   "ranks": [
+    1,
+    6,
+    1100,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.7,
+   "wrong_region": 0.5,
+   "near_km": 10.0,
+   "loss": 2.417,
+   "ranks": [
+    1,
+    7,
+    828,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.7,
+   "wrong_region": 0.5,
+   "near_km": 15.0,
+   "loss": 2.417,
+   "ranks": [
+    1,
+    7,
+    828,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 0.7,
+   "wrong_region": 0.5,
+   "near_km": 25.0,
+   "loss": 2.417,
+   "ranks": [
+    1,
+    7,
+    828,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 1.0,
+   "wrong_region": 0.2,
+   "near_km": 10.0,
+   "loss": 3.282,
+   "ranks": [
+    1,
+    7,
+    30282,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 1.0,
+   "wrong_region": 0.2,
+   "near_km": 15.0,
+   "loss": 3.282,
+   "ranks": [
+    1,
+    7,
+    30282,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 1.0,
+   "wrong_region": 0.2,
+   "near_km": 25.0,
+   "loss": 3.282,
+   "ranks": [
+    1,
+    7,
+    30282,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 1.0,
+   "wrong_region": 0.3,
+   "near_km": 10.0,
+   "loss": 3.114,
+   "ranks": [
+    1,
+    9,
+    11706,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 1.0,
+   "wrong_region": 0.3,
+   "near_km": 15.0,
+   "loss": 3.114,
+   "ranks": [
+    1,
+    9,
+    11706,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 1.0,
+   "wrong_region": 0.3,
+   "near_km": 25.0,
+   "loss": 3.114,
+   "ranks": [
+    1,
+    9,
+    11706,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 1.0,
+   "wrong_region": 0.5,
+   "near_km": 10.0,
+   "loss": 2.451,
+   "ranks": [
+    1,
+    10,
+    667,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 1.0,
+   "wrong_region": 0.5,
+   "near_km": 15.0,
+   "loss": 2.451,
+   "ranks": [
+    1,
+    10,
+    667,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name_decay": 1.0,
+   "wrong_region": 0.5,
+   "near_km": 25.0,
+   "loss": 2.451,
+   "ranks": [
+    1,
+    10,
+    667,
+    4,
+    1,
+    1
+   ]
+  }
+ ]
+}
