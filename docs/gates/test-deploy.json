@@ -1,0 +1,9 @@
+{
+ "url": "https://sounds-like-home.vercel.app",
+ "date": "2026-12-24",
+ "bundle_mb": "not read",
+ "memory_mb": "not read",
+ "first_answer_seconds": 9.6,
+ "rank_seconds": 0.72,
+ "notes": "The first answer came about 25 minutes after the deployment, so it includes the start-up. The builder did not find the peak memory in the dashboard, and gave no function size. On a laptop the server peaked at 293 MB."
+}
