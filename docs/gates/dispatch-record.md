@@ -27,3 +27,4 @@ reads the diff and commits.
 | 7. Sound-alike model, learned from spelling pairs | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 5 tests; 10,572 fitting, 1,596 settings and 2,458 held-out pairs; commit `def8236` |
 | 6. Load every place into memory | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 5 tests; commit `12fc6be` |
 | 8. Fast search by letter pairs | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 5 tests; search size 5,000; commit `bf0b436` |
+| 9. Score every place on one clue | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 19 tests, including the rule that no clue can remove a place; commit `14bb35f` |
