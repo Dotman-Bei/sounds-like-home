@@ -44,3 +44,4 @@ reads the diff and commits.
 | 20. Lock the settings | executor-high | `claude-sonnet-5-6` | high | gate passed; 34 files locked before any new case was run; commit `b0992ea` |
 | 21. Run the new cases | executor-high | `claude-sonnet-5-6` | high | gate passed; the 18 new cases were run once; commit `c754755` |
 | 22, extra script. Mishearings with a longer answer limit | none: orchestrator, by hand | `claude-opus-5-6` | high | approved by the builder after a repeated `too-long` fault; 4 tests; no locked file changed; commit `afb0161` |
+| 22. Run the AI alone on the new cases (uses the key) | none: the builder ran it | `no agent` | n/a | gate passed; `glm-5.2` answered all 18 cases, `glm-5.3-flash` wrote the mishearings with the separate script; commit `b6760ad` |
