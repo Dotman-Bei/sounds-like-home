@@ -1,0 +1,38 @@
+/* Three coloured plates with one large number each, then ruled tables and cases. */
+.lead { max-width: 44em; margin-bottom: 32px; }
+.rank { flex: none; font-size: var(--title); line-height: 1.2; font-variant-numeric: lining-nums tabular-nums; }
+.counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-bottom: 56px; }
+.counts .label { margin: 14px 0 6px; }
+.count { display: grid; place-content: center; aspect-ratio: 3 / 2; }
+.count span { font-size: clamp(88px, 11vw, 160px); line-height: 1; padding-top: 0.14em; font-variant-numeric: lining-nums; }
+.count-ranking { background: var(--lime); }
+.count-fuzzy { background: var(--pink); }
+.count-ai { background: var(--lilac); }
+
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 16px 9px 0; border-top: 1px solid var(--line); font-weight: 400; text-align: left; vertical-align: baseline; }
+thead th { border-top: 0; color: var(--quiet); }
+th:not(:first-child), td { padding-right: 0; padding-left: 16px; text-align: right; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.group .table { margin-top: 14px; }
+
+.cases { margin-top: 56px; }
+.case { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gap); padding: 20px 0 36px; border-top: 1px solid var(--ink); }
+.case h3 { margin: 0; font-size: var(--title); font-weight: 400; line-height: 1.25; }
+.case .actions { margin-top: 14px; }
+.case p + .small { margin-top: 6px; }
+.case-clues { padding-top: 4px; }
+.case-clues li + li { margin-top: 8px; }
+.case .ruled > li:first-child { border-top: 0; padding-top: 0; }
+.case .hit .rank { box-shadow: 0 3px 0 -1px var(--ink); }
+.lion + .cases { margin-top: 40px; }
+.commit { text-transform: none; }
+
+@media (max-width: 1000px) {
+  .case { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 700px) {
+  .counts { grid-template-columns: 1fr; }
+  th:not(:first-child), td { padding-left: 8px; }
+  thead .label { font-size: 13px; letter-spacing: 0; }
+}
