@@ -1,0 +1,50 @@
+{
+ "stations.json": {
+  "url": "https://raw.githubusercontent.com/datameet/railways/master/stations.json",
+  "credit": "datameet/railways",
+  "licence": "CC0",
+  "downloaded": "2026-12-23",
+  "bytes": 1864683,
+  "sha256": "9bd5e1da3a859e5359a95f40b6009aa468efb177da4faac57ffdcd7daeb4df18"
+ },
+ "trains.json": {
+  "url": "https://raw.githubusercontent.com/datameet/railways/master/trains.json",
+  "credit": "datameet/railways",
+  "licence": "CC0",
+  "downloaded": "2026-12-23",
+  "bytes": 14768598,
+  "sha256": "e434d9c56016ccdf2291ccd446586ef87a7fab101084efa5f68871ab27800167"
+ },
+ "geonames_IN.zip": {
+  "url": "https://download.geonames.org/export/dump/IN.zip",
+  "credit": "GeoNames",
+  "licence": "CC BY 4.0",
+  "downloaded": "2026-12-23",
+  "bytes": 15755455,
+  "sha256": "a1afce22e953e483f29db7fb639abc4b8882f088fbab7f1fbc44a534e83e6788"
+ },
+ "geonames_alternates_IN.zip": {
+  "url": "https://download.geonames.org/export/dump/alternatenames/IN.zip",
+  "credit": "GeoNames",
+  "licence": "CC BY 4.0",
+  "downloaded": "2026-12-23",
+  "bytes": 1371561,
+  "sha256": "67eefb1efe57af2b4284aaa2b7ef2fa1c6559415f22d4ea14a783453c3c458e3"
+ },
+ "lgd_villages.zip": {
+  "url": "https://raw.githubusercontent.com/planemad/india-local-government-directory/master/village-directory.csv.zip",
+  "credit": "Local Government Directory, via planemad/india-local-government-directory",
+  "licence": "GODL-India",
+  "downloaded": "2026-12-23",
+  "bytes": 10270979,
+  "sha256": "c560288b57ec9be2a063fccdd15cf2251f0786b11b7e593a703503d9b197746c"
+ },
+ "osm_populated_places.zip": {
+  "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/IND/populated_places/hotosm_ind_populated_places_osm_geojson.zip",
+  "credit": "OpenStreetMap contributors, via the Humanitarian Data Exchange",
+  "licence": "ODbL",
+  "downloaded": "2026-12-23",
+  "bytes": 101474025,
+  "sha256": "37c2839d0df37514652647d13c5e8c3ff17996369147552587342d71e3773e37"
+ }
+}
