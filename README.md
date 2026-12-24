@@ -6,7 +6,7 @@ A lost child half-remembers a place name. We turn it into a ranked list of villa
 ## Demo
 
 - Video: TBD-post-build:demo video URL
-- Live app: TBD-post-build:live link
+- Live app: https://sounds-like-home.vercel.app
 - Screenshot: TBD-post-build:screenshot
 
 ## What it does
