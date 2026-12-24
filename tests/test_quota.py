@@ -31,7 +31,10 @@ def test_the_hosted_counter_keeps_only_a_date_and_a_number():
                        [["INCR", "ai-calls:2026-12-24"], ["EXPIRE", "ai-calls:2026-12-24", "172800"]])
 
 
-@pytest.mark.parametrize("reply", [httpx.Response(500), httpx.Response(200, text="oops"), httpx.Response(200, json=[{"error": "x"}])])
+@pytest.mark.parametrize("reply", [
+    httpx.Response(500), httpx.Response(200, text="oops"), httpx.Response(200, json=[{"error": "x"}]),
+    httpx.Response(200, json=[]), httpx.Response(200, json=[{"result": None}]),
+])
 def test_when_the_counter_fails_ai_calls_stop(reply):
     with pytest.raises(CounterDown):
         Quota(UpstashCounter("https://db.example", "t", httpx.MockTransport(lambda _: reply))).take()

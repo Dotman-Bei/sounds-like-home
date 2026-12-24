@@ -52,7 +52,11 @@ class UpstashCounter:
             raise CounterDown from None
 
     def add(self, day: str) -> int:
-        return int(self._send([["INCR", f"ai-calls:{day}"], ["EXPIRE", f"ai-calls:{day}", "172800"]])[0])
+        answers = self._send([["INCR", f"ai-calls:{day}"], ["EXPIRE", f"ai-calls:{day}", "172800"]])
+        try:
+            return int(answers[0])
+        except (IndexError, TypeError, ValueError):  # an answer without a number is no answer
+            raise CounterDown from None
 
 
 class Quota:
