@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { STATIONS } from "../data/testing";
-import { FAINTEST, SMALLEST, fitTo, lookOf, looksOf, shareMarks, shiftInside } from "./dots";
+import { FAINTEST, SMALLEST, fitTo, lookOf, looksOf, shareMarks, shiftInside, tagPlace } from "./dots";
 
 test("every station lands inside the box, with north up and east to the right", () => {
   const stations = { lat: [8, 33, 20], lon: [77, 75, 95] };
@@ -53,4 +53,17 @@ test("a mark at the edge moves its text inside the plate", () => {
   expect(shiftInside({ key: "a", x: 200, y: 0, text: "1" }, 400)).toBe(0);
   expect(shiftInside({ key: "a", x: 395, y: 0, text: "1 2 3" }, 400)).toBeLessThan(-20);
   expect(shiftInside({ key: "a", x: 2, y: 0, text: "1" }, 400)).toBeGreaterThan(0);
+});
+
+test("a name goes above or below its ring when it would touch the edge of the plate", () => {
+  expect(tagPlace(380, "Burhanpur", 1135, "left")).toEqual({ side: "left", shift: 0 });
+  expect(tagPlace(112, "Burhanpur", 350, "left")).toEqual({ side: "below", shift: 0 });
+  expect(tagPlace(20, "Leading: a very long station", 280, "right").side).toBe("above");
+  for (const x of [2, 60, 175, 300, 348]) {
+    const { side, shift } = tagPlace(x, "Burhanpur", 350, "left");
+    const wide = "Burhanpur".length * 9 + 16;
+    const start = side === "left" ? x - 20 - wide : side === "right" ? x + 20 : x + shift - wide / 2;
+    expect(start).toBeGreaterThanOrEqual(4);
+    expect(start + wide).toBeLessThanOrEqual(346);
+  }
 });

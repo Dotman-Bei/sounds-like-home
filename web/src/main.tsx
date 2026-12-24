@@ -1,5 +1,4 @@
-import "@fontsource-variable/newsreader/opsz.css";
-import "@fontsource/courier-prime/400.css";
+import "./ui/fonts.css";
 import "./ui/tokens.css";
 import "./ui/base.css";
 import { StrictMode } from "react";

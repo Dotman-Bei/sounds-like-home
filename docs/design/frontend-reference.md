@@ -1,6 +1,6 @@
 # Frontend reference: Sounds Like Home
 
-- **Date:** 2026-12-24 (Step 1.5)
+- **Date:** 2026-12-24 (Step 1.5). Corrected the same day against the live site and its style file: label font, bar, underlines, font loading.
 - **The product in one line:** a case tool for a caseworker with a page of notes; it must feel like a carefully kept file, calm and exact, that you can trust with a serious matter.
 - **Categories read on seesaw.website:** design, productivity, portfolios, ai, social, hardware, agency. Eleven live sites were looked at before the shortlist was made; a twelfth did not load.
 
@@ -43,16 +43,18 @@ Measured in the browser at 1440 × 900.
 
 ## Navigation
 
-One line at the top, on every page. Typewriter capitals, no menu button, also at 390 px. The current page has a thin line under it.
+One line at the top, on every page. Typewriter capitals, no menu button, also at 390 px. The current page has a thin grey line under it.
+
+The bar has the same limits as the page below it. On Find, Results and About its two ends line up with the 1280 px column at every width, as on the reference. On Story, which uses the full width, they line up with the red plate on the left and the caption on the right.
 
 ## Typography
 
 | Role | Reference | Here | Size / line |
 |---|---|---|---|
 | Text and headings | Martina Plantijn (paid) | **Newsreader**, variable with optical sizes, the closest free Google font | see below |
-| Labels and actions | Courier Prime Sans; seesaw lists Courier Prime | **Courier Prime** 400 | 14 / 18.2, capitals, 0.04 em apart |
+| Labels and actions | Courier Prime Sans, a variable file at weight 450 | **Courier Prime Sans** 400, the official release, which has no weight 450 | 14 / 18.2, capitals, 0.04 em apart |
 
-Only one weight, 400. Hierarchy comes from size and grey, never from bold: section heading 32 / 35, feature title 24 / 30, text 18 / 27, small text 15 / 22.5. The Story line grows to 40 px at 1920 px, because it is recorded. Both fonts are OFL and are served by the app itself.
+Only one weight, 400. Hierarchy comes from size and grey, never from bold: section heading 32 / 35, feature title 24 / 30, text 18 / 27, small text 15 / 22.5. The Story line grows to 40 px at 1920 px, because it is recorded. Both fonts are OFL and are served by the app itself. The page asks early for the two files that every first view needs, and text waits up to three seconds for them, so that a system font does not show first.
 
 ## Colour roles
 
@@ -62,6 +64,7 @@ Only one weight, 400. Hierarchy comes from size and grey, never from bold: secti
 | Text | `#000000` | |
 | Muted text | `#6b6b6b` | The reference uses 50% black (`#808080`), which is too pale for small text. Darkened to pass 4.5 : 1. |
 | Hairline | black at 9% | |
+| Line under links and actions | black at 50% | As on the reference: 1 px thick, 0.12 em below the words, 1 px lower under labels. |
 | Main plate | `#ee0000` | Always and only the field of station dots. White on it is 4.5 : 1. |
 | Notes plate | `#ebefe2` | |
 | Question plate, "too little to go on" | `#ffda8f` | |
@@ -88,7 +91,7 @@ There is no green for success. For, weak, against and unknown are written out wi
 
 1. **The red plate.** Full, flat, 8 px corners. Here it holds 8,697 white dots that draw the country by themselves.
 2. **Grey line, then black line** at the same size: "Clue 2 of 3" above what was remembered.
-3. **Typewriter words with a thin line under them** as links and actions.
+3. **Typewriter words with a thin grey line under them** as links and actions.
 4. **Ruled index rows** with a typewriter note at the far right.
 5. **Flat colour tiles with one thing in the middle.** Here the thing is a large number.
 

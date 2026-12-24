@@ -8,7 +8,7 @@ import type { PageEntry } from "./ui/Frame";
 
 export const PAGES: readonly PageEntry[] = [
   { path: "/", title: "Find", Page: FindPage },
-  { path: "/story", title: "Story", Page: StoryPage },
+  { path: "/story", title: "Story", wide: true, Page: StoryPage },
   { path: "/results", title: "Results", Page: ResultsPage },
   { path: "/about", title: "About", Page: AboutPage },
 ];

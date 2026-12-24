@@ -9,6 +9,7 @@
   --quiet: #6b6b6b;
   --line: rgb(0 0 0 / 0.09);
   --field: rgb(0 0 0 / 0.5);
+  --underline: rgb(0 0 0 / 0.5);
   --problem: #c40000;
 
   --red: #ee0000;
@@ -22,7 +23,7 @@
   --grey: #ededed;
 
   --serif: "Long I", "Newsreader Variable", "Nirmala UI", "Noto Serif", Georgia, serif;
-  --type: "Courier Prime", "Courier New", monospace;
+  --type: "Courier Prime Sans", "Courier New", monospace;
 
   --head: 32px;
   --title: 24px;

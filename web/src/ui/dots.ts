@@ -87,3 +87,14 @@ export function shiftInside({ x, text }: Mark, width: number): number {
   const half = Math.max(12, text.length * 3.9 + 6) + 6;
   return width < 2 * half ? 0 : Math.min(Math.max(x, half), width - half) - x;
 }
+
+/** Where a ring's name goes: beside the ring when there is room. If not, a name meant for the left goes below the ring
+ * and one meant for the right goes above it, so that two names move apart. `shift` keeps such a name inside the plate. */
+export function tagPlace(x: number, text: string, width: number, wanted: "left" | "right"): { side: "left" | "right" | "above" | "below"; shift: number } {
+  const side = x > width * 0.72 ? "left" : x < width * 0.28 ? "right" : wanted;
+  const wide = text.length * 9 + 16; // one letter of a label is just under 9 pixels wide
+  const end = side === "left" ? x - 20 - wide : width - (x + 20 + wide);
+  if (end >= 4) return { side, shift: 0 };
+  const half = wide / 2 + 10;
+  return { side: wanted === "left" ? "below" : "above", shift: width < 2 * half ? width / 2 - x : Math.min(Math.max(x, half), width - half) - x };
+}

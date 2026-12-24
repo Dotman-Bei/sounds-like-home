@@ -118,6 +118,6 @@ The processed place data is about 23 MB and is committed in `data/processed/`.
 
 ## License
 
-The code is under the MIT licence (see `LICENSE`). The data keeps its own licences, listed above. `data/processed/osm.npz` and `data/sources/osm-localities/` come from OpenStreetMap and are under the ODbL.
+The code is under the MIT licence (see `LICENSE`). The data keeps its own licences, listed above. `data/processed/osm.npz` and `data/sources/osm-localities/` come from OpenStreetMap and are under the ODbL. The fonts, Newsreader and Courier Prime Sans, are under the SIL Open Font License.
 
 Saroo Brierley's story is told in his book *A Long Way Home*. He and his publishers have no connection with this project and have not endorsed it.

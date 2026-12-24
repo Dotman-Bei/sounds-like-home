@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Stations } from "../data/types";
-import { type Box, type Mark, fitTo, looksOf, shareMarks, shiftInside } from "./dots";
+import { type Box, type Mark, fitTo, looksOf, shareMarks, shiftInside, tagPlace } from "./dots";
 import "./dots.css";
 
 export interface Pin {
@@ -102,10 +102,10 @@ export function DotField({ stations, weights, pins = [], label, children }: {
         <canvas ref={canvas} role="img" aria-label={label} />
         {fit && pins.filter((pin) => pin.kind === "ring").map((pin) => {
           const [x, y] = fit(pin.lat, pin.lon);
-          const wanted = pin.side ?? "right";
-          const side = x > box.width * 0.72 ? "left" : x < box.width * 0.28 ? "right" : wanted;
+          const { side, shift } = tagPlace(x, pin.text, box.width, pin.side ?? "right");
           return (
-            <span className={`pin pin-ring pin-${side}`} key={pin.key} style={{ left: x, top: y }} aria-hidden="true">
+            <span className={`pin pin-ring pin-${side}`} key={pin.key} aria-hidden="true"
+              style={{ left: x, top: y, "--shift": `${shift}px` } as CSSProperties}>
               <span className="label">{pin.text}</span>
             </span>
           );

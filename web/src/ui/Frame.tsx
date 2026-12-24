@@ -6,31 +6,33 @@ import { Link, NavLink, useLocation } from "react-router";
 export interface PageEntry {
   path: string;
   title: string;
+  /** The page uses the whole width of the window, and so does the bar above it. */
+  wide?: boolean;
   Page: () => ReactNode;
 }
 
 export function Frame({ pages, children }: { pages: readonly PageEntry[]; children: ReactNode }) {
   const { pathname } = useLocation();
+  const page = pages.find((entry) => entry.path === pathname);
   const main = useRef<HTMLElement>(null);
   const shown = useRef(pathname);
 
   useEffect(() => {
-    const title = pages.find((page) => page.path === pathname)?.title;
-    document.title = title ? `${title} · Sounds Like Home` : "Sounds Like Home";
+    document.title = page ? `${page.title} · Sounds Like Home` : "Sounds Like Home";
     if (shown.current === pathname) return; // the first page keeps the browser's own focus
     shown.current = pathname;
     window.scrollTo(0, 0);
     main.current?.focus({ preventScroll: true });
-  }, [pages, pathname]);
+  }, [page, pathname]);
 
   return (
     <>
       <a className="skip label" href="#main">Skip to the page</a>
       <header className="bar">
-        <div className="bar-in">
+        <div className={page?.wide ? "bar-in bar-wide" : "bar-in"}>
           <Link className="label" to="/">Sounds Like Home</Link>
           <nav aria-label="Pages">
-            {pages.map((page) => <NavLink className="label" key={page.path} to={page.path} end>{page.title}</NavLink>)}
+            {pages.map((entry) => <NavLink className="label" key={entry.path} to={entry.path} end>{entry.title}</NavLink>)}
           </nav>
         </div>
       </header>

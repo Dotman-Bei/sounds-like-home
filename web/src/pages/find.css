@@ -31,7 +31,7 @@
 .line summary { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: baseline; padding: 10px 0; list-style: none; cursor: pointer; transition: opacity var(--quick); }
 .line summary::-webkit-details-marker { display: none; }
 .line > summary:hover { opacity: 0.6; }
-.line[open] > summary > span:nth-child(2) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.line[open] > summary > span:nth-child(2) { text-decoration-line: underline; }
 .line[open] > summary .quiet { display: inline-block; text-decoration: none; }
 .line-body { padding: 4px 0 24px 40px; }
 .evidence li { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: baseline; }

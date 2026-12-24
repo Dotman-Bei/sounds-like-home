@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { App } from "./App";
@@ -31,4 +31,22 @@ test("an unknown address says so, and a link moves the focus to the new page", (
 
 test("the page file asks for nothing from another website", () => {
   expect(readFileSync("index.html", "utf-8")).not.toMatch(/https?:/);
+});
+
+test("only the Story page and its bar use the whole width of the window", () => {
+  for (const [path, wide] of [["/", false], ["/story", true], ["/results", false], ["/about", false]] as const) {
+    open(path);
+    expect(screen.getByRole("banner").firstElementChild?.classList.contains("bar-wide"), path).toBe(wide);
+    cleanup();
+  }
+});
+
+test("the fonts of the first view are asked for early, and are files that the styles use", () => {
+  const early = [...readFileSync("index.html", "utf-8").matchAll(/rel="preload" as="font"[^>]*href="\/([^"]+)"/g)].map((found) => found[1] ?? "");
+  expect(early.length).toBeGreaterThan(0);
+  const styles = readFileSync("src/ui/fonts.css", "utf-8");
+  for (const file of early) {
+    expect(existsSync(file), file).toBe(true);
+    expect(styles).toContain(file.split("/").at(-1));
+  }
 });
