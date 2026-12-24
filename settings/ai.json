@@ -1,0 +1,6 @@
+{
+ "reader": "gemma-4-31b-it",
+ "alone": "glm-5.2",
+ "alone_effort": "high",
+ "mishearings": "glm-5.3-flash"
+}

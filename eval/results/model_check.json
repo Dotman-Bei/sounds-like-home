@@ -1,0 +1,382 @@
+{
+ "reader": [
+  {
+   "model": "gemma-4-31b-it",
+   "notes": [
+    {
+     "id": "en",
+     "clues": 4,
+     "dropped": 0,
+     "problem": null
+    },
+    {
+     "id": "hi",
+     "clues": 5,
+     "dropped": 0,
+     "problem": null
+    },
+    {
+     "id": "bn",
+     "clues": 5,
+     "dropped": 0,
+     "problem": null
+    }
+   ]
+  }
+ ],
+ "alone": [
+  {
+   "model": "glm-5.2",
+   "cases": [
+    {
+     "id": "tuning-01",
+     "guesses": [
+      {
+       "place": "Mani Khera",
+       "district": "Aligarh",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Manikhera",
+       "district": "Aligarh",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Mani Khera (Khair Tehsil)",
+       "district": "Aligarh",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Manikhera (Gabhana Tehsil)",
+       "district": "Aligarh",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Mani Khera (Tappal Tehsil)",
+       "district": "Aligarh",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Manikhera (Chandaus area)",
+       "district": "Aligarh",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Mani Khera (Iglas Tehsil)",
+       "district": "Aligarh",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Manni Khera (Atrauli Tehsil)",
+       "district": "Aligarh",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Mani Khera",
+       "district": "Hathras",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Manikhera",
+       "district": "Bulandshahr",
+       "state": "Uttar Pradesh"
+      }
+     ],
+     "problem": null,
+     "seconds": 31.6,
+     "rank": null
+    },
+    {
+     "id": "tuning-02",
+     "guesses": [
+      {
+       "place": "Sadhugarh",
+       "district": "Bhagalpur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Sadhugarh (Bihpur block)",
+       "district": "Bhagalpur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Sadhugarh (Nathnagar block)",
+       "district": "Bhagalpur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Sadhugarh (Sabour block)",
+       "district": "Bhagalpur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Sadhugarh (Kahalgaon block)",
+       "district": "Bhagalpur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Sadhugarh (Sultanganj block)",
+       "district": "Bhagalpur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Sadhugarh",
+       "district": "Banka",
+       "state": "Bihar"
+      },
+      {
+       "place": "Sadhugarh",
+       "district": "Munger",
+       "state": "Bihar"
+      },
+      {
+       "place": "Sadhugarh",
+       "district": "Katihar",
+       "state": "Bihar"
+      },
+      {
+       "place": "Sadhugarh",
+       "district": "Bhojpur",
+       "state": "Bihar"
+      }
+     ],
+     "problem": null,
+     "seconds": 30.5,
+     "rank": 1
+    },
+    {
+     "id": "tuning-03",
+     "guesses": [
+      {
+       "place": "Dalsinghsarai",
+       "district": "Samastipur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Dalghar",
+       "district": "Samastipur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Daldhar",
+       "district": "Samastipur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Dalgarh",
+       "district": "Samastipur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Dalgadh",
+       "district": "Samastipur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Dalgaon",
+       "district": "Samastipur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Daldali",
+       "district": "Samastipur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Dalgawan",
+       "district": "Samastipur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Dalaur",
+       "district": "Samastipur",
+       "state": "Bihar"
+      },
+      {
+       "place": "Musrigharari",
+       "district": "Samastipur",
+       "state": "Bihar"
+      }
+     ],
+     "problem": null,
+     "seconds": 29.6,
+     "rank": null
+    },
+    {
+     "id": "tuning-04",
+     "guesses": [
+      {
+       "place": "Khuni Nangla",
+       "district": "Bijnor",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Nangla Khera",
+       "district": "Muzaffarnagar",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Kawal",
+       "district": "Muzaffarnagar",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Kheda Nangla",
+       "district": "Bijnor",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Nangla",
+       "district": "Shamli",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Nangla Khuni",
+       "district": "Saharanpur",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Khooni Nangla",
+       "district": "Meerut",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Khuni Nangla",
+       "district": "Bulandshahr",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Nangla",
+       "district": "Baghpat",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Khera Nangla",
+       "district": "Saharanpur",
+       "state": "Uttar Pradesh"
+      }
+     ],
+     "problem": null,
+     "seconds": 35.9,
+     "rank": 2
+    },
+    {
+     "id": "tuning-05",
+     "guesses": [
+      {
+       "place": "Akampur",
+       "district": "Unnao",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Akbarpur",
+       "district": "Unnao",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Akalpur",
+       "district": "Unnao",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Akbarpur",
+       "district": "Kanpur Dehat",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Akampur",
+       "district": "Hardoi",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Akbarpur",
+       "district": "Fatehpur",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Akbarpur",
+       "district": "Raebareli",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Akampur",
+       "district": "Lucknow",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Akbarpur",
+       "district": "Ambedkar Nagar",
+       "state": "Uttar Pradesh"
+      },
+      {
+       "place": "Akbarpur",
+       "district": "Shahjahanpur",
+       "state": "Uttar Pradesh"
+      }
+     ],
+     "problem": null,
+     "seconds": 22.2,
+     "rank": 1
+    },
+    {
+     "id": "tuning-06",
+     "guesses": [
+      {
+       "place": "Khurai",
+       "district": "Sagar",
+       "state": "Madhya Pradesh"
+      },
+      {
+       "place": "Banda",
+       "district": "Sagar",
+       "state": "Madhya Pradesh"
+      },
+      {
+       "place": "Rahatgarh",
+       "district": "Sagar",
+       "state": "Madhya Pradesh"
+      },
+      {
+       "place": "Deori",
+       "district": "Sagar",
+       "state": "Madhya Pradesh"
+      },
+      {
+       "place": "Rehli",
+       "district": "Sagar",
+       "state": "Madhya Pradesh"
+      },
+      {
+       "place": "Garhakota",
+       "district": "Sagar",
+       "state": "Madhya Pradesh"
+      },
+      {
+       "place": "Soraba",
+       "district": "Shivamogga",
+       "state": "Karnataka"
+      },
+      {
+       "place": "Hosanagara",
+       "district": "Shivamogga",
+       "state": "Karnataka"
+      },
+      {
+       "place": "Gangasagar",
+       "district": "South 24 Parganas",
+       "state": "West Bengal"
+      },
+      {
+       "place": "Sagar",
+       "district": "Palghar",
+       "state": "Maharashtra"
+      }
+     ],
+     "problem": null,
+     "seconds": 27.4,
+     "rank": 4
+    }
+   ]
+  }
+ ]
+}
