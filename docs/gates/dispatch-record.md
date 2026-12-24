@@ -49,3 +49,4 @@ reads the diff and commits.
 | 23. Score held-out spellings and mishearings | executor-high | `claude-sonnet-5-6` | high | gate passed first time; each test run once; commit `55add22` |
 | 24. Run the Lion case last | executor-high | `claude-sonnet-5-6` | high | gate passed first time; run once; commit `6712081` |
 | 25. Publish the results file | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `4b82873` |
+| 38. Design tokens, fonts and shared styles | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `65e9764` |
