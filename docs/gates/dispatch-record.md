@@ -23,3 +23,4 @@ reads the diff and commits.
 | 30. Rules for clues and short texts | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 12 tests; commit `c309cd7` |
 | 5. Build official villages and OpenStreetMap places | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 2 tests; 687,552 official villages, 96.1% placed by sub-district; commit `a665f8d` |
 | 31. State of the Find page | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 8 tests; commit `f3e4039` |
+| 32. State of the Story page | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 2 tests; commit `8e3757c` |
