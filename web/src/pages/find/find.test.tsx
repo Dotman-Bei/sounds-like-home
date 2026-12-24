@@ -86,6 +86,18 @@ test("the AI's guess is labelled and cannot be edited", () => {
   expect(screen.queryByRole("textbox")).toBeNull();
 });
 
+test("another detail shows its quote and note, and no empty box", () => {
+  const detail: Clue = { id: "c4", kind: "other", names: [], hours: null, quote: "His family makes clay pots." };
+  const { rerender } = render(<Clues find={find({ clues: [detail] })} />);
+  expect(document.body.textContent).toContain("“His family makes clay pots.”");
+  expect(document.body.textContent).toContain("Not used. Kept as a note only.");
+  expect(screen.getByRole("combobox", { name: "Kind of clue" })).toHaveProperty("value", "other");
+  expect(screen.queryByRole("textbox")).toBeNull();
+  rerender(<Clues find={find({ clues: [{ ...detail, names: ["Uplandic"] }] })} />); // a typed name whose kind was changed
+  expect(screen.getByText("Uplandic")).toBeDefined();
+  expect(screen.queryByRole("textbox")).toBeNull();
+});
+
 test("hours can be typed with a comma, and an unfinished number stays in the box", () => {
   const change = vi.fn();
   render(<HoursField hours={null} change={change} label="Hours" />);

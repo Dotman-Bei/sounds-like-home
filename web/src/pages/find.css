@@ -47,6 +47,7 @@
   .find-side { position: static; }
   .find-side .dots { height: min(56svh, 100vw); min-height: 320px; }
   .clue { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .clue-fields:empty { display: none; }
 }
 @media (max-width: 700px) {
   .notes-plate { min-height: 340px; padding: 18px; }

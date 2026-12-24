@@ -44,7 +44,8 @@ function ClueRow({ clue, find }: { clue: Clue; find: Find }) {
   const id = useId();
   const names = clue.names.length === 0 ? [""] : clue.names;
   const setName = (index: number, name: string) => find.change(clue.id, { names: names.map((old, at) => (at === index ? name : old)) });
-  const nameLabel = clue.kind === "travel" ? "City" : clue.kind === "other" ? "Detail" : "Name, as it was said";
+  const nameLabel = clue.kind === "travel" ? "City" : "Name, as it was said";
+  const fixed = clue.kind === "guess" || clue.kind === "other"; // nothing to type: a guess is the AI's, a detail is only its quote
   return (
     <li className="clue">
       <div>
@@ -60,7 +61,7 @@ function ClueRow({ clue, find }: { clue: Clue; find: Find }) {
         {clue.kind === "guess" && <p className="small quiet">Guessed by the AI model that read the notes. It counts only as a weak clue.</p>}
       </div>
       <div className="clue-fields">
-        {clue.kind === "guess" ? <ul>{names.map((name) => <li key={name}>{name}</li>)}</ul> : (
+        {fixed ? clue.names.length > 0 && <ul>{clue.names.map((name) => <li key={name}>{name}</li>)}</ul> : (
           <>
             {names.map((name, index) => (
               <div className="field-box" key={index}>
@@ -73,7 +74,7 @@ function ClueRow({ clue, find }: { clue: Clue; find: Find }) {
               <HoursField hours={clue.hours} change={(hours) => find.change(clue.id, { hours })}
                 label={clue.kind === "travel" ? "Hours" : "Hours away, if known"} />
             )}
-            {clue.kind !== "other" && clue.kind !== "travel" && names.length < MAX_VERSIONS && (
+            {clue.kind !== "travel" && names.length < MAX_VERSIONS && (
               <button className="action" type="button" onClick={() => find.change(clue.id, { names: [...names, ""] })}>Add another version</button>
             )}
           </>
