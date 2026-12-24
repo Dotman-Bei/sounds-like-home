@@ -52,3 +52,4 @@ reads the diff and commits.
 | 38. Design tokens, fonts and shared styles | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `65e9764` |
 | 39. Page frame, router and the About page | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `efc2eaf` |
 | 43. Notes and clues for the Find page | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `f7c18ab` |
+| 40. The field of station dots | executor-high | `claude-sonnet-5-6` | high | gate passed first time; commit `1663dc0` |
