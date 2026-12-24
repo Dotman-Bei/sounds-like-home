@@ -1,0 +1,35 @@
+{
+ "lock": {
+  "commit": "b0992ea48b2298822fd08248b5db0a414131aa9c",
+  "time": "2026-12-24T10:37:26+01:00"
+ },
+ "searched": {
+  "stations": 8697,
+  "places": 1562607
+ },
+ "cases": [
+  {
+   "id": "lion",
+   "ranking": {
+    "folded": null,
+    "unfolded": 7431,
+    "first": "Berampur, Kasganj, Uttar Pradesh"
+   },
+   "fuzzy": {
+    "folded": null,
+    "unfolded": 5712,
+    "first": "Berampur, Kasganj, Uttar Pradesh"
+   }
+  }
+ ],
+ "stations": {
+  "rank": 25,
+  "share": 0.0057,
+  "first": "Bikrampur",
+  "rank_after_each_clue": [
+   23,
+   25,
+   25
+  ]
+ }
+}
