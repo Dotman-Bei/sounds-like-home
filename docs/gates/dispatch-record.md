@@ -37,3 +37,4 @@ reads the diff and commits.
 | 15. Ordinary fuzzy search, measuring and tuning | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 10 tests; settings chosen on the six tuning cases only; commit `0a74bd8` |
 | 16. Lock and run order | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 5 tests; the six tuning cases were run; commit `bc3f366` |
 | 18. The claim rule and the results file | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 10 tests; claim rule fixed before any new case is run; commit `18a96cf` |
+| 17. Steps that call the AI models | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 9 tests; no real AI call; commit `06e4003` |
