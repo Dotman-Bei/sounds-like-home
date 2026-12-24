@@ -1,0 +1,85 @@
+{
+ "set": "tuning",
+ "lock": null,
+ "searched": 1562607,
+ "cases": [
+  {
+   "id": "tuning-01",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Mannikhera, Sambhal, Uttar Pradesh"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Mannikhera, Sambhal, Uttar Pradesh"
+   }
+  },
+  {
+   "id": "tuning-02",
+   "ranking": {
+    "folded": 5,
+    "unfolded": 7,
+    "first": "Sahugarh, Madhepura, Bihār"
+   },
+   "fuzzy": {
+    "folded": 53,
+    "unfolded": 72,
+    "first": "Sadhugarh (155), Fatehgarh Sahib, Punjab"
+   }
+  },
+  {
+   "id": "tuning-03",
+   "ranking": {
+    "folded": 605,
+    "unfolded": 828,
+    "first": "Dalhar, Sheikhpura, Bihar"
+   },
+   "fuzzy": {
+    "folded": null,
+    "unfolded": 5242,
+    "first": "Dalhar, Sheikhpura, Bihar"
+   }
+  },
+  {
+   "id": "tuning-04",
+   "ranking": {
+    "folded": 4,
+    "unfolded": 4,
+    "first": "Khūni Nagla, Budaun, Uttar Pradesh"
+   },
+   "fuzzy": {
+    "folded": 55,
+    "unfolded": 61,
+    "first": "Khūni Nagla, Budaun, Uttar Pradesh"
+   }
+  },
+  {
+   "id": "tuning-05",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Ākampur, Unnao, Uttar Pradesh"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Ākampur, Unnao, Uttar Pradesh"
+   }
+  },
+  {
+   "id": "tuning-06",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Saugor, Sāgar, Madhya Pradesh"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Saugor, Sāgar, Madhya Pradesh"
+   }
+  }
+ ]
+}
