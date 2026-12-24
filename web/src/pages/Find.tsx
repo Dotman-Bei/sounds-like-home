@@ -8,6 +8,7 @@ import { useFind } from "../data/useFind";
 import { useResource } from "../data/useResource";
 import { DotField, type Pin } from "../ui/DotField";
 import { HouseMark, Section, Trouble } from "../ui/parts";
+import { AskNext } from "./find/AskNext";
 import { Clues } from "./find/Clues";
 import { Notes } from "./find/Notes";
 import { Places } from "./find/Places";
@@ -68,6 +69,7 @@ export function FindPage() {
               {stations.error && <div className="empty"><Trouble message={stations.error} retry={stations.retry} /></div>}
               <p className="note label"><span>Dots are railway stations</span><span>Numbers are lines in the list</span></p>
             </DotField>
+            {find.question && <AskNext key={find.question.id} find={find} question={find.question} />}
           </div>
           <div>
             <div aria-live="polite">

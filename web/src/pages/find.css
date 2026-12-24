@@ -52,3 +52,10 @@
   .notes-plate textarea { font-size: 20px; }
   .line-body { padding-left: 0; }
 }
+
+/* The question on its amber plate. The red plate gets shorter, so that both stay on the screen. */
+.find-side:has(.ask) .dots { height: min(460px, 46svh); min-height: 320px; }
+.ask { padding: 22px 24px 24px; background: var(--amber); }
+.ask form { display: grid; gap: 16px; justify-items: start; margin-top: 16px; }
+.ask h3 { margin: 8px 0 6px; font-size: var(--title); line-height: 1.25; }
+.ask .quiet { color: #575046; }
