@@ -53,12 +53,12 @@ Win the AI for Social Good track and qualify for first place overall (user's wor
 | 0 | **done, verified** | `docs/idea-forge/2026-12-23-sounds-like-home-brief.md` (`ef37f17`). Guide checked: pushed, rename in place, must-haves + feasibility notes + accounts present. The pasted architect block omitted the Stack-requirements deliverable and the Stage-1 line; guide's kickoff restores them. | top tier per kickoff; model id not reported to guide |
 | 1 | **done, verified** | spec, five plans (37 tasks), manifest, submission draft, stack rows (`9f8c079`). Guide checked 2026-12-24: manifest matches the plans (files, deps, effort, gate, commit), no cycles, every `requires` provided upstream; spec approval changes applied; safety rules unchanged; no page markup in plans; 18 new cases + Lion committed before any run (`ddb183e`). Guide did not re-run any task gate. | `claude-opus-5-6` per tollgate routing |
 | 1.5 | **done, verified** | Reference: Frank Chimero; `docs/design/frontend-reference.md`, `2026-12-24-frontend-ui.md` (Tasks 38-46), `7cc1f20`. Guide checked: not among the last 3 references, manifest matches the plans at 46 tasks, page tasks wait for Task 22, spec and other plans unchanged. Guide did not re-run the page tests. | `claude-opus-5-6` (reported) |
-| 2 | next | kickoff handed over 2026-12-24 | tier top · effort high |
-| 2.5 | pending | — | — |
+| 2 | **done, verified** | 46 tasks; live at https://sounds-like-home.vercel.app (`594d308`). Guide checked 2026-12-24: four pages and health answer 200, record and README link present, locked-evaluation claims as reported. Test suites were run by the orchestrator, not re-run by the guide. | `claude-opus-5-6` orchestrator |
+| 2.5 | next | kickoff handed over 2026-12-24; kit `build-system-demo` | tier standard · effort high |
 | 3 | pending | — | — |
 
 ## Next action
-Run Step 2 (orchestrator) in a fresh session (`/model opus`, `/effort high`), with the guide's kickoff: review `checkpoint` for Tasks 1-3, then `autonomous`; fix the `new-02` note before any case run; Tasks 36-37 wait for Task 46; keep `docs/gates/dispatch-record.md`. Return here at Task 19. **One committing session at a time in the project folder.**
+Run Step 2.5 (demo-studio) in a fresh session (`/model sonnet`, `/effort high`) with the guide's kickoff. Then Step 3 closing (submission, repo access). Return here with the video link.
 
 ## Open blockers
 1. ~~Eligibility~~ — resolved 2026-12-23: user confirms they are a current student.
@@ -78,6 +78,14 @@ Run Step 2 (orchestrator) in a fresh session (`/model opus`, `/effort high`), wi
 ## Step 1.5 notes (2026-12-24)
 - **Reference screenshots:** kept on disk only (`docs/design/ref/`, in `.git/info/exclude`). Removed from the latest commit and force-pushed with the user's approval, before any settings lock. The links to them in the design record work only on this machine.
 - **API key:** visible to new sessions after the VS Code restart on Dec 24.
+
+## Step 2 and 2.5 notes (2026-12-24)
+- **Measured:** new cases, first ten: ours 12/18, fuzzy search 13/18, AI alone 11/18. Held-out names first place: 310/1,000 against 183. Saroo Brierley's station: rank 25 of 8,697. The video must show these as they are.
+- **Video rule:** 3 minutes or less and **public** (not unlisted), per `event.md`.
+- **Counter:** shares Truva's Upstash database (user approved). Truva's code has no `ai-calls` key and no flush.
+- **README review claim:** confirmed from the architect session log (one reviewer agent per architect plan).
+- **Video kit:** `build-system-demo` (worktree at `origin/main` 5c8eb43); no merge of the kit branch needed.
+- **Open for Step 3:** repo public or shared (check what a public repo exposes first, including commit author email and the guide/tollgate docs); Devpost username; lessons paragraph; open the live site before judging (slow first load).
 
 ## Calendar fit after Step 0
 Fits, tight. Riskiest: the AI-alone baseline may match the ranking (day-1 check); data downloads on a slow connection; search speed over ~614k names. Sequence money shot + results page before polish. Do not hand-trim the brief.
