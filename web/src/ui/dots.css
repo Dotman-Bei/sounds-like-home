@@ -1,0 +1,20 @@
+/* The red plate with one white dot for each station. */
+.dots { background: var(--red); color: var(--paper); }
+.dots .field { position: absolute; inset: 0 0 36px; }
+.dots canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dots .note { position: absolute; left: 24px; right: 24px; bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; }
+.dots .empty { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; }
+.dots .problem { color: inherit; }
+
+.pin { position: absolute; width: 0; height: 0; transition: left 0.3s ease-out, top 0.3s ease-out; }
+.pin .label { position: absolute; white-space: nowrap; }
+.pin-ring::before { content: ""; position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 50%; }
+.pin-ring .label { top: -13px; padding: 5px 8px 3px; border-radius: 4px; background: var(--ink); color: var(--paper); }
+.pin-ring.pin-right .label { left: 20px; }
+.pin-ring.pin-left .label { right: 20px; }
+.pin-number .label { left: -12px; top: -12px; width: 24px; height: 24px; padding-top: 4px; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); font-size: 13px; letter-spacing: 0; text-align: center; }
+
+@media (max-width: 700px) {
+  .dots .field { bottom: 76px; }
+  .dots .note { left: 16px; right: 16px; bottom: 14px; }
+}
