@@ -54,11 +54,11 @@ Win the AI for Social Good track and qualify for first place overall (user's wor
 | 1 | **done, verified** | spec, five plans (37 tasks), manifest, submission draft, stack rows (`9f8c079`). Guide checked 2026-12-24: manifest matches the plans (files, deps, effort, gate, commit), no cycles, every `requires` provided upstream; spec approval changes applied; safety rules unchanged; no page markup in plans; 18 new cases + Lion committed before any run (`ddb183e`). Guide did not re-run any task gate. | `claude-opus-5-6` per tollgate routing |
 | 1.5 | **done, verified** | Reference: Frank Chimero; `docs/design/frontend-reference.md`, `2026-12-24-frontend-ui.md` (Tasks 38-46), `7cc1f20`. Guide checked: not among the last 3 references, manifest matches the plans at 46 tasks, page tasks wait for Task 22, spec and other plans unchanged. Guide did not re-run the page tests. | `claude-opus-5-6` (reported) |
 | 2 | **done, verified** | 46 tasks; live at https://sounds-like-home.vercel.app (`594d308`). Guide checked 2026-12-24: four pages and health answer 200, record and README link present, locked-evaluation claims as reported. Test suites were run by the orchestrator, not re-run by the guide. | `claude-opus-5-6` orchestrator |
-| 2.5 | next | kickoff handed over 2026-12-24; kit `build-system-demo` | tier standard · effort high |
-| 3 | pending | — | — |
+| 2.5 | **done, verified** | Video public: https://youtu.be/Gt_X121eK2g (script, recorder, screenshots committed, last `23c41a5`). Guide checked 2026-12-25: file 2:51, 1080p, -14.6 LUFS, captions and frames match the script; YouTube lists it publicly on the builder's channel. The guide did not listen to the audio. Two takes: take 2 adds the follow-up question (top village 3% to 34%). | tier standard · effort high |
+| 3 | next | closing pass; kickoff handed over 2026-12-25 | tier top · effort high |
 
 ## Next action
-Run Step 2.5 (demo-studio) in a fresh session (`/model sonnet`, `/effort high`) with the guide's kickoff. Then Step 3 closing (submission, repo access). Return here with the video link.
+User chooses repository access (public, or private and shared with team@forgehacks.dev). Then Step 3 closing in a fresh session (`/model opus`, `/effort high`) with the guide's kickoff. Submit on Dec 25 or 26; the deadline is Dec 27 17:00 UTC.
 
 ## Open blockers
 1. ~~Eligibility~~ — resolved 2026-12-23: user confirms they are a current student.
