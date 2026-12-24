@@ -16,3 +16,4 @@ reads the diff and commits.
 | 3. Download the place data | general-purpose | `claude-sonnet-5-6` | high | gate passed first time, 3 tests; the six files were already downloaded; commit `1cb3515` |
 | 2. Packed texts and distances | general-purpose | `claude-sonnet-5-6` | high | gate passed first time, 4 tests; commit `1169a1c` |
 | 12. Client for the AI service | general-purpose | `claude-opus-5-6` | medium | gate passed first time, 11 tests; commit `c758dbc` |
+| 26. Daily limit on AI calls | general-purpose | `claude-opus-5-6` | medium | gate passed first time, 6 tests; commit `8f9cce4` |
