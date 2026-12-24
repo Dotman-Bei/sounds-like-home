@@ -1,0 +1,244 @@
+{
+ "set": "new",
+ "lock": {
+  "commit": "b0992ea48b2298822fd08248b5db0a414131aa9c",
+  "time": "2026-12-24T10:37:26+01:00"
+ },
+ "searched": 1562607,
+ "cases": [
+  {
+   "id": "new-01",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Kurja, Siddharth Nagar, Uttar Pradesh"
+   },
+   "fuzzy": {
+    "folded": 2,
+    "unfolded": 4,
+    "first": "Khurja, Bulandshahr, Uttar Pradesh"
+   }
+  },
+  {
+   "id": "new-02",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Salarpur, Gautam Buddha Nagar, Uttar Pradesh"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Salarpur, Gautam Buddha Nagar, Uttar Pradesh"
+   }
+  },
+  {
+   "id": "new-03",
+   "ranking": {
+    "folded": 422,
+    "unfolded": 546,
+    "first": "Bilāspur, Bilāspur, Chhattīsgarh"
+   },
+   "fuzzy": {
+    "folded": 261,
+    "unfolded": 331,
+    "first": "Bilāspur, Bilāspur, Chhattīsgarh"
+   }
+  },
+  {
+   "id": "new-04",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Chāībāsa, Pashchim Singhbhūm, Jhārkhand"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Chāībāsa, Pashchim Singhbhūm, Jhārkhand"
+   }
+  },
+  {
+   "id": "new-05",
+   "ranking": {
+    "folded": null,
+    "unfolded": 36164,
+    "first": "Kumhārli, Dehradun, Uttarākhand"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Chhutihar, Mau, Uttar Pradesh"
+   }
+  },
+  {
+   "id": "new-06",
+   "ranking": {
+    "folded": 500,
+    "unfolded": 713,
+    "first": "Mali, Chhindwāra, Madhya Pradesh"
+   },
+   "fuzzy": {
+    "folded": null,
+    "unfolded": 8035,
+    "first": "Mali, Chhindwāra, Madhya Pradesh"
+   }
+  },
+  {
+   "id": "new-07",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Rāmganj Mandi, Kota, Rājasthān"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Rāmganj Mandi, Kota, Rājasthān"
+   }
+  },
+  {
+   "id": "new-08",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Khanjamanagar, Amravati, Maharashtra"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Khanjamanagar, Amravati, Maharashtra"
+   }
+  },
+  {
+   "id": "new-09",
+   "ranking": {
+    "folded": 359,
+    "unfolded": 458,
+    "first": "Charan Basti, Nagaon, Assam"
+   },
+   "fuzzy": {
+    "folded": 619,
+    "unfolded": 746,
+    "first": "Chor Bassi, Alwar, Rājasthān"
+   }
+  },
+  {
+   "id": "new-10",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Asanpur, Hooghly, West Bengal"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Asanpur, Hooghly, West Bengal"
+   }
+  },
+  {
+   "id": "new-11",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Lankāpāra Hāt, Alipurduar, West Bengal"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Lankāpāra Hāt, Alipurduar, West Bengal"
+   }
+  },
+  {
+   "id": "new-12",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Anūppur, Anuppur, Madhya Pradesh"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Anūppur, Anuppur, Madhya Pradesh"
+   }
+  },
+  {
+   "id": "new-13",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Dildarnagar Jn, Ghazipur, Uttar Pradesh"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Dildarnagar Jn, Ghazipur, Uttar Pradesh"
+   }
+  },
+  {
+   "id": "new-14",
+   "ranking": {
+    "folded": null,
+    "unfolded": 54612,
+    "first": "Wāris Alīganj, Nawāda, Bihar"
+   },
+   "fuzzy": {
+    "folded": 15,
+    "unfolded": 18,
+    "first": "Bālāchor, Shahid Bhagat Singh Nagar, Punjab"
+   }
+  },
+  {
+   "id": "new-15",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Karwar, Uttar Kannada, Karnataka"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Karwar, Uttar Kannada, Karnataka"
+   }
+  },
+  {
+   "id": "new-16",
+   "ranking": {
+    "folded": 104,
+    "unfolded": 105,
+    "first": "Nowrangapur, Nabarangpur, Odisha"
+   },
+   "fuzzy": {
+    "folded": 98,
+    "unfolded": 99,
+    "first": "Nowrangapur, Nabarangpur, Odisha"
+   }
+  },
+  {
+   "id": "new-17",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Meerut, Meerut, Uttar Pradesh"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Meerut, Meerut, Uttar Pradesh"
+   }
+  },
+  {
+   "id": "new-18",
+   "ranking": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Etāwah, Etawah, Uttar Pradesh"
+   },
+   "fuzzy": {
+    "folded": 1,
+    "unfolded": 1,
+    "first": "Etāwah, Etawah, Uttar Pradesh"
+   }
+  }
+ ]
+}
