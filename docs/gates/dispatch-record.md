@@ -40,3 +40,4 @@ reads the diff and commits.
 | 17. Steps that call the AI models | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 9 tests; no real AI call; commit `06e4003` |
 | 33. Check that page types match the server | executor-high | `claude-sonnet-5-6` | high | gate passed first time: the full Python suite; commit `f706196` |
 | 12, follow-up. Malformed AI replies | none: orchestrator, by hand | `claude-opus-5-6` | high | one-word fix and its test, approved by the builder before the settings lock; 12 tests; commit `5cffa82` |
+| 19. Choose the AI models (uses the key) | none: the builder ran it | `no agent` | n/a | gate passed; `gemma-4-31b-it` reads notes, `glm-5.2` guesses alone; commit `d3322f0` |
