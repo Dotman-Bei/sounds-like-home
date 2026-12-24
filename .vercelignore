@@ -1,0 +1,20 @@
+# Only what the running app needs is uploaded: app.py, slh/, settings/, data/processed/, web/dist/ and
+# eval/results/results.json. This file replaces .gitignore for uploads, so web/dist is included.
+.git
+.venv
+.vercel
+.env*
+.claude
+.pytest_cache
+__pycache__
+node_modules
+docs
+tests
+tools
+data/raw
+data/sources
+eval/*.py
+eval/cases
+eval/spellings
+web/src
+web/public
