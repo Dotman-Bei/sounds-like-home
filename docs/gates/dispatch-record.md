@@ -30,3 +30,4 @@ reads the diff and commits.
 | 9. Score every place on one clue | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 19 tests, including the rule that no clue can remove a place; commit `14bb35f` |
 | 10. Choose the next question | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 7 tests; commit `c0c99be` |
 | 14. Cases and the rule for a hit | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 8 tests; commit `5fd2054` |
+| 11. Shortlist, evidence and the whole engine | executor-high | `claude-sonnet-5-6` | high | gate passed first time, 24 tests; commit `a38d6d7` |
