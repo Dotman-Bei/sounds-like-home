@@ -1,7 +1,7 @@
 {
  "url": "https://sounds-like-home.vercel.app",
  "date": "2026-12-24",
- "deployment": "dpl_4bDhPW2P2FuPyD4U7XmRhBBr2T8p",
- "built_from": "7d6d04f",
- "notes": "The builder made the first deployment. The orchestrator made this one with the builder's approval, after four design fixes. The daily counter shares truva's Upstash database (upstash-kv-almond-pillow), connected for Production only, because Upstash offered this account only paid plans for a new one. The builder approved this."
+ "deployment": "dpl_ATsaqVns9TMb8PdrkGayMttqSZtJ",
+ "built_from": "31be135",
+ "notes": "The builder made the first deployment. The orchestrator made the later ones with the builder's approval: one after four design fixes, and this one after a small display fix on the Find page. The daily counter shares truva's Upstash database (upstash-kv-almond-pillow), connected for Production only, because Upstash offered this account only paid plans for a new one. The builder approved this."
 }
