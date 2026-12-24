@@ -1,0 +1,6 @@
+[
+ {
+  "date": "2026-12-24",
+  "text": "No locked file was changed. The AI-written mishearings were made with a separate script, added after the lock, because the locked one gave the AI model too little room to finish its answers. The new script uses the same model, names and instructions and only allows a longer answer and more time. No mishearing had been saved or scored before that."
+ }
+]
